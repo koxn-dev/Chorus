@@ -131,7 +131,11 @@ try {
   });
   const page = await context.newPage();
   const pageErrors = [];
+  const consoleErrors = [];
+  const failedRequests = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  page.on("requestfailed", (request) => failedRequests.push(request.url() + " :: " + request.failure()?.errorText));
   page.on("dialog", (dialog) => dialog.accept());
 
   await page.goto(baseUrl, { waitUntil: "load" });
@@ -154,7 +158,18 @@ try {
     mimeType: "audio/wav",
     buffer: makeWav(),
   });
-  await page.locator("#workspace").waitFor({ state: "visible" });
+  try {
+    await page.locator("#workspace").waitFor({ state: "visible", timeout: 6000 });
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      toast: document.querySelector("#toast")?.textContent,
+      list: document.querySelector("#songlist")?.innerText,
+      inputType: document.querySelector("#audioFiles")?.files?.[0]?.type,
+      fileSize: document.querySelector("#audioFiles")?.files?.[0]?.size,
+      dbState: document.querySelector("#workspace")?.className,
+    }));
+    throw new Error("Audio import did not open workspace: " + JSON.stringify({ state, pageErrors, consoleErrors, failedRequests }) + " :: " + error.message);
+  }
   await page.waitForFunction(() => Number.isFinite(document.querySelector("#audio").duration)
     && document.querySelector("#audio").duration > 7, { timeout: 10000 });
   assert.equal(await page.locator("#songtitle").innerText(), "webkit-smoke");
