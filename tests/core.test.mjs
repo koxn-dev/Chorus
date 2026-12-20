@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, videoCanvasDimensions, buildVideoCueTimeline } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -105,4 +105,33 @@ test("output level maps to a linear Web Audio gain factor", () => {
   assert.equal(outputGainForLevel(100), 1);
   assert.equal(outputGainForLevel(150), 1.5);
   assert.equal(outputGainForLevel(250), 2);
+});
+
+
+test("video canvas dimensions keep exact landscape and portrait ratios", () => {
+  assert.deepEqual(videoCanvasDimensions("landscape", "1080"), { width: 1920, height: 1080 });
+  assert.deepEqual(videoCanvasDimensions("portrait", "1080"), { width: 1080, height: 1920 });
+  assert.deepEqual(videoCanvasDimensions("landscape", "720"), { width: 1280, height: 720 });
+  assert.deepEqual(videoCanvasDimensions("portrait", "720"), { width: 720, height: 1280 });
+});
+
+test("video cue timeline preserves explicit timings and interpolates missing lyric lines", () => {
+  const cues = buildVideoCueTimeline("A\nB\nC\nD", [{ line: 0, time: 10 }, { line: 3, time: 40 }], 10, 50);
+  assert.deepEqual(cues, [
+    { line: 0, time: 0 },
+    { line: 1, time: 10 },
+    { line: 2, time: 20 },
+    { line: 3, time: 30 }
+  ]);
+});
+
+test("video cue timeline shifts section times and can disable automatic timing", () => {
+  const manual = buildVideoCueTimeline("A\nB\nC", [{ line: 1, time: 30 }], 20, 60, false);
+  assert.deepEqual(manual, [{ line: 1, time: 10 }]);
+  const automatic = buildVideoCueTimeline("A\nB\nC", [], 20, 50, true);
+  assert.deepEqual(automatic, [
+    { line: 0, time: 0 },
+    { line: 1, time: 10 },
+    { line: 2, time: 20 }
+  ]);
 });
