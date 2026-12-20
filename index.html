@@ -579,11 +579,11 @@ body.play-mode-active{overflow:hidden}
 <section id="workspace" class="hidden">
  <div class="songhead"><div><p class="kicker">NOW PRACTICING</p><h1 id="songtitle"></h1><div class="filename" id="filename"></div></div><div class="songhead-actions"><button class="btn primary playmode-launch" id="enterPlayMode" type="button">プレイ</button><button class="btn video-export-launch" id="openVideoExport" type="button">動画</button><details class="track-more"><summary aria-label="その他の曲操作" title="その他の曲操作">•••</summary><div class="more-menu"><button class="btn" id="rename" type="button">曲名を変更</button><button class="btn danger-outline" id="deleteSong" type="button">曲を削除</button></div></details></div></div>
  <section class="player" aria-label="音源プレイヤー">
-  <div class="playerline"><div class="player-heading"><span class="player-led"></span><span>AUDIO.ENGINE // LIVE SPECTRUM</span><span class="player-shortcut"><kbd>[SPACE]</kbd> PLAY/PAUSE　<kbd>[← / →]</kbd> SEEK ±5s</span></div><span class="status" id="status">READY</span></div>
+  <div class="playerline"><div class="player-heading"><span class="player-led"></span><span>AUDIO.ENGINE // LIVE SPECTRUM</span><span class="player-shortcut"><kbd>[SPACE]</kbd> PLAY/PAUSE　<kbd>[← / →]</kbd> SEEK ±5s</span></div><span class="status" id="status">停止中</span></div>
   <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置" title="クリックまたはドラッグして再生位置を変更"></div>
   <div class="times"><strong id="now">00:00</strong><span class="time-divider">/</span><span id="duration">00:00</span></div>
   <div class="controls">
-    <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">A–B</button><button class="small eq-launch" id="eqOpen" type="button" title="イコライザーを開く">EQ <small id="eqButtonState">FLAT</small></button></div>
+    <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">区間</button><button class="small eq-launch" id="eqOpen" type="button" title="イコライザーを開く">EQ <small id="eqButtonState">標準</small></button></div>
     <div class="transport"><button class="small transport-step" id="back" title="5秒戻る">−5</button><button class="play" id="play" aria-label="再生">▶</button><button class="small transport-step" id="forward" title="5秒進む">＋5</button></div>
     <div class="volume-control"><button class="small" id="mute" aria-label="ミュート切替" title="ミュート切替">音量</button><input id="volume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）" title="100%を超えると音量を増幅"><output id="volumeLabel" for="volume">80%</output></div>
   </div>
@@ -604,7 +604,7 @@ body.play-mode-active{overflow:hidden}
  <section id="playMode" class="play-mode-screen" hidden aria-label="プレイモード">
   <div class="play-mode-shell">
    <header class="play-mode-head">
-    <div class="play-mode-brand"><span class="play-mode-emblem">C</span><div><b>CHORUS / LIVE SESSION</b><small>FIELD AUDIO SYSTEM · 01</small></div><span class="play-live"><i></i> 再生中</span></div>
+    <div class="play-mode-brand"><span class="play-mode-emblem">C</span><div><b>合唱 / 練習画面</b><small>合唱練習システム · 01</small></div><span class="play-live"><i></i> 再生中</span></div>
     <div class="play-mode-actions"><button class="btn" id="simpleModeToggle" type="button">シンプル表示</button><button class="btn" id="playVideoExport" type="button">動画を書き出す</button><button class="btn" id="playFullscreen" type="button">⛶ 全画面にする</button><button class="btn danger-outline" id="playExit" type="button">× 終了</button></div>
    </header>
    <section class="play-mode-song">
@@ -618,7 +618,7 @@ body.play-mode-active{overflow:hidden}
    <section class="play-mode-console">
     <div class="play-timeline"><div class="play-time-row"><strong id="playNow">00:00</strong><span id="playDuration">00:00</span></div><input id="playSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
     <div class="play-console-row">
-     <div class="play-text-tools"><span>文字サイズ</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button><button class="small eq-launch" id="playEqOpen" type="button">EQ <small id="playEqState">FLAT</small></button></div>
+     <div class="play-text-tools"><span>文字サイズ</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button><button class="small eq-launch" id="playEqOpen" type="button">EQ <small id="playEqState">標準</small></button></div>
      <div class="play-transport"><button class="small" id="playPrev10" type="button" aria-label="10秒戻る">−10</button><button class="play-mode-play" id="playModePlay" type="button" aria-label="再生">▶</button><button class="small" id="playNext10" type="button" aria-label="10秒進む">＋10</button></div>
      <div class="play-amplifier"><div class="amp-title"><span>音量</span><strong id="playVolumeLabel">80%</strong></div><input id="playVolume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）"><small id="playVolumeHint">100%超は音量を増幅します</small></div>
     </div>
