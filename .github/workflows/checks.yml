@@ -1,0 +1,38 @@
+name: Chorus quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser module syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script type="module">(.*?)</script>', html, flags=re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one module script, found {len(scripts)}")
+          Path("/tmp/chorus-app-check.mjs").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/chorus-app-check.mjs
+          node --check core.mjs
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs
+      - name: Validate web app manifest
+        run: python3 -m json.tool manifest.webmanifest >/dev/null
