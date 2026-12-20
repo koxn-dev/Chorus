@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -44,4 +44,33 @@ test("repeated lyric lines are matched in order", () => {
 test("empty lyric lines remain positionally deterministic", () => {
   const cues = [{ line: 1, time: 1 }];
   assert.deepEqual(remapLyricCues("A\n\nB", "X\nA\n\nB", cues), [{ line: 2, time: 1 }]);
+});
+
+test("normalizeCropRect clamps the crop rectangle to image boundaries", () => {
+  assert.deepEqual(normalizeCropRect({ x: 0.8, y: 0.1, width: 0.5, height: 0.4 }), {
+    x: 0.8, y: 0.1, width: 0.19999999999999996, height: 0.4
+  });
+  assert.equal(normalizeCropRect({ x: 0, y: 0, width: 0, height: 1 }), null);
+  assert.equal(normalizeCropRect({ x: NaN, y: 0, width: 1, height: 1 }), null);
+});
+
+test("activeScoreAt changes to the newest scheduled image at its timestamp", () => {
+  const scores = [
+    { id: "later", displayAt: 20, created: 2 },
+    { id: "first", displayAt: 0, created: 1 },
+    { id: "middle", displayAt: 10, created: 3 }
+  ];
+  assert.equal(activeScoreAt(scores, 9).id, "first");
+  assert.equal(activeScoreAt(scores, 10).id, "middle");
+  assert.equal(activeScoreAt(scores, 25).id, "later");
+  assert.equal(activeScoreAt(scores, -1), null);
+});
+
+test("activeScoreAt uses deterministic order for images scheduled together", () => {
+  const scores = [
+    { id: "b", displayAt: 5, created: 2 },
+    { id: "a", displayAt: 5, created: 1 }
+  ];
+  assert.equal(activeScoreAt(scores, 5).id, "b");
+  assert.equal(activeScoreAt([{ id: "unscheduled" }], 10), null);
 });
