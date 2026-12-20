@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -194,4 +194,20 @@ test("parseLrc skips malformed and untimed lines safely", () => {
   assert.equal(parsed.lyrics, "有効");
   assert.deepEqual(parsed.cues, [{ line: 0, time: 5 }]);
   assert.deepEqual(parseLrc("タグのない歌詞"), { lyrics: "", cues: [] });
+});
+
+test("inline lyric timestamps work before or after lyric text", () => {
+  const parsed = parseInlineLyricTimes("春の風が吹く,[12.5]\n,[18]空を見上げて\nみんなで歌おう");
+  assert.equal(parsed.lyrics, "春の風が吹く\n空を見上げて\nみんなで歌おう");
+  assert.deepEqual(parsed.cues, [{ line: 0, time: 12.5 }, { line: 1, time: 18 }]);
+});
+
+test("inline lyric timestamps accept integer and millisecond seconds", () => {
+  const parsed = parseInlineLyricTimes("行1,[0]\n,[85.375]行2\n行3,[120]");
+  assert.deepEqual(parsed.cues, [{ line: 0, time: 0 }, { line: 1, time: 85.375 }, { line: 2, time: 120 }]);
+});
+
+test("invalid inline timestamp syntax remains ordinary lyric text", () => {
+  const source = "歌詞,[-2]\n歌詞,[12.1234]\n,[12:30]歌詞";
+  assert.deepEqual(parseInlineLyricTimes(source), { lyrics: source, cues: [] });
 });
