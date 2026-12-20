@@ -226,6 +226,132 @@ input[type=range]{accent-color:var(--orange)}
  .score-actions button{font-size:7px}
 }
 
+
+/* CHORUS INDUSTRIAL / FIELD CONSOLE */
+:root{--bg:#091522;--panel:#11263b;--panel2:#1a354e;--line:#314b63;--text:#edf4f7;--muted:#8fa4b8;--orange:#f49a52;--green:#67d8ad;--steel:#86a5bb}
+body{background-color:var(--bg);background-image:linear-gradient(90deg,#c9e0f006 1px,transparent 1px),linear-gradient(#c9e0f006 1px,transparent 1px),radial-gradient(ellipse at 75% -15%,#2b4c65 0,transparent 48%);background-size:36px 36px,36px 36px,auto}
+.top{border-bottom-color:#3b5368;background:#0b1928f0;box-shadow:0 8px 28px #02091344}
+.brandmark{border-radius:5px;border-color:#b87948;background:linear-gradient(145deg,#ffad6530,#ffad6508);box-shadow:inset 0 0 0 2px #ffffff05}
+.kicker,.previewhead,.playerline,.score-stage-head .kicker{letter-spacing:.19em}
+.btn,.small{border-radius:6px;border-color:#3a5269;background:linear-gradient(180deg,#ffffff0c,#ffffff04);transition:border-color .16s,background .16s,transform .16s}
+.btn:hover,.small:hover{border-color:#d08c54;background:#f49a5212}
+.primary{background:linear-gradient(135deg,#ffb16e,#e7833e);border-color:#ffb16e;color:#142235}
+.primary:hover{background:#ffc087}
+.layout{max-width:1580px}
+aside{background:linear-gradient(180deg,#10243aef,#0b1928ef);border-right-color:#3a5269}
+.asidehead h2{letter-spacing:.03em}
+.drop{border-radius:7px;border-style:dashed;background:linear-gradient(120deg,#f49a520d,#8db5d109)}
+.song{border-radius:5px}
+.song.active{background:linear-gradient(90deg,#f49a5224,#f49a5208);border-color:#c47b48}
+.songicon{border-radius:5px;background:#263f55}
+.main{max-width:1320px}
+.songhead h1{letter-spacing:.015em}
+.songhead-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.danger-outline{color:#d7a2a0;border-color:#755159}
+.playmode-launch{min-width:134px}
+.player{border-radius:8px;border-color:#4a6278;background:linear-gradient(128deg,#203e59f5,#12273cf5);box-shadow:0 18px 40px #02091255;position:relative;overflow:hidden}
+.player:before,.score-stage:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#f49a52,transparent 56%)}
+.play{border-radius:7px;clip-path:polygon(9% 0,91% 0,100% 9%,100% 91%,91% 100%,9% 100%,0 91%,0 9%);background:linear-gradient(145deg,#ffb66f,#df7d38);color:#102133}
+.tabs{border-bottom-color:#344d65}
+.tab{font:600 10px var(--mono);letter-spacing:.08em}
+.tab.active{border-color:var(--orange);color:#ffb878}
+.box,.scorecard,.row,.builder,.score-stage{border-radius:7px;border-color:#304a62}
+.box{background:#10253abf}
+.score-stage{position:relative;overflow:hidden;background:linear-gradient(145deg,#172f47,#0c1d2e)}
+.score-stage-clock{border-radius:4px;font-weight:700}
+.score-stage-viewport{border-radius:5px;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 26px),#081522}
+.scorecard{background:linear-gradient(145deg,#142b41,#0e1f31)}
+.thumb{background:#091827}
+.cardactions button,.rowactions button{border-radius:5px}
+.field input,.score-time-editor input{border-radius:5px;border-color:#344f67}
+.footer{border-top-color:#344c62}
+body.output-boosted .volume-note{color:#ffb66f}
+.volume-control{min-width:0;gap:7px}
+.volume-control input{width:min(112px,10vw);accent-color:var(--orange)}
+.volume-control output{font:700 10px var(--mono);color:#f1b27b;min-width:42px;text-align:right}
+.volume-note{color:#87a0b6;font:9px var(--mono);letter-spacing:.12em}
+.play-mode-screen{position:fixed;inset:0;z-index:100;overflow:auto;background:radial-gradient(ellipse at 50% -25%,#2b4c66 0,transparent 54%),linear-gradient(90deg,#c7e0f008 1px,transparent 1px),linear-gradient(#c7e0f008 1px,transparent 1px),#081522;background-size:auto,42px 42px,42px 42px,auto;color:#edf4f7}
+.play-mode-shell{min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(220px,1fr) auto auto;gap:clamp(12px,2vh,22px);padding:clamp(15px,2.7vw,38px) clamp(15px,4.4vw,70px)}
+.play-mode-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:14px;border-bottom:1px solid #42596d}
+.play-mode-brand{display:flex;align-items:center;gap:11px}
+.play-mode-emblem{width:38px;height:38px;display:grid;place-items:center;border:1px solid #df9554;background:#f49a5214;color:#ffb16f;font:700 20px var(--mono);clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%)}
+.play-mode-brand b{display:block;font:700 11px var(--mono);letter-spacing:.15em}
+.play-mode-brand small{display:block;margin-top:4px;color:#819aaf;font:9px var(--mono);letter-spacing:.1em}
+.play-live{display:flex;align-items:center;gap:7px;margin-left:8px;padding:5px 8px;border:1px solid #4e7a70;border-radius:3px;color:#8ce0bd;font:9px var(--mono);letter-spacing:.1em}
+.play-live i{width:6px;height:6px;border-radius:50%;background:#69dbad;box-shadow:0 0 10px #69dbad}
+.play-mode-actions{display:flex;align-items:center;gap:8px}
+.play-mode-actions .btn{min-height:38px;font:10px var(--mono)}
+.play-mode-song{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:8px 0}
+.play-overline{margin:0 0 9px;color:#8ca5b9;font:10px var(--mono);letter-spacing:.2em}
+.play-mode-song h1{font-size:clamp(23px,3.5vw,42px);font-weight:650;letter-spacing:.015em;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.play-song-sub{margin:8px 0 0;color:#7891a7;font:9px var(--mono);letter-spacing:.1em}
+.play-mode-readout{min-width:150px;text-align:right;padding:8px 12px;border-right:2px solid var(--orange);background:linear-gradient(270deg,#f49a5212,transparent)}
+.play-readout-label{display:block;color:#8097ac;font:9px var(--mono);letter-spacing:.15em}
+.play-mode-readout strong{display:block;margin-top:4px;color:#ffc084;font:700 20px var(--mono);font-variant-numeric:tabular-nums}
+.play-mode-readout small{display:block;margin-top:4px;color:#8197a9;font-size:9px}
+.play-lyrics-area{display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(12px,2vw,28px);min-height:0;overflow:hidden;border-top:1px solid #30485e;border-bottom:1px solid #30485e;background:linear-gradient(120deg,#10243a88,#0b1c2c99)}
+.play-lyrics-rail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#6f899f;font:9px var(--mono);letter-spacing:.16em;writing-mode:vertical-rl}
+.play-lyrics-rail i{height:38px;width:1px;background:linear-gradient(var(--orange),#57758e)}
+.play-lyrics-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#3b5871 transparent;scrollbar-width:thin}
+.play-lyrics{max-width:1050px;margin:0 auto;padding:clamp(24px,5vh,60px) clamp(10px,3vw,48px);--lyric-scale:1}
+.play-lyric-line{position:relative;padding:clamp(9px,1.5vh,16px) 16px;margin:3px 0;border-left:2px solid transparent;color:#8296a9;font-size:calc(clamp(19px,2.15vw,30px)*var(--lyric-scale));font-weight:550;line-height:1.55;letter-spacing:.025em;white-space:pre-wrap;overflow-wrap:anywhere;transition:color .2s,background .2s,border-color .2s}
+.play-lyric-line.is-past{color:#627b91}
+.play-lyric-line.is-current{color:#fff1df;border-left-color:var(--orange);background:linear-gradient(90deg,#f49a5220,transparent 85%);text-shadow:0 0 24px #f49a5220}
+.play-lyric-time{display:inline-block;margin-right:12px;vertical-align:middle;color:#dd9b64;font:10px var(--mono);letter-spacing:.04em}
+.play-no-lyrics{padding:15vh 16px;text-align:center;color:#8aa0b5;font-size:16px;line-height:2}
+.play-mode-console{padding:13px clamp(10px,2vw,22px) 11px;border:1px solid #425c72;background:linear-gradient(125deg,#1a354c,#102538);box-shadow:0 14px 35px #0004}
+.play-timeline{max-width:1400px;margin:0 auto}
+.play-time-row{display:flex;justify-content:space-between;margin-bottom:5px;color:#91a6b8;font:10px var(--mono);font-variant-numeric:tabular-nums}
+.play-time-row strong{color:#fff0df}
+.play-timeline input,.play-amplifier input{width:100%;accent-color:var(--orange);cursor:pointer}
+.play-console-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin-top:9px}
+.play-text-tools{display:flex;align-items:center;gap:6px}
+.play-text-tools>span{margin-right:6px;color:#7f98ad;font:9px var(--mono);letter-spacing:.1em}
+.play-text-tools .small{min-width:36px;min-height:34px}
+.play-transport{display:flex;align-items:center;gap:10px}
+.play-transport .small{min-width:42px;min-height:36px}
+.play-mode-play{width:46px;height:46px;border:0;border-radius:6px;background:linear-gradient(145deg,#ffb66f,#e5803c);color:#102133;font-size:19px;font-weight:800;clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%)}
+.play-amplifier{justify-self:end;width:min(260px,100%)}
+.amp-title{display:flex;justify-content:space-between;align-items:center;color:#88a0b4;font:9px var(--mono);letter-spacing:.12em}
+.amp-title strong{color:#ffbd80;font-size:12px}
+.play-amplifier small{display:block;margin-top:3px;color:#71899e;font-size:8px;text-align:right}
+.play-mode-foot{display:flex;justify-content:space-between;gap:10px;color:#688197;font:8px var(--mono);letter-spacing:.08em}
+.play-mode-foot i{color:var(--orange);font-style:normal}
+body.play-mode-active{overflow:hidden}
+@media(max-width:760px){
+ .songhead-actions{gap:5px}.songhead-actions .btn{padding:7px 8px;font-size:9px}
+ .playmode-launch{min-width:auto}
+ .volume-control input{width:62px}
+ .play-mode-shell{padding:12px;gap:10px;grid-template-rows:auto auto minmax(200px,1fr) auto auto}
+ .play-mode-head{padding-bottom:10px}
+ .play-mode-brand{gap:7px}.play-mode-emblem{width:31px;height:31px;font-size:16px}
+ .play-mode-brand b{font-size:9px}.play-mode-brand small{font-size:7px}
+ .play-live{display:none}
+ .play-mode-actions{gap:5px}.play-mode-actions .btn{min-height:34px;padding:6px 8px;font-size:9px}
+ .play-mode-song{align-items:flex-start;flex-direction:column;gap:9px;padding:5px 0}
+ .play-mode-song h1{font-size:clamp(21px,6vw,30px)}
+ .play-mode-readout{min-width:0;width:100%;text-align:left;padding:5px 9px}
+ .play-mode-readout strong{display:inline-block;margin-right:8px;font-size:15px}
+ .play-mode-readout small{display:inline-block}
+ .play-lyrics-area{grid-template-columns:20px minmax(0,1fr);gap:5px}
+ .play-lyrics-rail{font-size:7px}
+ .play-lyrics{padding:25px 5px}
+ .play-lyric-line{padding:9px 10px;font-size:calc(clamp(17px,4.8vw,24px)*var(--lyric-scale))}
+ .play-mode-console{padding:9px 10px}
+ .play-console-row{grid-template-columns:auto 1fr;gap:8px}
+ .play-text-tools{grid-column:1;grid-row:1}
+ .play-transport{grid-column:2;grid-row:1;justify-content:end;gap:5px}
+ .play-amplifier{grid-column:1/-1;grid-row:2;width:100%;padding-top:7px;border-top:1px solid #ffffff16}
+ .play-mode-foot{font-size:7px}
+ .player-shortcut{display:none}
+}
+@media(max-width:390px){
+ .play-mode-brand small{display:none}
+ .play-mode-actions .btn{padding:6px}
+ .play-mode-foot span:last-child{display:none}
+ .play-transport .small{min-width:36px}
+}
+
 </style>
 </head>
 <body>
@@ -241,7 +367,7 @@ input[type=range]{accent-color:var(--orange)}
 <main class="main">
 <section class="empty" id="empty"><div class="emptygraphic">♫</div><p class="kicker">PRACTICE SPACE</p><h1>歌いたい曲から、練習を始めよう。</h1><p>音源を追加すると、歌詞・楽譜・タイムスタンプを<br>まとめて管理できます。</p><label class="btn primary" for="audioFiles">音源を追加する</label></section>
 <section id="workspace" class="hidden">
- <div class="songhead"><div><p class="kicker">NOW PRACTICING</p><h1 id="songtitle"></h1><div class="filename" id="filename"></div></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="rename">曲名を変更</button><button class="btn" id="deleteSong">曲を削除</button></div></div>
+ <div class="songhead"><div><p class="kicker">NOW PRACTICING</p><h1 id="songtitle"></h1><div class="filename" id="filename"></div></div><div class="songhead-actions"><button class="btn primary playmode-launch" id="enterPlayMode"><span aria-hidden="true">⛶</span> プレイモード</button><button class="btn" id="rename">曲名を変更</button><button class="btn danger-outline" id="deleteSong">曲を削除</button></div></div>
  <section class="player" aria-label="音源プレイヤー">
   <div class="playerline"><div class="player-heading"><span class="player-led"></span><span>NOW PLAYING</span><span class="player-shortcut">SPACE 再生・停止　/　← → 5秒移動</span></div><span class="status" id="status">READY</span></div>
   <div class="wave"><canvas id="wave"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置" title="クリックまたはドラッグして再生位置を変更"></div>
@@ -249,9 +375,9 @@ input[type=range]{accent-color:var(--orange)}
   <div class="controls">
     <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">A–B</button></div>
     <div class="transport"><button class="small transport-step" id="back" title="5秒戻る">−5</button><button class="play" id="play" aria-label="再生">▶</button><button class="small transport-step" id="forward" title="5秒進む">＋5</button></div>
-    <div class="volume-control"><button class="small" id="mute" aria-label="ミュート切替" title="ミュート切替">音量</button><input id="volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="音量" title="音量"></div>
+    <div class="volume-control"><button class="small" id="mute" aria-label="ミュート切替" title="ミュート切替">音量</button><input id="volume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）" title="100%を超えると音量を増幅"><output id="volumeLabel" for="volume">80%</output></div>
   </div>
-  <div class="loopstatus"><span id="looptext">区間リピート OFF</span><button class="small" id="gotoLoop">区間を編集 ↗</button></div><audio id="audio" preload="metadata"></audio>
+  <div class="loopstatus"><span id="looptext">区間リピート OFF</span><span class="volume-note" id="volumeHint">OUTPUT / NORMAL</span><button class="small" id="gotoLoop">区間を編集 ↗</button></div><audio id="audio" preload="metadata"></audio>
 </section>
  <nav class="tabs"><button class="tab active" data-tab="lyrics">歌詞</button><button class="tab" data-tab="scores">楽譜・写真</button><button class="tab" data-tab="markers">目印</button><button class="tab" data-tab="sections">練習区間</button></nav>
  <section class="pane" id="lyricsPane"><div class="panehead"><div><p class="kicker">LYRICS</p><h2>歌詞</h2></div><span class="sub">行ごとにタイムタグを設定</span></div><div class="lyricsgrid"><div class="box"><textarea class="editor" id="lyrics" placeholder="歌詞を入力・貼り付けできます。&#10;カーソルがある行に現在時刻を付けると、再生に合わせて同期表示できます。"></textarea><div class="editorfoot"><button class="btn" id="tagline">現在位置をこの行に設定</button><small id="saved" class="sub">自動保存</small></div></div><div class="box"><div class="previewhead">SYNC PREVIEW　<span id="synccount">未同期</span></div><div class="preview" id="lyricpreview"><div class="emptylist">歌詞を入力してください。</div></div></div></div></section>
@@ -265,20 +391,47 @@ input[type=range]{accent-color:var(--orange)}
 <div class="cards" id="scorecards"><div class="emptylist">まだ写真がありません。</div></div></section>
  <section class="pane hidden" id="markersPane"><div class="panehead"><div><p class="kicker">BOOKMARKS</p><h2>タイムスタンプ</h2></div><button class="btn primary" id="addmark">＋ 現在位置に目印</button></div><div class="rows" id="markers"><div class="emptylist">目印はまだありません。</div></div></section>
  <section class="pane hidden" id="sectionsPane"><div class="panehead"><div><p class="kicker">PRACTICE LOOPS</p><h2>練習区間</h2></div></div><div class="builder"><div class="twocol"><div class="field"><label for="start">開始 A（秒）</label><input type="number" min="0" step=".1" id="start" value="0"></div><div class="field"><label for="end">終了 B（秒）</label><input type="number" min=".1" step=".1" id="end" value="10"></div></div><div class="savebar"><input class="field" id="sectionname" placeholder="区間名（例：サビ）"><button class="btn primary" id="savesection">区間を保存</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="setA">A＝現在位置</button><button class="btn" id="setB">B＝現在位置</button></div></div><div class="rows" id="sections"><div class="emptylist">練習区間はまだありません。</div></div></section>
+ <section id="playMode" class="play-mode-screen" hidden aria-label="プレイモード">
+  <div class="play-mode-shell">
+   <header class="play-mode-head">
+    <div class="play-mode-brand"><span class="play-mode-emblem">C</span><div><b>CHORUS / LIVE SESSION</b><small>FIELD AUDIO SYSTEM · 01</small></div><span class="play-live"><i></i> LIVE</span></div>
+    <div class="play-mode-actions"><button class="btn" id="playFullscreen" type="button">⛶ 全画面を解除</button><button class="btn danger-outline" id="playExit" type="button">× 終了</button></div>
+   </header>
+   <section class="play-mode-song">
+    <div><p class="play-overline">ACTIVE TRACK / NOW PLAYING</p><h1 id="playSongTitle">曲名</h1><p class="play-song-sub" id="playSongMeta">CHORUS PRACTICE · LOCAL AUDIO</p></div>
+    <div class="play-mode-readout"><span class="play-readout-label">LYRIC TRACKING</span><strong id="playLinePosition">-- / --</strong><small id="playSyncStatus">歌詞を読み込み中</small></div>
+   </section>
+   <main class="play-lyrics-area">
+    <div class="play-lyrics-rail"><span>LYRICS</span><i></i><span>SYNC</span></div>
+    <div class="play-lyrics-scroll" id="playLyricsScroll"><div class="play-lyrics" id="playLyrics" aria-live="polite"><div class="play-no-lyrics">歌詞を登録すると、ここに表示されます。</div></div></div>
+   </main>
+   <section class="play-mode-console">
+    <div class="play-timeline"><div class="play-time-row"><strong id="playNow">00:00</strong><span id="playDuration">00:00</span></div><input id="playSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+    <div class="play-console-row">
+     <div class="play-text-tools"><span>LYRIC SIZE</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button></div>
+     <div class="play-transport"><button class="small" id="playPrev10" type="button" aria-label="10秒戻る">−10</button><button class="play-mode-play" id="playModePlay" type="button" aria-label="再生">▶</button><button class="small" id="playNext10" type="button" aria-label="10秒進む">＋10</button></div>
+     <div class="play-amplifier"><div class="amp-title"><span>OUTPUT LEVEL</span><strong id="playVolumeLabel">80%</strong></div><input id="playVolume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）"><small id="playVolumeHint">100%超は音量を増幅します</small></div>
+    </div>
+   </section>
+   <footer class="play-mode-foot"><span>CHORUS LAB <i>/</i> PRACTICE DISPLAY</span><span>SPACE PLAY/PAUSE　·　← → SEEK　·　ESC EXIT</span></footer>
+  </div>
+ </section>
 </section>
 </main>
 </div>
-<footer class="footer"><span>CHORUS LAB</span><span>LOCAL FIRST · YOUR MUSIC STAYS ON THIS DEVICE</span><span>v1.0.0</span></footer>
+<footer class="footer"><span>CHORUS LAB</span><span>LOCAL FIRST · YOUR MUSIC STAYS ON THIS DEVICE</span><span>v1.1.0</span></footer>
 <dialog id="scoreDialog" class="dialog"><div class="dialogtop"><h3 id="scoreName">資料</h3><div class="dialog-tools"><button class="btn" id="openCrop">トリミング</button><button class="btn" id="closeScore">閉じる</button></div></div><img class="viewer" id="scoreImage" alt="楽譜・資料"><div class="ocrhead"><div><b>画像内の文字を読み取る</b><small>読み取り結果は確認してから歌詞へ追加できます。</small></div><button class="btn primary" id="runOcr">OCRを実行</button></div><textarea class="ocrtext" id="ocrtext" placeholder="OCR結果がここに表示されます。"></textarea><div class="savebar"><button class="btn" id="copyOcr">コピー</button><button class="btn primary" id="addOcr">歌詞に追加</button></div></dialog>
 <dialog id="cropDialog" class="dialog crop-dialog"><div class="dialogtop"><div><h3>画像をトリミング</h3><small class="crop-subtitle">画像上をドラッグして、残したい範囲を選択</small></div><button class="btn" id="closeCrop">閉じる</button></div><div class="crop-instructions">ドラッグで範囲を選択できます。保存しても元画像は残るので、あとから何度でも切り直せます。</div><div class="crop-stage-wrap"><div class="crop-stage" id="cropStage"><img id="cropSource" alt="トリミング元画像" draggable="false"><div class="crop-selection" id="cropSelection"></div></div></div><div class="crop-footer"><span id="cropDimensions">全体を表示</span><div class="dialog-tools"><button class="btn" id="resetCrop">範囲をリセット</button><button class="btn primary" id="saveCrop">この範囲で保存</button></div></div></dialog>
 <dialog id="backupDialog" class="dialog"><div class="dialogtop"><h3>バックアップ・復元</h3><button class="btn" id="closeBackup">閉じる</button></div><p style="font-size:11px;line-height:1.9;color:#aabbd0">音源・歌詞・目印・練習区間・楽譜写真をJSONファイルにまとめます。別の端末へ移すこともできます。ファイルサイズが大きくなる場合があります。</p><div class="savebar"><button class="btn primary" id="export">バックアップを書き出す</button><label class="btn" for="import">バックアップを復元<input id="import" type="file" accept=".json,application/json" hidden></label></div><p class="sub">復元すると現在の保存データはバックアップの内容に置き換わります。</p></dialog>
-<dialog id="helpDialog" class="dialog"><div class="dialogtop"><h3>使い方</h3><button class="btn" id="closeHelp">閉じる</button></div><p style="font-size:11px;line-height:2;color:#b7c5d7">① 音源を追加して再生します。② 歌詞を貼り付け、タイムタグを付けたい行にカーソルを置いて「現在位置をこの行に設定」を押します。③ 楽譜写真は「楽譜・写真」から追加できます。写真ごとに表示開始時刻（例：01:25）を入力するか、再生中に「現在位置に設定」を押すと、その時刻から自動表示され、次の写真の時刻で切り替わります。トリミングで必要な範囲だけを表示できます。元画像は残ります。OCRは印刷文字を読み取りますが、五線譜の音符認識には対応していません。④ 目印はワンタップでその時刻へ移動、練習区間はAとBの間を繰り返し再生します。保存データはブラウザ内にあります。ブラウザのデータ削除で消えることがあるため、定期的にバックアップしてください。</p></dialog>
+<dialog id="helpDialog" class="dialog"><div class="dialogtop"><h3>使い方</h3><button class="btn" id="closeHelp">閉じる</button></div><p style="font-size:11px;line-height:2;color:#b7c5d7">① 音源を追加して再生します。② 歌詞を貼り付け、タイムタグを付けたい行にカーソルを置いて「現在位置をこの行に設定」を押します。③ 「プレイモード」で曲名と同期歌詞を大きく表示できます。全画面表示にも対応し、Spaceで再生・停止、左右キーで移動できます。④ 音量はOUTPUT LEVELで調整でき、100%を超えると音声を増幅します。最大200%。増幅時はピークを抑える処理を通しますが、音量の上げすぎには注意してください。⑤ 楽譜写真は「楽譜・写真」から追加できます。写真ごとに表示開始時刻（例：01:25）を入力するか、再生中に「ここから表示」を押すと、次の写真の時刻で自動切替します。トリミングしても元画像は残ります。OCRは印刷文字を読み取りますが、五線譜の音符認識には対応していません。⑥ 目印はワンタップで移動、練習区間はAとBの間を繰り返します。データはこのブラウザ内に保存されます。定期的にバックアップしてください。</p></dialog>
 <div class="toast" id="toast"></div>
 <script type="module">
-import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime } from "./core.mjs";
+import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel } from "./core.mjs";
 const $=id=>document.getElementById(id), audio=$('audio');
 let db, songs=[], current=null, audioUrl=null, scoreUrls=[], scoreUrlById=new Map(), scoreItems=[], currentScore=null, scoreUrl=null, loopId=null, loopOn=false, saveTimer=null, pendingLyricsSnapshot=null, lyricsSavePromise=Promise.resolve(), loadedLyricsValue="", lastSaved=0, activeLine=null, ocrWorker=null;
 let cropScore=null, cropPreviewUrl=null, cropRect={x:0,y:0,width:1,height:1}, cropStartPoint=null, cropBeforeDrag=null, cropDragging=false, stageScoreId=null;
+let outputLevel=80,audioContext=null,audioSource=null,audioGain=null,audioPeakGuard=null,audioGraphUnavailable=false;
+let playActiveLine=null,playLyricsSource=null,playLyricScale=1;
 const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
 const time=s=>{s=Math.max(0,Math.floor(Number(s)||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const currentTime=()=>Number(audio.currentTime)||0;
@@ -294,17 +447,20 @@ async function delSong(idv){const t=db.transaction(['songs','scores'],'readwrite
 async function loadSongs(){songs=(await all('songs')).sort((a,b)=>(b.updated||0)-(a.updated||0));renderLibrary();$('count').textContent=songs.length;if(!current&&songs.length)await selectSong(songs[0].id);if(!songs.length){current=null;document.body.classList.remove('has-song');$('workspace').classList.add('hidden');$('empty').classList.remove('hidden')}}
 function renderLibrary(){const box=$('songlist');box.replaceChildren();if(!songs.length){const e=document.createElement('div');e.className='emptylist';e.textContent='音源を追加すると、ここに表示されます。';box.append(e);return}const query=($('songSearch')?.value||'').trim().toLocaleLowerCase();const filtered=songs.filter(s=>!query||String(s.title+' '+s.fileName).toLocaleLowerCase().includes(query));if(!filtered.length){const e=document.createElement('div');e.className='emptylist';e.textContent='一致する曲がありません。';box.append(e);return}filtered.forEach(s=>{const b=document.createElement('button');b.className='song'+(current&&current.id===s.id?' active':'');b.setAttribute('aria-current',current&&current.id===s.id?'true':'false');const icon=document.createElement('span');icon.className='songicon';icon.textContent='♫';const wrap=document.createElement('span');wrap.className='song-copy';const title=document.createElement('span');title.className='songtitle';title.textContent=s.title;const meta=document.createElement('span');meta.className='songmeta';meta.textContent=(s.duration?time(s.duration):'時間取得中')+(s.position>2?' · 続き '+time(s.position):'');wrap.append(title,meta);b.append(icon,wrap);b.onclick=()=>selectSong(s.id);box.append(b)})}
 async function saveCurrent(patch){if(!current)return;const songId=current.id,updated={...current,...patch,updated:Date.now()};await put('songs',updated);const i=songs.findIndex(x=>x.id===songId);if(i>=0)songs[i]=updated;if(current?.id===songId)current=updated;renderLibrary()}
-async function selectSong(idv){await flushLyricsSave();const s=await get('songs',idv);if(!s)return;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);current=s;document.body.classList.add('has-song');audioUrl=URL.createObjectURL(s.audio);audio.src=audioUrl;audio.playbackRate=s.rate||1;audio.volume=Number.isFinite(s.volume)?s.volume:0.8;$('volume').value=audio.volume;$('mute').textContent=audio.muted?'ミュート':'音量';lastSaved=s.position||0;loopOn=false;loopId=null;$('empty').classList.add('hidden');$('workspace').classList.remove('hidden');$('songtitle').textContent=s.title;$('filename').textContent=s.fileName;$('lyrics').value=s.lyrics||'';loadedLyricsValue=s.lyrics||'';$('speed').textContent=(s.rate||1)+'×';$('start').value=0;$('end').value=Math.min(10,s.duration||10);setTab('lyrics');renderLibrary();renderLyrics();await Promise.all([renderMarkers(),renderSections(),renderScores()]);updatePlayer()}
+async function selectSong(idv){await flushLyricsSave();const s=await get('songs',idv);if(!s)return;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);current=s;document.body.classList.add('has-song');audioUrl=URL.createObjectURL(s.audio);audio.src=audioUrl;audio.playbackRate=s.rate||1;outputLevel=Number.isFinite(s.outputLevel)?normalizeOutputLevel(s.outputLevel):normalizeOutputLevel((Number.isFinite(s.volume)?s.volume:0.8)*100);audio.volume=audioGain?1:outputLevel/100;applyOutputLevel(outputLevel);$('mute').textContent=audio.muted?'ミュート':'音量';lastSaved=s.position||0;loopOn=false;loopId=null;$('empty').classList.add('hidden');$('workspace').classList.remove('hidden');$('songtitle').textContent=s.title;$('filename').textContent=s.fileName;$('lyrics').value=s.lyrics||'';loadedLyricsValue=s.lyrics||'';$('speed').textContent=(s.rate||1)+'×';$('start').value=0;$('end').value=Math.min(10,s.duration||10);setTab('lyrics');renderLibrary();renderLyrics();await Promise.all([renderMarkers(),renderSections(),renderScores()]);updatePlayer()}
 function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['lyrics','scores','markers','sections'].forEach(n=>$(n+'Pane').classList.toggle('hidden',n!==tab))}
-function updatePlayer(){const dur=Number.isFinite(audio.duration)?audio.duration:(current?.duration||0),pos=audio.currentTime||0;$('now').textContent=time(pos);$('duration').textContent=time(dur);$('seek').value=dur?Math.round(pos/dur*1000):0;$('play').textContent=audio.paused?'▶':'Ⅱ';$('status').textContent=audio.paused?'READY':'PLAYING';$('status').classList.toggle('on',!audio.paused);drawWave();highlightLyrics()}
+function updatePlayer(){const dur=Number.isFinite(audio.duration)?audio.duration:(current?.duration||0),pos=audio.currentTime||0;$('now').textContent=time(pos);$('duration').textContent=time(dur);$('seek').value=dur?Math.round(pos/dur*1000):0;$('play').textContent=audio.paused?'▶':'Ⅱ';$('status').textContent=audio.paused?'READY':'PLAYING';$('status').classList.toggle('on',!audio.paused);drawWave();highlightLyrics();updatePlayModeProgress()}
 function drawWave(){const c=$('wave'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.floor(r.width*d)),h=Math.max(1,Math.floor(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.clearRect(0,0,w,h);const dur=audio.duration||current?.duration||0,p=dur?Math.max(0,Math.min(1,audio.currentTime/dur)):0;x.fillStyle='#7890b2';x.fillRect(0,h*.43,w,h*.14);x.fillStyle='#ff9854';x.fillRect(0,h*.43,w*p,h*.14);x.fillStyle='#ffcfac';x.beginPath();x.arc(w*p,h*.5,Math.max(3,4*d),0,Math.PI*2);x.fill()}
 function updateLoop(){const sec=current?.sections?.find(s=>s.id===loopId);$('repeat').setAttribute('aria-pressed',String(loopOn));$('looptext').textContent=loopOn&&sec?'REPEAT '+time(sec.a)+' — '+time(sec.b)+' / '+sec.name:'区間リピート OFF'}
 async function addAudio(files){let n=0;for(const f of files){if(!f.type.startsWith('audio/')&&!/\.(mp3|m4a|wav|aac|ogg)$/i.test(f.name))continue;if(f.size>250*1024*1024){toast(f.name+' は250MBを超えます');continue}const s={id:id(),title:f.name.replace(/\.[^.]+$/,''),fileName:f.name,audio:f,duration:0,position:0,rate:1,lyrics:'',cues:[],markers:[],sections:[],created:Date.now()+n,updated:Date.now()+n};try{await put('songs',s);n++}catch(e){toast('保存容量が不足しています。不要データを整理してください。')}}await loadSongs();if(n)await selectSong(songs[0].id);if(n)toast(n+'件を端末に保存しました')}
 async function persistLyricsSnapshot(snapshot){lyricsSavePromise=lyricsSavePromise.catch(()=>{}).then(async()=>{const stored=await get('songs',snapshot.songId);if(!stored)return;const updated={...stored,lyrics:snapshot.lyrics,cues:snapshot.cues,updated:Date.now()};await put('songs',updated);const index=songs.findIndex(x=>x.id===snapshot.songId);if(index>=0)songs[index]=updated;if(current?.id===snapshot.songId){current={...current,lyrics:snapshot.lyrics,cues:snapshot.cues};renderLyrics()}renderLibrary()});await lyricsSavePromise}
 async function flushLyricsSave(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null}const snapshot=pendingLyricsSnapshot;pendingLyricsSnapshot=null;if(snapshot)await persistLyricsSnapshot(snapshot);await lyricsSavePromise}
 function saveLyrics(){if(!current)return;const text=$('lyrics').value,songId=current.id;if(text!==loadedLyricsValue){current={...current,cues:remapLyricCues(loadedLyricsValue,text,current.cues||[]),lyrics:text};loadedLyricsValue=text}pendingLyricsSnapshot={songId,lyrics:text,cues:(current.cues||[]).map(c=>({...c}))};$('saved').textContent='保存中…';if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveTimer=null;const snapshot=pendingLyricsSnapshot;pendingLyricsSnapshot=null;if(snapshot)persistLyricsSnapshot(snapshot).then(()=>{$('saved').textContent='保存済み'}).catch(e=>{console.error(e);$('saved').textContent='保存失敗'})},400)}
-function renderLyrics(){const p=$('lyricpreview'),lines=($('lyrics').value||'').split(/\r?\n/),cues=current?.cues||[];p.replaceChildren();if(!lines.some(x=>x.trim())){p.textContent='歌詞を入力してください。';return}lines.forEach((line,i)=>{const q=document.createElement('div');q.className='lyricline';q.dataset.line=i;const cue=cues.find(x=>x.line===i);if(cue){const t=document.createElement('span');t.className='lyrictime';t.textContent=time(cue.time);q.append(t)}q.append(document.createTextNode(line||'　'));p.append(q)});$('synccount').textContent=cues.length?cues.length+'行を同期':'未同期';highlightLyrics()}
-function highlightLyrics(){const cues=current?.cues||[];if(!cues.length)return;const cue=[...cues].filter(x=>x.time<=(audio.currentTime||0)).sort((a,b)=>b.time-a.time)[0],line=cue?cue.line:null;document.querySelectorAll('.lyricline').forEach(el=>el.classList.toggle('active',line!==null&&Number(el.dataset.line)===line));if(line!==null&&line!==activeLine)document.querySelector('.lyricline[data-line="'+line+'"]')?.scrollIntoView({block:'nearest'});activeLine=line}
+function renderLyrics(){const p=$('lyricpreview'),lines=($('lyrics').value||'').split(/\r?\n/),cues=current?.cues||[];p.replaceChildren();if(!lines.some(x=>x.trim())){p.textContent='歌詞を入力してください。';renderPlayLyrics(true);return}lines.forEach((line,i)=>{const q=document.createElement('div');q.className='lyricline';q.dataset.line=i;const cue=cues.find(x=>x.line===i);if(cue){const t=document.createElement('span');t.className='lyrictime';t.textContent=time(cue.time);q.append(t)}q.append(document.createTextNode(line||'　'));p.append(q)});$('synccount').textContent=cues.length?cues.length+'行を同期':'未同期';renderPlayLyrics(true);highlightLyrics()}
+function activeLyricCue(){return [...(current?.cues||[])].filter(x=>Number.isFinite(x.time)&&x.time<=currentTime()).sort((a,b)=>b.time-a.time)[0]||null}
+function renderPlayLyrics(force=false){const source=$('lyrics').value||'';if(!force&&source===playLyricsSource){updatePlayModeLyrics();return}playLyricsSource=source;const box=$('playLyrics');box.replaceChildren();const lines=source.split(/\r?\n/);if(!source.trim()){const empty=document.createElement('div');empty.className='play-no-lyrics';empty.textContent='歌詞を登録すると、ここに表示されます。';box.append(empty)}else{lines.forEach((line,index)=>{const row=document.createElement('div');row.className='play-lyric-line';row.dataset.line=index;const cue=(current?.cues||[]).find(item=>item.line===index);if(cue){const timeLabel=document.createElement('span');timeLabel.className='play-lyric-time';timeLabel.textContent=time(cue.time);row.append(timeLabel)}row.append(document.createTextNode(line||'　'));box.append(row)})}box.style.setProperty('--lyric-scale',String(playLyricScale));updatePlayModeLyrics(true)}
+function updatePlayModeLyrics(forceScroll=false){if(!current)return;const cues=current.cues||[],cue=activeLyricCue(),line=cue&&Number.isInteger(cue.line)?cue.line:null;document.querySelectorAll('.lyricline').forEach(el=>el.classList.toggle('active',line!==null&&Number(el.dataset.line)===line));document.querySelectorAll('.play-lyric-line').forEach(el=>{const index=Number(el.dataset.line);el.classList.toggle('is-current',line!==null&&index===line);el.classList.toggle('is-past',line!==null&&index<line)});if(line!==null&&(forceScroll||line!==playActiveLine))document.querySelector('.play-lyric-line[data-line="'+line+'"]')?.scrollIntoView({block:'center',behavior:forceScroll?'auto':'smooth'});$('playLinePosition').textContent=line!==null?String(line+1).padStart(2,'0')+' / '+String(($('lyrics').value||'').split(/\r?\n/).length).padStart(2,'0'):'-- / --';$('playSyncStatus').textContent=cues.length?cues.length+' SYNC POINTS':'タイムタグ未設定 · 歌詞全文を表示中';playActiveLine=line}
+function highlightLyrics(){const cues=current?.cues||[];if(!cues.length){document.querySelectorAll('.lyricline').forEach(el=>el.classList.remove('active'));activeLine=null;updatePlayModeLyrics();return}const cue=activeLyricCue(),line=cue?cue.line:null;document.querySelectorAll('.lyricline').forEach(el=>el.classList.toggle('active',line!==null&&Number(el.dataset.line)===line));if(line!==null&&line!==activeLine)document.querySelector('.lyricline[data-line="'+line+'"]')?.scrollIntoView({block:'nearest'});activeLine=line;updatePlayModeLyrics()}
 async function tagLine(){await flushLyricsSave();if(!current)return;const el=$('lyrics'),line=el.value.slice(0,el.selectionStart).split(/\r?\n/).length-1;if(!(el.value.split(/\r?\n/)[line]||'').trim()){toast('行の上にカーソルを置いてください');return}const cues=[...(current.cues||[]).filter(c=>c.line!==line),{line,time:audio.currentTime||0}].sort((a,b)=>a.time-b.time);loadedLyricsValue=el.value;await saveCurrent({lyrics:el.value,cues});renderLyrics();toast((line+1)+'行目を '+time(audio.currentTime)+' に設定しました')}
 async function addMark(){const marks=[...(current.markers||[]),{id:id(),t:audio.currentTime||0,name:'目印 '+time(audio.currentTime||0),note:''}].sort((a,b)=>a.t-b.t);await saveCurrent({markers:marks});renderMarkers();toast('目印を追加しました')}
 async function renderMarkers(){const box=$('markers');box.replaceChildren();const arr=current.markers||[];if(!arr.length){box.innerHTML='<div class="emptylist">目印はまだありません。</div>';return}arr.forEach(m=>{const row=document.createElement('div');row.className='row';const jump=document.createElement('button');jump.className='jump';jump.textContent='▶';jump.onclick=()=>{audio.currentTime=m.t;audio.play()};const main=document.createElement('div');main.className='rowmain';const b=document.createElement('b');b.textContent=m.name;const sm=document.createElement('small');sm.textContent=time(m.t)+(m.note?'　'+m.note:'');main.append(b,sm);const actions=document.createElement('div');actions.className='rowactions';const edit=document.createElement('button');edit.textContent='編集';edit.onclick=async()=>{const name=prompt('目印名',m.name);if(name===null||!name.trim())return;const note=prompt('メモ（任意）',m.note||'');if(note===null)return;await saveCurrent({markers:arr.map(x=>x.id===m.id?{...x,name:name.trim(),note:note.trim()}:x)});renderMarkers()};const del=document.createElement('button');del.textContent='削除';del.onclick=async()=>{if(!confirm('この目印を削除しますか？'))return;await saveCurrent({markers:arr.filter(x=>x.id!==m.id)});renderMarkers();drawWave()};actions.append(edit,del);row.append(jump,main,actions);box.append(row)})}
@@ -316,6 +472,14 @@ function scoreTimeLabel(value){return Number.isFinite(value)?time(value):'未設
 async function setScoreDisplayAt(scoreId,value){const score=await get('scores',scoreId);if(!score)return;let timestamp=null;if(value!==null&&String(value).trim()!==''){timestamp=parseScheduleTime(value);const duration=Number(audio.duration)||Number(current?.duration)||0;if(!Number.isFinite(timestamp)||timestamp<0||(duration>0&&timestamp>duration)){toast('例：01:25 または 85 の形式で、曲の長さ以内を指定してください');return}}score.displayAt=timestamp;await put('scores',score);await renderScores();toast(timestamp===null?'表示時刻を解除しました':time(timestamp)+'から表示します')}
 async function renderScores(){scoreUrls.forEach(URL.revokeObjectURL);scoreUrls=[];scoreUrlById=new Map();const box=$('scorecards');box.replaceChildren();scoreItems=(await all('scores')).filter(x=>x.songId===current.id).sort((a,b)=>{const at=Number.isFinite(a.displayAt)?a.displayAt:Infinity,bt=Number.isFinite(b.displayAt)?b.displayAt:Infinity;return at-bt||(a.created||0)-(b.created||0)});if(!scoreItems.length){const empty=document.createElement('div');empty.className='emptylist';empty.textContent='まだ写真がありません。';box.append(empty);updateScoreStage();return}
 for(const score of scoreItems){const url=URL.createObjectURL(score.displayBlob||score.blob);scoreUrls.push(url);scoreUrlById.set(score.id,url);const card=document.createElement('article');card.className='scorecard';const preview=makeButton('', 'thumb',()=>openScore(score.id));const image=document.createElement('img');image.src=url;image.alt=score.name;preview.append(image);const body=document.createElement('div');body.className='cardbody';const name=document.createElement('strong');name.textContent=score.name;const size=document.createElement('small');size.textContent=(score.size/1048576).toFixed(1)+' MB'+(score.displayBlob?' · トリミング済み':'');const timeEditor=document.createElement('div');timeEditor.className='score-time-editor';const timeLabel=document.createElement('label');timeLabel.textContent='表示開始（分:秒）';const timeInput=document.createElement('input');timeInput.type='text';timeInput.inputMode='decimal';timeInput.placeholder='例 01:25';timeInput.value=Number.isFinite(score.displayAt)?formatScheduleTime(score.displayAt):'';timeInput.setAttribute('aria-label',score.name+'の表示開始時刻（秒）');timeInput.addEventListener('change',()=>setScoreDisplayAt(score.id,timeInput.value));timeLabel.append(timeInput);const timeReadout=document.createElement('span');timeReadout.className='score-time-readout';timeReadout.textContent=Number.isFinite(score.displayAt)?'再生時 '+scoreTimeLabel(score.displayAt):'時間未設定';timeEditor.append(timeLabel,timeReadout);const actions=document.createElement('div');actions.className='cardactions score-actions';actions.append(makeButton('ここから表示','',()=>setScoreDisplayAt(score.id,formatScheduleTime(currentTime()))),makeButton('解除','',()=>setScoreDisplayAt(score.id,null)));const editActions=document.createElement('div');editActions.className='cardactions score-actions';editActions.append(makeButton('トリミング','',()=>openCropDialog(score.id)),makeButton('開く・OCR','',()=>openScore(score.id)));const del=makeButton('削除','danger-small',async()=>{if(!confirm('この写真を削除しますか？'))return;await delScore(score.id);await renderScores()});editActions.append(del);body.append(name,size,timeEditor,actions,editActions);card.append(preview,body);box.append(card)}updateScoreStage()}
+
+function updatePlayModeProgress(){const duration=Number.isFinite(audio.duration)?audio.duration:(current?.duration||0),position=currentTime();$('playNow').textContent=time(position);$('playDuration').textContent=time(duration);$('playSeek').value=duration?Math.round(position/duration*1000):0;$('playModePlay').textContent=audio.paused?'▶':'Ⅱ';$('playModePlay').setAttribute('aria-label',audio.paused?'再生':'一時停止');}
+function seekBy(offset){audio.currentTime=Math.max(0,Math.min(audio.duration||0,currentTime()+offset));updatePlayer();updatePlayModeLyrics(true)}
+function setPlayLyricScale(value){playLyricScale=Math.max(0.8,Math.min(1.6,Math.round(value*10)/10));$('playLyrics').style.setProperty('--lyric-scale',String(playLyricScale))}
+function syncFullscreenState(){const active=!!document.fullscreenElement;$('playFullscreen').textContent=active?'⛶ 全画面を解除':'⛶ 全画面にする';$('playMode').classList.toggle('is-browser-fullscreen',active)}
+function togglePlayFullscreen(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>toast('全画面を解除できませんでした'));return}const target=document.documentElement;if(!target.requestFullscreen){toast('このブラウザでは全画面表示に対応していません');return}target.requestFullscreen({navigationUI:'hide'}).catch(()=>toast('全画面表示にできませんでした。プレイモードは継続します'))}
+function enterPlayMode(){if(!current)return;$('playMode').hidden=false;document.body.classList.add('play-mode-active');$('playSongTitle').textContent=current.title;$('playSongMeta').textContent=(current.fileName||'LOCAL AUDIO').toUpperCase()+' · CHORUS PRACTICE';renderPlayLyrics(true);updatePlayer();const fullscreenRequest=!document.fullscreenElement&&document.documentElement.requestFullscreen?document.documentElement.requestFullscreen({navigationUI:'hide'}):Promise.resolve();flushLyricsSave().then(()=>renderPlayLyrics(true)).catch(error=>console.warn(error));fullscreenRequest.then(syncFullscreenState).catch(()=>{syncFullscreenState();toast('全画面表示にできませんでした。プレイモードは継続します')});}
+async function exitPlayMode(){if($('playMode').hidden)return;$('playMode').hidden=true;document.body.classList.remove('play-mode-active');if(document.fullscreenElement){try{await document.exitFullscreen()}catch(error){console.warn(error)}}syncFullscreenState();$('enterPlayMode').focus({preventScroll:true})}
 function scheduledScores(){return scoreItems.filter(s=>Number.isFinite(s.displayAt)).slice().sort((a,b)=>a.displayAt-b.displayAt||(a.created||0)-(b.created||0))}
 function seekScheduledScore(direction){const list=scheduledScores();if(!list.length){toast('先に画像の表示時刻を設定してください');return}const now=currentTime(),target=direction>0?list.find(s=>s.displayAt>now+0.4):list.filter(s=>s.displayAt<now-0.4).at(-1);if(!target){toast(direction>0?'次の画像はありません':'前の画像はありません');return}audio.currentTime=target.displayAt;updatePlayer();updateScoreStage()}
 function updateStageNavigation(now){const list=scheduledScores();$('stagePrev').disabled=!list.some(s=>s.displayAt<now-0.4);$('stageNext').disabled=!list.some(s=>s.displayAt>now+0.4)}
@@ -339,11 +503,27 @@ async function importData(file){if(!file)return;if(file.size>1024*1024*1024){toa
 function dialog(idv,open){const d=$(idv);if(open)d.showModal();else d.close()}
 $('audioFiles').addEventListener('change',e=>addAudio(e.target.files).then(()=>e.target.value=''));
 $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').style.background='#ff985426'});$('drop').addEventListener('dragleave',()=>$('drop').style.background='');$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').style.background='';addAudio(e.dataTransfer.files)});
-$('play').onclick=async()=>{if(!current)return;if(audio.paused){try{await audio.play()}catch{toast('再生できませんでした')}}else audio.pause();updatePlayer()};
-$('volume').oninput=e=>{audio.volume=Number(e.target.value);if(audio.volume>0)audio.muted=false;$('mute').textContent=audio.muted?'ミュート':'音量'};
-$('volume').onchange=()=>{if(current)saveCurrent({volume:audio.volume}).catch(console.error)};
+async function togglePlayback(){if(!current)return;if(audio.paused){try{if(audioGain&&audioContext?.state==='suspended')await audioContext.resume();await audio.play()}catch(error){console.warn(error);toast('再生できませんでした')}}else audio.pause();updatePlayer()}
+$('play').onclick=togglePlayback;
+$('playModePlay').onclick=togglePlayback;
+function ensureAudioBoost(){if(audioGain)return true;if(audioGraphUnavailable)return false;const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass){audioGraphUnavailable=true;return false}try{audioContext=new AudioContextClass();audioSource=audioContext.createMediaElementSource(audio);audioGain=audioContext.createGain();audioPeakGuard=audioContext.createDynamicsCompressor();audioPeakGuard.threshold.value=-5;audioPeakGuard.knee.value=0;audioPeakGuard.ratio.value=20;audioPeakGuard.attack.value=0.003;audioPeakGuard.release.value=0.14;audioSource.connect(audioGain);audioGain.connect(audioPeakGuard);audioPeakGuard.connect(audioContext.destination);audioGain.gain.value=outputLevel/100;audio.volume=1;return true}catch(error){console.warn('Audio boost unavailable',error);audioGraphUnavailable=true;return false}}
+function syncOutputControls(){const value=outputLevel+'%',boosted=outputLevel>100;['volume','playVolume'].forEach(id=>{const control=$(id);if(control)control.value=String(outputLevel)});['volumeLabel','playVolumeLabel'].forEach(id=>{if($(id))$(id).textContent=value});$('volumeHint').textContent=boosted?'OUTPUT / BOOST +'+(outputLevel-100)+'%':'OUTPUT / NORMAL';$('playVolumeHint').textContent=boosted?'BOOST ACTIVE · PEAK GUARD':'100%超は音量を増幅します';document.body.classList.toggle('output-boosted',boosted)}
+function applyOutputLevel(value){let next=normalizeOutputLevel(value);if(next>100&&!ensureAudioBoost()){next=100;toast('このブラウザでは音量増幅に対応していません。100%まで利用できます')}outputLevel=next;if(audioGain){audio.volume=1;audioGain.gain.setTargetAtTime(outputLevel/100,audioContext.currentTime,0.025)}else audio.volume=outputLevel/100;syncOutputControls()}
+function persistOutputLevel(){if(current)saveCurrent({outputLevel,volume:Math.min(outputLevel,100)/100}).catch(console.error)}
+$('volume').oninput=e=>applyOutputLevel(e.target.value);
+$('volume').onchange=persistOutputLevel;
+$('playVolume').oninput=e=>applyOutputLevel(e.target.value);
+$('playVolume').onchange=persistOutputLevel;
 $('stagePrev').onclick=()=>seekScheduledScore(-1);$('stageNext').onclick=()=>seekScheduledScore(1);
 $('songSearch').addEventListener('input',renderLibrary);
+$('enterPlayMode').onclick=enterPlayMode;
+$('playExit').onclick=()=>exitPlayMode();
+$('playFullscreen').onclick=togglePlayFullscreen;
+$('playPrev10').onclick=()=>seekBy(-10);
+$('playNext10').onclick=()=>seekBy(10);
+$('playSeek').oninput=e=>{if(audio.duration){audio.currentTime=audio.duration*Number(e.target.value)/1000;updatePlayModeLyrics(true)}};
+$('playTextSmaller').onclick=()=>setPlayLyricScale(playLyricScale-0.1);
+$('playTextLarger').onclick=()=>setPlayLyricScale(playLyricScale+0.1);
 $('back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-5);$('forward').onclick=()=>audio.currentTime=Math.min(audio.duration||0,audio.currentTime+5);
 $('seek').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*Number(e.target.value)/1000};
 async function persistPosition(songId,position){const stored=await get('songs',songId);if(!stored)return;const updated={...stored,position,updated:Date.now()};await put('songs',updated);const i=songs.findIndex(x=>x.id===songId);if(i>=0)songs[i]={...songs[i],position};if(current?.id===songId)current={...current,position}}
@@ -351,7 +531,7 @@ audio.ontimeupdate=()=>{updatePlayer();updateScoreStage();if(current&&Math.abs(a
 audio.onplay=updatePlayer;audio.onpause=updatePlayer;audio.onloadedmetadata=async()=>{if(current){await saveCurrent({duration:audio.duration});updatePlayer()}};
 $('speed').onclick=async()=>{const speeds=[.65,.75,.85,.9,1,1.1,1.2,1.25],i=speeds.findIndex(x=>Math.abs(x-audio.playbackRate)<.01),n=speeds[(i+1)%speeds.length];audio.playbackRate=n;$('speed').textContent=n+'×';await saveCurrent({rate:n})};
 $('repeat').onclick=()=>{if(!loopId){const s=current.sections?.[0];if(!s){setTab('sections');toast('先に練習区間を保存してください');return}loopId=s.id}loopOn=!loopOn;updateLoop()};
-$('gotoLoop').onclick=()=>setTab('sections');$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'ミュート':'音量';$('volume').value=audio.muted?0:audio.volume};
+$('gotoLoop').onclick=()=>setTab('sections');$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'ミュート':'音量';$('mute').setAttribute('aria-pressed',String(audio.muted))};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('lyrics').oninput=()=>{saveLyrics()};$('tagline').onclick=tagLine;$('addmark').onclick=addMark;$('setA').onclick=()=>$('start').value=(audio.currentTime||0).toFixed(1);$('setB').onclick=()=>$('end').value=(audio.currentTime||0).toFixed(1);$('savesection').onclick=saveSection;
 $('scoreFiles').onchange=e=>addScores(e.target.files).then(()=>e.target.value='');
@@ -360,7 +540,9 @@ $('addOcr').onclick=async()=>{const t=$('ocrtext').value.trim();if(!t)return toa
 $('rename').onclick=async()=>{const t=prompt('曲名',current.title);if(t&&t.trim()){await saveCurrent({title:t.trim()});$('songtitle').textContent=t.trim()}};
 $('deleteSong').onclick=async()=>{if(!current||!confirm('「'+current.title+'」と関連する歌詞・写真・目印・練習区間を削除しますか？'))return;const oldId=current.id;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=null;current=null;await delSong(oldId);await loadSongs();toast('曲と関連データを削除しました')};
 $('backup').onclick=()=>dialog('backupDialog',true);$('closeBackup').onclick=()=>dialog('backupDialog',false);$('export').onclick=exportData;$('import').onchange=e=>importData(e.target.files[0]);$('help').onclick=()=>dialog('helpDialog',true);$('closeHelp').onclick=()=>dialog('helpDialog',false);
-window.addEventListener('resize',drawWave);document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName,editing=['INPUT','TEXTAREA','SELECT'].includes(tag)||document.activeElement?.isContentEditable,dialogOpen=$('scoreDialog').open||$('cropDialog').open||$('backupDialog').open||$('helpDialog').open;if(editing||dialogOpen)return;if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.code==='ArrowLeft'){e.preventDefault();audio.currentTime=Math.max(0,currentTime()-5)}else if(e.code==='ArrowRight'){e.preventDefault();audio.currentTime=Math.min(audio.duration||0,currentTime()+5)}});
+window.addEventListener('resize',drawWave);
+document.addEventListener('fullscreenchange',syncFullscreenState);
+document.addEventListener('keydown',e=>{if(!$('playMode').hidden&&e.key==='Escape'){e.preventDefault();exitPlayMode();return}const tag=document.activeElement?.tagName,editing=['INPUT','TEXTAREA','SELECT'].includes(tag)||document.activeElement?.isContentEditable,buttonFocused=tag==='BUTTON',dialogOpen=$('scoreDialog').open||$('cropDialog').open||$('backupDialog').open||$('helpDialog').open;if(editing||buttonFocused||dialogOpen)return;if(e.code==='Space'){e.preventDefault();togglePlayback()}else if(e.code==='ArrowLeft'){e.preventDefault();seekBy(-5)}else if(e.code==='ArrowRight'){e.preventDefault();seekBy(5)}});
 window.addEventListener('beforeunload',()=>{if(current&&!audio.paused)put('songs',{...current,position:audio.currentTime,updated:Date.now()});if(audioUrl)URL.revokeObjectURL(audioUrl);scoreUrls.forEach(URL.revokeObjectURL);if(scoreUrl)URL.revokeObjectURL(scoreUrl)});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW registration failed',e)));
 try{await openDB();await loadSongs()}catch(e){console.error(e);toast('ローカルデータベースを開けませんでした')}
