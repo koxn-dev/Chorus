@@ -11,6 +11,9 @@
 - 歌詞と音源を合成する動画書き出し（MP4 / WebMはブラウザ対応時、16:9 / 9:16、720p / 1080p、曲全体 / 練習区間）
 - 動画出力時、未設定の歌詞タイムタグを前後のタグから補間する自動タイミング
 - 曲名・ファイル名で音源ライブラリを検索
+- 工業系タクティカルHUDデザイン（カーボンブラック・アシッドイエロー・シアン、面取り、L字ブラケット、ハッチング）
+- Web Audio APIによるリアルタイムスペクトラム表示
+- 任意でONにできるシンセサイザー操作音（SFXトグル、初期状態OFF）
 - 曲ごとの歌詞保存と、行単位のタイムスタンプ同期
 - 歌詞編集時に既存タイムタグを可能な限り同じ歌詞行へ引き継ぐ
 - 楽譜・資料写真（JPG / PNG / WebP）の保存、拡大表示、元画像を残したトリミング
@@ -51,6 +54,7 @@ OCRの初回実行時は、Tesseract.jsと日本語・英語の認識データ�
 - HTML / CSS / JavaScript ES Modules（ビルド不要）
 - HTMLAudioElement / Web Audio API / MediaRecorder / Canvas Capture Stream
 - IndexedDB
-- `core.mjs`（歌詞タイムタグの対応付け・区間判定）
+- `core.mjs`（歌詞タイムタグの対応付け・区間判定・動画タイムライン）
+- Web Audio API（音量ゲイン、コンプレッサー、FFTスペクトラム、UI効果音）
 - Tesseract.js（OCRを実行するときだけCDNからロード）
 - Web App Manifest / Service Worker
