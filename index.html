@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101c30">
 <meta name="description" content="音源・歌詞・楽譜を端末内で管理する合唱練習アプリ">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <title>Chorus Lab — 合唱練習</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1525;--panel:#14243a;--panel2:#1b304b;--line:#2a3b54;--text:#edf3ff;--muted:#91a4bf;--orange:#ff9854;--green:#58d3a1;--mono:Consolas,monospace;font-family:"Yu Gothic UI",Meiryo,sans-serif}
@@ -23,7 +25,7 @@
 <main class="main">
 <section class="empty" id="empty"><div class="emptygraphic">♫</div><p class="kicker">PRACTICE SPACE</p><h1>歌いたい曲から、練習を始めよう。</h1><p>音源を追加すると、歌詞・楽譜・タイムスタンプを<br>まとめて管理できます。</p><label class="btn primary" for="audioFiles">音源を追加する</label></section>
 <section id="workspace" class="hidden">
- <div class="songhead"><div><p class="kicker">NOW PRACTICING</p><h1 id="songtitle"></h1><div class="filename" id="filename"></div></div><button class="btn" id="rename">曲名を変更</button></div>
+ <div class="songhead"><div><p class="kicker">NOW PRACTICING</p><h1 id="songtitle"></h1><div class="filename" id="filename"></div></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="rename">曲名を変更</button><button class="btn" id="deleteSong">曲を削除</button></div></div>
  <section class="player"><div class="playerline"><span>AUDIO PLAYER</span><span class="status" id="status">READY</span></div><div class="wave"><canvas id="wave"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div><div class="times"><span id="now">00:00</span><span id="duration">00:00</span></div><div class="controls"><div class="sidecontrols"><button class="small" id="speed">1×</button><button class="small" id="repeat" aria-pressed="false">A↔B</button></div><div class="transport"><button class="small" id="back">−5</button><button class="play" id="play">▶</button><button class="small" id="forward">＋5</button></div><div class="sidecontrols"><button class="small" id="mute">音量</button></div></div><div class="loopstatus"><span id="looptext">区間リピート OFF</span><button class="small" id="gotoLoop">区間設定</button></div><audio id="audio" preload="metadata"></audio></section>
  <nav class="tabs"><button class="tab active" data-tab="lyrics">歌詞</button><button class="tab" data-tab="scores">楽譜・写真</button><button class="tab" data-tab="markers">目印</button><button class="tab" data-tab="sections">練習区間</button></nav>
  <section class="pane" id="lyricsPane"><div class="panehead"><div><p class="kicker">LYRICS</p><h2>歌詞</h2></div><span class="sub">行ごとにタイムタグを設定</span></div><div class="lyricsgrid"><div class="box"><textarea class="editor" id="lyrics" placeholder="歌詞を入力・貼り付けできます。&#10;カーソルがある行に現在時刻を付けると、再生に合わせて同期表示できます。"></textarea><div class="editorfoot"><button class="btn" id="tagline">現在位置をこの行に設定</button><small id="saved" class="sub">自動保存</small></div></div><div class="box"><div class="previewhead">SYNC PREVIEW　<span id="synccount">未同期</span></div><div class="preview" id="lyricpreview"><div class="emptylist">歌詞を入力してください。</div></div></div></div></section>
@@ -94,9 +96,11 @@ $('scoreFiles').onchange=e=>addScores(e.target.files).then(()=>e.target.value=''
 $('closeScore').onclick=()=>dialog('scoreDialog',false);$('runOcr').onclick=runOcr;$('copyOcr').onclick=async()=>{try{await navigator.clipboard.writeText($('ocrtext').value);toast('コピーしました')}catch{ $('ocrtext').select();document.execCommand('copy');toast('コピーしました')}};
 $('addOcr').onclick=async()=>{const t=$('ocrtext').value.trim();if(!t)return toast('読み取り結果がありません');const el=$('lyrics'),at=el.selectionStart;el.value=el.value.slice(0,at)+(el.value.trim()?'\n\n':'')+t+el.value.slice(el.selectionEnd);await saveCurrent({lyrics:el.value});renderLyrics();dialog('scoreDialog',false);setTab('lyrics');toast('歌詞に追加しました')};
 $('rename').onclick=async()=>{const t=prompt('曲名',current.title);if(t&&t.trim()){await saveCurrent({title:t.trim()});$('songtitle').textContent=t.trim()}};
+$('deleteSong').onclick=async()=>{if(!current||!confirm('「'+current.title+'」と関連する歌詞・写真・目印・練習区間を削除しますか？'))return;const oldId=current.id;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=null;current=null;await delSong(oldId);await loadSongs();toast('曲と関連データを削除しました')};
 $('backup').onclick=()=>dialog('backupDialog',true);$('closeBackup').onclick=()=>dialog('backupDialog',false);$('export').onclick=exportData;$('import').onchange=e=>importData(e.target.files[0]);$('help').onclick=()=>dialog('helpDialog',true);$('closeHelp').onclick=()=>dialog('helpDialog',false);
 window.addEventListener('resize',drawWave);document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)&&!$('scoreDialog').open&&!$('backupDialog').open&&!$('helpDialog').open){e.preventDefault();$('play').click()}});
 window.addEventListener('beforeunload',()=>{if(current&&!audio.paused)put('songs',{...current,position:audio.currentTime,updated:Date.now()});if(audioUrl)URL.revokeObjectURL(audioUrl);scoreUrls.forEach(URL.revokeObjectURL);if(scoreUrl)URL.revokeObjectURL(scoreUrl)});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW registration failed',e)));
 try{await openDB();await loadSongs()}catch(e){console.error(e);toast('ローカルデータベースを開けませんでした')}
 </script>
 </body>
