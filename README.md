@@ -88,6 +88,6 @@ OCRの初回実行時は、Tesseract.jsと日本語・英語の認識データ�
 - HTMLAudioElement / Web Audio API / MediaRecorder / Canvas Capture Stream
 - IndexedDB
 - `core.mjs`（LRC読み込み、歌詞タイムタグの対応付け、区間判定、動画タイムライン）
-- Web Audio API（音量ゲイン、コンプレッサー、FFTスペクトラム、UI効果音）
+- Web Audio API（音量調整、コンプレッサー、イコライザー、操作音）
 - Tesseract.js（OCRを実行するときだけCDNからロード）
 - Web App Manifest / Service Worker
