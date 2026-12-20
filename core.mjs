@@ -84,3 +84,28 @@ export function activeScoreAt(scores, currentTime) {
     );
   return eligible.length ? eligible[eligible.length - 1] : null;
 }
+
+/** Format seconds as MM:SS or MM:SS.t for image schedule inputs. */
+export function formatScheduleTime(value) {
+  const totalTenths = Math.max(0, Math.round((Number(value) || 0) * 10));
+  const wholeSeconds = Math.floor(totalTenths / 10);
+  const tenths = totalTenths % 10;
+  const minutes = Math.floor(wholeSeconds / 60);
+  const seconds = wholeSeconds % 60;
+  const base = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  return tenths ? `${base}.${tenths}` : base;
+}
+
+/** Parse MM:SS[.t] or a plain number of seconds. */
+export function parseScheduleTime(value) {
+  const input = String(value ?? "").trim();
+  if (!input) return null;
+  const match = input.match(/^(\d{1,4}):(\d{1,2})(?:\.(\d))?$/);
+  if (match) {
+    const seconds = Number(match[2]);
+    if (seconds >= 60) return NaN;
+    return Number(match[1]) * 60 + seconds + Number(match[3] || 0) / 10;
+  }
+  const seconds = Number(input);
+  return Number.isFinite(seconds) ? seconds : NaN;
+}
