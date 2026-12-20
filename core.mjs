@@ -156,6 +156,28 @@ export function parseLrc(value) {
   return { lyrics: lyrics.join("\n"), cues };
 }
 
+/** Parse inline timestamps: lyric,[12.5] or ,[12.5]lyric. */
+export function parseInlineLyricTimes(value) {
+  const lines = String(value ?? '').split(/\r?\n/);
+  const lyrics = [];
+  const cues = [];
+  lines.forEach((source, line) => {
+    let lyric = source;
+    let match = source.match(/^\s*,\[(\d+(?:\.\d{1,3})?)\]\s*(.*)$/);
+    if (match) {
+      const time = Number(match[1]);
+      if (Number.isFinite(time) && time >= 0) { lyric = match[2]; cues.push({ line, time }); }
+    } else {
+      match = source.match(/^(.*?)\s*,\[(\d+(?:\.\d{1,3})?)\]\s*$/);
+      if (match) {
+        const time = Number(match[2]);
+        if (Number.isFinite(time) && time >= 0) { lyric = match[1].trimEnd(); cues.push({ line, time }); }
+      }
+    }
+    lyrics.push(lyric);
+  });
+  return { lyrics: lyrics.join('\n'), cues };
+}
 /** Clamp an output level to the supported 0–200% range in 5% steps. */
 export function normalizeOutputLevel(value) {
   const number = Number(value);
