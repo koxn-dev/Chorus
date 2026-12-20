@@ -687,7 +687,7 @@ body.play-mode-active{overflow:hidden}
 </dialog>
 <div class="toast" id="toast"></div>
 <script type="module">
-import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "./core.mjs";
+import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "./core.mjs";
 const $=id=>document.getElementById(id), audio=$('audio');
 let db, songs=[], current=null, audioUrl=null, scoreUrls=[], scoreUrlById=new Map(), scoreItems=[], currentScore=null, scoreUrl=null, loopId=null, loopOn=false, saveTimer=null, pendingLyricsSnapshot=null, lyricsSavePromise=Promise.resolve(), scoreRemapPromise=Promise.resolve(), loadedLyricsValue="", lastSaved=0, activeLine=null, ocrWorker=null;
 let metronomeSettings={enabled:false,bpm:100,beatsPerBar:4,countInBars:1},metroTimer=null,metroNextBeat=0,metroBeatIndex=0,countInTimer=null,countInActive=false;
