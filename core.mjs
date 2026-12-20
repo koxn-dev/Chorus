@@ -110,6 +110,52 @@ export function parseScheduleTime(value) {
   return Number.isFinite(seconds) ? seconds : NaN;
 }
 
+
+/**
+ * Parse an LRC lyric file into plain lyric lines and line-based time cues.
+ * Supports [MM:SS], [MM:SS.t], [MM:SS.ttt], multiple timestamps per line,
+ * and the optional [offset:+/-milliseconds] header.
+ */
+export function parseLrc(value) {
+  const source = String(value ?? "").replace(/^\uFEFF/, "");
+  const sourceLines = source.split(/\r?\n/);
+  let offsetSeconds = 0;
+
+  for (const line of sourceLines) {
+    const offset = line.match(/^\s*\[offset\s*:\s*([+-]?\d+)\s*\]\s*$/i);
+    if (offset) offsetSeconds = Number(offset[1]) / 1000;
+  }
+
+  const timestampPattern = /\[(\d{1,4}):(\d{1,2})(?:[.,](\d{1,3}))?\]/g;
+  const entries = [];
+
+  sourceLines.forEach((line, sourceIndex) => {
+    const tags = [...line.matchAll(timestampPattern)];
+    if (!tags.length) return;
+
+    const lyric = line.replace(timestampPattern, "").trim();
+    if (!lyric) return;
+
+    tags.forEach((tag, tagIndex) => {
+      const minutes = Number(tag[1]);
+      const seconds = Number(tag[2]);
+      if (seconds >= 60) return;
+
+      const fraction = tag[3] ? Number("0." + tag[3]) : 0;
+      const time = Math.max(0, minutes * 60 + seconds + fraction + offsetSeconds);
+      entries.push({ lyric, time: Number(time.toFixed(3)), sourceIndex, tagIndex });
+    });
+  });
+
+  entries.sort((a, b) =>
+    a.time - b.time || a.sourceIndex - b.sourceIndex || a.tagIndex - b.tagIndex
+  );
+
+  const lyrics = entries.map(entry => entry.lyric);
+  const cues = entries.map((entry, line) => ({ line, time: entry.time }));
+  return { lyrics: lyrics.join("\n"), cues };
+}
+
 /** Clamp an output level to the supported 0–200% range in 5% steps. */
 export function normalizeOutputLevel(value) {
   const number = Number(value);
