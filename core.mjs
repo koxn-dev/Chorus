@@ -109,3 +109,15 @@ export function parseScheduleTime(value) {
   const seconds = Number(input);
   return Number.isFinite(seconds) ? seconds : NaN;
 }
+
+/** Clamp an output level to the supported 0–200% range in 5% steps. */
+export function normalizeOutputLevel(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 80;
+  return Math.min(200, Math.max(0, Math.round(number / 5) * 5));
+}
+
+/** Convert a percentage output level to a Web Audio linear gain factor. */
+export function outputGainForLevel(value) {
+  return normalizeOutputLevel(value) / 100;
+}
