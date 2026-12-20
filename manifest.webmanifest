@@ -1,0 +1,14 @@
+{
+  "name": "Chorus Lab — 合唱練習",
+  "short_name": "Chorus",
+  "description": "音源・歌詞・楽譜を端末内で管理する合唱練習アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1525",
+  "theme_color": "#101c30",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
