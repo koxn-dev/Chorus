@@ -987,6 +987,194 @@ body{height:100dvh;min-height:0;display:flex;flex-direction:column}
  .play-lyrics{padding-top:8px;padding-bottom:8px}
 }
 
+
+
+/* FLUID VIEWPORT FIT // RESPONSIVE WIDTH ENGINE */
+:root{
+ --ui-gutter:clamp(8px,1.8vw,28px);
+ --ui-gap:clamp(5px,.8vw,12px);
+}
+*,*::before,*::after{min-width:0}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.top,.layout,.footer{width:100%;max-width:100%;min-width:0}
+.layout{grid-template-columns:minmax(0,clamp(216px,18vw,276px)) minmax(0,1fr)}
+.layout>aside,.main,#workspace,.songhead,.player,.controls,.volume-control,.lyricsgrid,.pane,.play-mode-shell,.play-mode-head,.play-mode-song,.play-mode-console,.play-console-row{min-width:0;max-width:100%}
+.main{width:100%;min-width:0}
+.songhead>div:first-child{min-width:0;flex:1 1 auto}
+.songhead h1,.filename,.songtitle,.rowmain,.cardbody{min-width:0;overflow-wrap:anywhere}
+.songhead h1{overflow:hidden;text-overflow:ellipsis}
+.songhead-actions{min-width:0;max-width:62%;flex:0 1 auto;flex-wrap:wrap}
+.songhead-actions .btn{min-width:0;white-space:nowrap}
+.player .controls{min-width:0}
+.player .sidecontrols,.player .transport,.player .volume-control{min-width:0}
+.player .volume-control input{min-width:24px;max-width:clamp(40px,8vw,96px)}
+.player .sidecontrols .small{min-width:0}
+.player .transport-step{min-width:0}
+#lyricsPane .lyricsgrid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+#lyricsPane .lyricsgrid>.box{min-width:0}
+#scoresPane .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr))}
+#scoresPane .scorecard,#scoresPane .thumb{min-width:0;max-width:100%}
+#scoresPane .score-stage-foot{min-width:0}
+#scoresPane .score-stage-foot>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play-mode-head,.play-mode-actions,.play-mode-brand,.play-mode-song,.play-console-row{min-width:0}
+.play-mode-actions{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}
+.play-mode-actions .btn{min-width:0;white-space:nowrap}
+.play-mode-song>div:first-child{min-width:0;flex:1 1 auto}
+.play-mode-song h1{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play-mode-readout{flex:0 1 auto;min-width:0}
+.play-lyrics-area,.play-lyrics-scroll{min-width:0;max-width:100%}
+.play-lyrics{width:100%;max-width:100%;overflow-wrap:anywhere}
+.play-console-row>*{min-width:0}
+.play-text-tools,.play-amplifier{min-width:0}
+.play-amplifier input{max-width:100%}
+
+/* Compact horizontal library band for tablets; gives the workspace full width. */
+@media(max-width:980px) and (min-width:701px){
+ .layout{display:flex;flex-direction:column;gap:0}
+ .layout>aside{
+  display:grid;flex:0 0 clamp(76px,12vh,94px);height:clamp(76px,12vh,94px);
+  grid-template-columns:minmax(145px,22%) minmax(0,1fr);
+  grid-template-rows:minmax(25px,1fr) minmax(30px,1fr);
+  gap:5px 12px;padding:7px 12px;border-right:0;border-bottom:1px solid var(--border-strong);
+ }
+ .asidehead{grid-column:1;grid-row:1;min-width:0;margin:0;align-self:center}
+ .asidehead .kicker,.librarylabel,.privacyfoot{display:none}
+ .asidehead h2{font-size:clamp(10px,1.2vw,13px);white-space:nowrap}
+ .count{padding:2px 6px}
+ .drop{grid-column:1;grid-row:2;min-height:30px;height:100%;flex-direction:row;gap:6px;padding:4px 7px}
+ .dropicon{font-size:14px}
+ .drop b{font-size:clamp(8px,.9vw,10px)}
+ .drop small{font-size:clamp(7px,.75vw,9px)}
+ .library-search{grid-column:2;grid-row:1;height:100%;min-height:25px;margin:0;padding:0 9px}
+ .library-search input{font-size:clamp(9px,1vw,11px)}
+ .layout>aside .songlist{
+  grid-column:2;grid-row:2;display:flex;flex-direction:row;gap:5px;
+  min-height:0;height:100%;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0;
+ }
+ .layout>aside .song{flex:0 0 clamp(116px,16vw,168px);min-width:0;min-height:0;height:100%;padding:3px 5px;gap:5px}
+ .songicon{width:24px;height:24px;flex-basis:24px}
+ .songtitle{max-width:100%;font-size:clamp(8px,.9vw,10px)}
+ .songmeta{font-size:7px}
+ .song-active-badge{font-size:6px}
+ .main{flex:1 1 auto;width:100%;max-width:none;height:100%;padding:clamp(7px,1.2vh,12px) var(--ui-gutter) 5px}
+ #workspace>.songhead{gap:8px}
+ #workspace>.songhead .songhead-actions{max-width:58%}
+ #workspace>.player{padding:8px 12px 6px}
+ #workspace .controls{gap:clamp(5px,1vw,12px)}
+ #workspace .volume-control input{width:clamp(42px,8vw,78px)}
+ #workspace>.tabs{margin-top:6px}
+ #workspace>.tabs .tab{padding:7px clamp(8px,1.3vw,14px)}
+ #workspace>.pane:not(.hidden){padding-top:7px}
+ #lyricsPane .editor{font-size:clamp(9px,1vw,11px)}
+ #lyricsPane .lyricline{font-size:clamp(8px,.95vw,10px)}
+ .play-mode-shell{padding-inline:clamp(10px,2.4vw,24px)}
+ .play-mode-actions{gap:5px}
+ .play-mode-actions .btn{padding:5px 7px;font-size:8px}
+ .play-console-row{gap:clamp(6px,1.2vw,12px)}
+}
+
+/* Narrow phones */
+@media(max-width:700px){
+ .layout>aside{height:106px;flex-basis:106px}
+ .layout>aside .songlist{
+  display:flex;flex-direction:row;grid-template-columns:none;grid-auto-rows:auto;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+ }
+ .layout>aside .song{flex:0 0 clamp(118px,42vw,168px);height:100%}
+ .songtitle{max-width:100%}
+ .main{padding-inline:clamp(6px,2vw,10px)}
+ #workspace>.songhead{gap:4px}
+ #workspace>.songhead>div:first-child{flex:1 1 34%;max-width:42%}
+ #workspace .songhead-actions{flex:1 1 58%;max-width:64%;justify-content:flex-end}
+ #workspace .songhead-actions .btn{min-width:0;flex:0 1 auto;padding-inline:clamp(3px,1vw,6px)}
+ #workspace .controls{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ #workspace .sidecontrols,#workspace .transport,#workspace .volume-control{min-width:0}
+ #workspace .sidecontrols .small{min-width:0;white-space:nowrap}
+ #workspace .transport-step{min-width:0}
+ #workspace .volume-control{justify-content:flex-end}
+ #workspace .volume-control input{width:clamp(26px,10vw,54px);max-width:100%}
+ #workspace .volume-control output{min-width:20px}
+ #lyricsPane .lyricsgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .play-mode-head{gap:4px}
+ .play-mode-brand{flex:1 1 auto;min-width:0}
+ .play-mode-brand b{white-space:nowrap}
+ .play-mode-actions{flex:0 1 auto;gap:2px}
+ .play-mode-actions .btn{padding-inline:4px;font-size:6.5px}
+ .play-mode-song{min-width:0}
+ .play-mode-readout{max-width:36%}
+ .play-console-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:3px}
+ .play-text-tools{display:flex;align-items:center;min-width:0;gap:2px}
+ .play-text-tools .small{min-width:0;padding-inline:3px}
+ .play-amplifier{min-width:0}
+ .play-amplifier .amp-title{display:flex;justify-content:space-between;gap:3px}
+ .play-amplifier input{width:100%;min-width:0}
+}
+
+/* Extra compact widths (small phones / split-screen windows). */
+@media(max-width:390px){
+ .top{padding-inline:6px}
+ .brand{gap:4px;font-size:9px;letter-spacing:.06em}
+ .brandmark{width:23px;height:23px;font-size:13px}
+ .topright{gap:2px}
+ .sfx-toggle{min-width:43px;padding:5px 3px;font-size:6px}
+ .top-action{min-width:24px;padding:4px}
+ .layout>aside{padding-inline:6px;column-gap:5px}
+ .asidehead h2{font-size:10px}
+ .drop{gap:3px;padding-inline:3px}
+ .drop b{font-size:7px}
+ .drop small{font-size:6px}
+ .library-search{padding-inline:4px}
+ .library-search input{font-size:7px}
+ .song{flex-basis:118px}
+ .songmeta{display:none}
+ #workspace>.songhead>div:first-child{max-width:36%}
+ #workspace .songhead-actions{max-width:68%;gap:2px}
+ #workspace .songhead-actions .btn{font-size:6px;padding-inline:2px}
+ #workspace .songhead h1{font-size:12px}
+ #workspace .sidecontrols .small{padding-inline:3px;font-size:6px}
+ #workspace .transport{gap:2px}
+ #workspace .play{width:29px;height:29px;flex-basis:29px}
+ #workspace .transport-step{font-size:6px;padding-inline:2px}
+ #workspace .volume-control .small{font-size:6px;padding-inline:2px}
+ #workspace .volume-control input{width:25px}
+ #workspace .volume-control output{font-size:6px;min-width:17px}
+ #workspace>.tabs .tab{font-size:6px}
+ #lyricsPane .editorfoot .btn{font-size:6px}
+ .play-mode-brand b{font-size:7px;letter-spacing:.06em}
+ .play-mode-emblem{width:21px;height:21px}
+ .play-mode-actions .btn{font-size:6px;padding:3px}
+ .play-mode-readout{min-width:0;padding-inline:4px}
+ .play-mode-readout strong{font-size:9px}
+ .play-text-tools>span{display:none}
+ .play-text-tools .small{font-size:6px;padding-inline:2px}
+ .play-mode-play{width:30px;height:30px}
+ .play-amplifier .amp-title{font-size:6px}
+}
+
+/* If the browser window is short, reclaim vertical space without changing proportions. */
+@media(max-height:560px){
+ .top{height:46px;flex-basis:46px}
+ .footer{height:20px;flex-basis:20px}
+ .layout{height:calc(100dvh - 66px)}
+ .layout>aside{padding-block:5px}
+ .drop{min-height:25px}
+ .main{padding-top:4px}
+ #workspace>.songhead{padding-bottom:3px;margin-bottom:3px}
+ #workspace>.player{padding-block:3px}
+ #workspace .wave{height:9px;margin:2px 0}
+ #workspace .controls{padding-block:2px}
+ #workspace>.tabs{margin-top:3px}
+ #workspace>.tabs .tab{padding-block:4px}
+ #workspace>.pane:not(.hidden){padding-top:3px}
+ #lyricsPane .panehead,#scoresPane .panehead,#markersPane .panehead,#sectionsPane .panehead{margin-bottom:3px}
+ #scoresPane .score-stage{display:none}
+ .play-mode-shell{padding-block:4px;gap:3px}
+ .play-mode-head{padding-bottom:3px}
+ .play-mode-console{padding-block:4px}
+ .play-mode-play{width:28px;height:28px}
+ .play-lyrics{padding-block:4px}
+}
+
 </style>
 </head>
 <body>
