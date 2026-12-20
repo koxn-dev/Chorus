@@ -89,7 +89,7 @@ async function readStore(page, name) {
       const db = request.result;
       const tx = db.transaction(storeName, "readonly");
       const get = tx.objectStore(storeName).getAll();
-      get.onsuccess = () => { resolve(get.result); db.close(); };
+      get.onsuccess = () => { resolve(get.result.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, value instanceof Blob ? { size: value.size, type: value.type } : value])))); db.close(); };
       get.onerror = () => { reject(get.error); db.close(); };
     };
   }), name);
@@ -282,7 +282,9 @@ try {
   }));
   assert.equal(exportCheck.enabled, exportCheck.formats.length > 0
     && typeof MediaRecorder === "function"
-    && typeof HTMLCanvasElement.prototype.captureStream === "function");
+    && typeof HTMLCanvasElement.prototype.captureStream === "function"
+    && typeof (window.AudioContext || window.webkitAudioContext)?.prototype?.createMediaStreamDestination === "function"
+    && typeof window.MediaStream === "function");
   await page.locator("#closeVideoExport").click();
 
   await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistrations()).length > 0);
