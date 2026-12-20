@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .library-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:10px}
 .library-search input::placeholder{color:#737c85}
 .library-search kbd{display:none}
-.songlist{display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#424950 transparent}
+.songlist{display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .song{display:flex;align-items:center;gap:8px;width:100%;min-height:43px;padding:5px 6px;border:1px solid transparent;border-left:2px solid transparent;background:transparent;text-align:left}
 .song:hover{background:#ffffff08}
 .song.active{border-color:#3d4145;border-left-color:var(--accent);background:var(--accent-soft)}
@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .keycap{display:inline-block;margin-left:5px;padding:2px 4px;border:1px solid var(--border);color:var(--accent);font:8px var(--mono)}
 .previewhead{flex:0 0 auto;padding:7px 9px;border-bottom:1px solid var(--border);color:var(--muted);font:8px var(--mono)}
 .previewhead span{color:var(--cyan)}
-.preview{flex:1 1 auto;height:auto;min-height:0;overflow:auto;padding:6px;scrollbar-width:thin;scrollbar-color:#424950 transparent}
+.preview{flex:1 1 auto;height:auto;min-height:0;overflow:auto;padding:6px;scrollbar-width:none}
 .lyricline{margin:1px 0;padding:5px 7px;border-left:2px solid transparent;color:var(--muted);font-size:10px;line-height:1.55}
 .lyricline.active{border-left-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .lyrictime{margin-right:7px;color:var(--cyan);font:8px var(--mono)}
@@ -168,7 +168,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .score-stage-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .score-stage-nav .btn{min-height:25px;padding:4px 7px;font-size:8px}
 .stage-nav-hint{color:var(--muted);font-size:8px;text-align:center}
-.cards{display:grid;flex:1 1 auto;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));grid-auto-rows:min-content;align-content:start;gap:7px;min-height:0;overflow:auto;padding:1px 1px 4px;scrollbar-width:thin;scrollbar-color:#424950 transparent}
+.cards{display:grid;flex:1 1 auto;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));grid-auto-rows:min-content;align-content:start;gap:7px;min-height:0;overflow:auto;padding:1px 1px 4px;scrollbar-width:none}
 .scorecard{min-width:0;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
 .thumb{display:block;width:100%;height:clamp(48px,8vh,76px);padding:0;border:0;background:#0d1013}
 .thumb img{display:block;width:100%;height:100%;object-fit:contain}
@@ -184,7 +184,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .score-actions{display:flex;flex-wrap:wrap;gap:4px}
 
 /* Markers and practice sections */
-.rows{display:flex;flex:1 1 auto;flex-direction:column;gap:5px;min-height:0;overflow:auto;padding:1px 1px 5px;scrollbar-width:thin;scrollbar-color:#424950 transparent}
+.rows{display:flex;flex:1 1 auto;flex-direction:column;gap:5px;min-height:0;overflow:auto;padding:1px 1px 5px;scrollbar-width:none}
 .row{display:flex;flex:0 0 auto;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:1px solid var(--border);background:var(--surface)}
 .jump{display:grid;flex:0 0 29px;place-items:center;width:29px;min-height:28px;padding:4px;color:var(--accent)}
 .rowmain{flex:1;min-width:0}
@@ -199,7 +199,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .field input,.field select,.field textarea{width:100%;min-width:0;padding:7px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text);font:10px var(--mono)}
 .field input:focus,.field select:focus{border-color:var(--accent)}
 .savebar{display:flex;align-items:center;gap:6px;margin-top:7px}
-.savebar input{flex:1;min-width:0}
+.savebar input{flex:1;min-width:0;padding:7px 8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:10px}
 .savebar .btn{white-space:nowrap}
 .builder>div[style]{gap:5px!important;margin-top:6px!important}
 .emptylist.hatching-pattern{background:var(--surface)}
@@ -838,6 +838,7 @@ $('closeScore').onclick=()=>dialog('scoreDialog',false);$('openCrop').onclick=()
 $('addOcr').onclick=async()=>{const t=$('ocrtext').value.trim();if(!t)return toast('読み取り結果がありません');const el=$('lyrics'),at=el.selectionStart;el.value=el.value.slice(0,at)+(el.value.trim()?'\n\n':'')+t+el.value.slice(el.selectionEnd);await saveCurrent({lyrics:el.value});renderLyrics();dialog('scoreDialog',false);setTab('lyrics');toast('歌詞に追加しました')};
 $('rename').onclick=async()=>{const t=prompt('曲名',current.title);if(t&&t.trim()){await saveCurrent({title:t.trim()});$('songtitle').textContent=t.trim()}};
 $('deleteSong').onclick=async()=>{if(!current||!confirm('「'+current.title+'」と関連する歌詞・写真・目印・練習区間を削除しますか？'))return;const oldId=current.id;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=null;current=null;await delSong(oldId);await loadSongs();toast('曲と関連データを削除しました')};
+document.querySelectorAll('.track-more .more-menu .btn').forEach(button=>button.addEventListener('click',()=>button.closest('details')?.removeAttribute('open')));
 $('backup').onclick=()=>dialog('backupDialog',true);$('closeBackup').onclick=()=>dialog('backupDialog',false);$('export').onclick=exportData;$('import').onchange=e=>importData(e.target.files[0]);$('help').onclick=()=>dialog('helpDialog',true);$('closeHelp').onclick=()=>dialog('helpDialog',false);
 window.addEventListener('resize',drawWave);
 document.addEventListener('fullscreenchange',syncFullscreenState);
