@@ -456,7 +456,52 @@ body.play-mode-active{overflow:hidden}
 body{background:var(--bg-canvas)!important;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)!important;background-size:32px 32px!important;color:var(--text-primary);font-family:'Noto Sans JP','BIZ UDGothic','Yu Gothic UI',Meiryo,sans-serif}
 button,input,textarea,select{font:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
-*{box-shadow:none!important}
+
+*{box-shadow:none!important;border-radius:0!important}
+.player,.box,.builder,.score-stage,.scorecard,.row,.play-mode-console{
+ background-image:
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color)),
+  linear-gradient(var(--bracket-color),var(--bracket-color));
+ background-size:8px 1px,1px 8px,8px 1px,1px 8px,8px 1px,1px 8px,8px 1px,1px 8px;
+ background-position:top left,top left,top right,top right,bottom left,bottom left,bottom right,bottom right;
+ background-repeat:no-repeat;
+}
+.player:before,.player:after,.box:before,.box:after,.builder:before,.builder:after,.score-stage:before,.score-stage:after,.scorecard:before,.scorecard:after,.row:before,.row:after,.play-mode-console:before,.play-mode-console:after{display:none}
+.drop:before,.drop:after{display:none}
+.drop{background-image:
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color)),
+ linear-gradient(var(--bracket-color),var(--bracket-color));
+ background-size:10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px;
+ background-position:top left,top left,top right,top right,bottom left,bottom left,bottom right,bottom right;
+ background-repeat:no-repeat;
+}
+.drop:hover,.drop.is-dragover{background-image:
+ repeating-linear-gradient(-45deg,rgba(255,230,0,.12),rgba(255,230,0,.12) 4px,transparent 4px,transparent 10px),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary)),
+ linear-gradient(var(--accent-primary),var(--accent-primary));
+ background-size:auto,10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px;
+ background-position:center,top left,top left,top right,top right,bottom left,bottom left,bottom right,bottom right;
+ background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+
 .top{height:66px;padding-inline:clamp(12px,2.2vw,30px);background:#0D0E10;border-bottom:1px solid var(--border-strong);backdrop-filter:none}
 .brand{gap:9px;font:700 13px var(--mono);letter-spacing:.12em}
 .brandmark{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--accent-primary);border-radius:0;background:transparent;color:var(--accent-primary);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
