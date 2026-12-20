@@ -352,6 +352,23 @@ body.play-mode-active{overflow:hidden}
  .play-transport .small{min-width:36px}
 }
 
+
+@media(max-width:700px){
+ .controls{gap:2px}
+ .sidecontrols{gap:3px}
+ .sidecontrols .small{padding-inline:5px}
+ .transport{gap:4px}
+ .transport-step{min-width:31px;padding-inline:4px}
+ .volume-control{gap:3px}
+ .volume-control .small{min-width:31px;padding-inline:4px;font-size:8px}
+ .volume-control input{width:42px}
+ .volume-control output{min-width:31px;font-size:8px}
+}
+@media(max-width:390px){
+ .volume-control input{width:34px}
+ .volume-control output{min-width:27px}
+}
+
 </style>
 </head>
 <body>
@@ -395,16 +412,16 @@ body.play-mode-active{overflow:hidden}
   <div class="play-mode-shell">
    <header class="play-mode-head">
     <div class="play-mode-brand"><span class="play-mode-emblem">C</span><div><b>CHORUS / LIVE SESSION</b><small>FIELD AUDIO SYSTEM · 01</small></div><span class="play-live"><i></i> LIVE</span></div>
-    <div class="play-mode-actions"><button class="btn" id="playFullscreen" type="button">⛶ 全画面を解除</button><button class="btn danger-outline" id="playExit" type="button">× 終了</button></div>
+    <div class="play-mode-actions"><button class="btn" id="playFullscreen" type="button">⛶ 全画面にする</button><button class="btn danger-outline" id="playExit" type="button">× 終了</button></div>
    </header>
    <section class="play-mode-song">
     <div><p class="play-overline">ACTIVE TRACK / NOW PLAYING</p><h1 id="playSongTitle">曲名</h1><p class="play-song-sub" id="playSongMeta">CHORUS PRACTICE · LOCAL AUDIO</p></div>
     <div class="play-mode-readout"><span class="play-readout-label">LYRIC TRACKING</span><strong id="playLinePosition">-- / --</strong><small id="playSyncStatus">歌詞を読み込み中</small></div>
    </section>
-   <main class="play-lyrics-area">
+   <section class="play-lyrics-area">
     <div class="play-lyrics-rail"><span>LYRICS</span><i></i><span>SYNC</span></div>
     <div class="play-lyrics-scroll" id="playLyricsScroll"><div class="play-lyrics" id="playLyrics" aria-live="polite"><div class="play-no-lyrics">歌詞を登録すると、ここに表示されます。</div></div></div>
-   </main>
+   </section>
    <section class="play-mode-console">
     <div class="play-timeline"><div class="play-time-row"><strong id="playNow">00:00</strong><span id="playDuration">00:00</span></div><input id="playSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
     <div class="play-console-row">
