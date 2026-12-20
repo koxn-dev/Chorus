@@ -121,3 +121,69 @@ export function normalizeOutputLevel(value) {
 export function outputGainForLevel(value) {
   return normalizeOutputLevel(value) / 100;
 }
+
+
+/** Return 16:9 or 9:16 canvas dimensions at the selected short-edge resolution. */
+export function videoCanvasDimensions(aspect = "landscape", quality = "1080") {
+  const shortSide = quality === "720" ? 720 : 1080;
+  return aspect === "portrait"
+    ? { width: shortSide, height: Math.round(shortSide * 16 / 9) }
+    : { width: Math.round(shortSide * 16 / 9), height: shortSide };
+}
+
+/**
+ * Build a video lyric timeline relative to a selected audio segment.
+ * Existing in-range cues remain exact; missing non-empty lines are interpolated
+ * between neighbouring cues when autoSync is enabled.
+ */
+export function buildVideoCueTimeline(lyrics, cues = [], startTime = 0, endTime = 0, autoSync = true) {
+  const start = Number(startTime);
+  const end = Number(endTime);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) return [];
+  const lines = String(lyrics ?? "").split(/\r?\n/);
+  const nonEmpty = lines.flatMap((line, index) => line.trim() ? [index] : []);
+  if (!nonEmpty.length) return [];
+
+  const valid = new Map();
+  for (const cue of cues || []) {
+    const line = Number(cue?.line);
+    const time = Number(cue?.time);
+    if (Number.isInteger(line) && nonEmpty.includes(line) && Number.isFinite(time) && time >= start && time <= end) {
+      if (!valid.has(line) || time < valid.get(line)) valid.set(line, time);
+    }
+  }
+
+  const anchors = nonEmpty
+    .filter(line => valid.has(line))
+    .map(line => ({ line, time: valid.get(line) }))
+    .sort((a, b) => a.line - b.line);
+
+  if (!autoSync) {
+    return anchors.map(cue => ({ line: cue.line, time: cue.time - start }))
+      .sort((a, b) => a.time - b.time || a.line - b.line);
+  }
+
+  const firstLine = nonEmpty[0];
+  const lastLine = nonEmpty[nonEmpty.length - 1];
+  return nonEmpty.map((line, index) => {
+    if (valid.has(line)) return { line, time: valid.get(line) - start };
+    const left = [...anchors].reverse().find(anchor => anchor.line < line);
+    const right = anchors.find(anchor => anchor.line > line);
+    let absolute;
+    if (left && right) {
+      const fraction = (line - left.line) / (right.line - left.line);
+      absolute = left.time + (right.time - left.time) * fraction;
+    } else if (right) {
+      const lineSpan = right.line - firstLine;
+      const fraction = lineSpan > 0 ? (line - firstLine) / lineSpan : 0;
+      absolute = start + (right.time - start) * fraction;
+    } else if (left) {
+      const lineSpan = lastLine - left.line;
+      const fraction = lineSpan > 0 ? (line - left.line) / lineSpan : 0;
+      absolute = left.time + (end - left.time) * fraction;
+    } else {
+      absolute = start + (end - start) * index / nonEmpty.length;
+    }
+    return { line, time: Math.max(0, Math.min(end - start, absolute - start)) };
+  }).sort((a, b) => a.time - b.time || a.line - b.line);
+}
