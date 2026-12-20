@@ -275,15 +275,13 @@ input[type=range]{accent-color:var(--orange)}
 <dialog id="helpDialog" class="dialog"><div class="dialogtop"><h3>使い方</h3><button class="btn" id="closeHelp">閉じる</button></div><p style="font-size:11px;line-height:2;color:#b7c5d7">① 音源を追加して再生します。② 歌詞を貼り付け、タイムタグを付けたい行にカーソルを置いて「現在位置をこの行に設定」を押します。③ 楽譜写真は「楽譜・写真」から追加できます。写真ごとに表示開始時刻（例：01:25）を入力するか、再生中に「現在位置に設定」を押すと、その時刻から自動表示され、次の写真の時刻で切り替わります。トリミングで必要な範囲だけを表示できます。元画像は残ります。OCRは印刷文字を読み取りますが、五線譜の音符認識には対応していません。④ 目印はワンタップでその時刻へ移動、練習区間はAとBの間を繰り返し再生します。保存データはブラウザ内にあります。ブラウザのデータ削除で消えることがあるため、定期的にバックアップしてください。</p></dialog>
 <div class="toast" id="toast"></div>
 <script type="module">
-import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt } from "./core.mjs";
+import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime } from "./core.mjs";
 const $=id=>document.getElementById(id), audio=$('audio');
 let db, songs=[], current=null, audioUrl=null, scoreUrls=[], scoreUrlById=new Map(), scoreItems=[], currentScore=null, scoreUrl=null, loopId=null, loopOn=false, saveTimer=null, pendingLyricsSnapshot=null, lyricsSavePromise=Promise.resolve(), loadedLyricsValue="", lastSaved=0, activeLine=null, ocrWorker=null;
 let cropScore=null, cropPreviewUrl=null, cropRect={x:0,y:0,width:1,height:1}, cropStartPoint=null, cropBeforeDrag=null, cropDragging=false, stageScoreId=null;
 const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
 const time=s=>{s=Math.max(0,Math.floor(Number(s)||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const currentTime=()=>Number(audio.currentTime)||0;
-const formatScheduleTime=s=>{const value=Math.max(0,Number(s)||0),whole=Math.floor(value),fraction=Math.round((value-whole)*10);return time(whole)+(fraction?'.'+fraction:'')};
-const parseScheduleTime=value=>{const text=String(value??'').trim();if(!text)return null;const mmss=text.match(/^(\d{1,4}):(\d{1,2})(?:\.(\d))?$/);if(mmss){const seconds=Number(mmss[2]);if(seconds>=60)return NaN;return Number(mmss[1])*60+seconds+(Number(mmss[3]||0)/10)}const number=Number(text);return Number.isFinite(number)?number:NaN};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('chorus-lab',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('songs',{keyPath:'id'});const s=d.createObjectStore('scores',{keyPath:'id'});s.createIndex('songId','songId')};r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
