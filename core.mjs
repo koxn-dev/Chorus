@@ -123,6 +123,23 @@ export function outputGainForLevel(value) {
 }
 
 
+/** Normalize five-band equalizer settings to safe, bounded gain values. */
+export function normalizeEqualizerSettings(settings = {}) {
+  const source = Array.isArray(settings?.gains) ? settings.gains : [];
+  const gains = Array.from({ length: 5 }, (_, index) => {
+    const value = Number(source[index]);
+    if (!Number.isFinite(value)) return 0;
+    return Math.min(9, Math.max(-9, Math.round(value * 2) / 2));
+  });
+  return {
+    enabled: settings?.enabled !== false,
+    preset: typeof settings?.preset === "string" && settings.preset.trim()
+      ? settings.preset.trim()
+      : "flat",
+    gains,
+  };
+}
+
 /** Return 16:9 or 9:16 canvas dimensions at the selected short-edge resolution. */
 export function videoCanvasDimensions(aspect = "landscape", quality = "1080") {
   const shortSide = quality === "720" ? 720 : 1080;

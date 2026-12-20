@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, videoCanvasDimensions, buildVideoCueTimeline } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -134,4 +134,19 @@ test("video cue timeline shifts section times and can disable automatic timing",
     { line: 1, time: 10 },
     { line: 2, time: 20 }
   ]);
+});
+
+test("normalizeEqualizerSettings bounds five EQ bands to half-decibel steps", () => {
+  assert.deepEqual(
+    normalizeEqualizerSettings({ enabled: false, preset: "custom", gains: [-12, -1.24, 0.24, 4.26, 11, 99] }),
+    { enabled: false, preset: "custom", gains: [-9, -1, 0, 4.5, 9] }
+  );
+  assert.deepEqual(
+    normalizeEqualizerSettings(),
+    { enabled: true, preset: "flat", gains: [0, 0, 0, 0, 0] }
+  );
+  assert.deepEqual(
+    normalizeEqualizerSettings({ gains: ["bad", 2.25] }).gains,
+    [0, 2.5, 0, 0, 0]
+  );
 });

@@ -683,6 +683,60 @@ kbd,.keycap{display:inline-block;padding:2px 4px;border:1px solid var(--border-s
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+
+/* PARAMETRIC EQ / FIELD AUDIO PROCESSING PANEL */
+.eq-dialog{width:min(720px,calc(100vw - 22px));max-height:min(90vh,760px);padding:18px}
+.eq-dialog .dialogtop{align-items:flex-start;margin-bottom:11px}
+.eq-dialog .dialogtop h3{margin:0;color:var(--text-primary);font:700 17px 'Noto Sans JP',Meiryo,sans-serif;letter-spacing:.04em}
+.eq-intro{margin:0 0 14px;color:var(--text-secondary);font-size:10px;line-height:1.75}
+.eq-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--border-strong);border-left:3px solid var(--accent-primary);background:var(--bg-inset)}
+.eq-enable{display:flex;align-items:center;gap:9px;color:var(--text-primary);font:10px var(--mono);letter-spacing:.09em}
+.eq-enable input{width:16px;height:16px;accent-color:var(--accent-primary)}
+.eq-enable strong{color:var(--accent-cyan);font:700 9px var(--mono)}
+.eq-preset-state,.eq-section-label{color:var(--text-secondary);font:8px var(--mono);letter-spacing:.13em}
+.eq-preset-block{margin-top:16px}
+.eq-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.eq-preset{min-height:34px;padding:7px 10px;font:8px var(--mono);letter-spacing:.04em}
+.eq-preset.active{border-color:var(--accent-primary);background:rgba(255,230,0,.1);color:var(--accent-primary)}
+.eq-graph{position:relative;margin-top:15px;padding:11px 12px 10px;border:1px solid var(--border-strong);background-color:var(--bg-inset);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px}
+.eq-graph-head{display:flex;justify-content:space-between;gap:8px;color:var(--text-secondary);font:8px var(--mono);letter-spacing:.1em}
+.eq-graph-head b{color:var(--accent-primary);font-weight:600}
+.eq-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:190px;padding:15px 3px 3px}
+.eq-band{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.eq-band>span{color:var(--text-secondary);font:8px var(--mono);letter-spacing:.06em;text-align:center}
+.eq-band output{min-width:48px;color:var(--accent-primary);font:700 10px var(--mono);font-variant-numeric:tabular-nums;text-align:center}
+.eq-band small{color:var(--text-muted);font:8px var(--mono);white-space:nowrap}
+.eq-range{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:22px;height:112px;margin:0;accent-color:var(--accent-primary);background:transparent;cursor:ns-resize}
+.eq-range::-webkit-slider-runnable-track{width:3px;background:linear-gradient(to bottom,rgba(0,240,255,.5),rgba(255,255,255,.18),rgba(255,230,0,.6));border:0}
+.eq-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:8px;border:1px solid var(--accent-primary);border-radius:0;background:var(--accent-primary);box-shadow:none}
+.eq-range::-moz-range-track{width:3px;background:linear-gradient(to bottom,rgba(0,240,255,.5),rgba(255,255,255,.18),rgba(255,230,0,.6))}
+.eq-range::-moz-range-thumb{width:14px;height:8px;border:1px solid var(--accent-primary);border-radius:0;background:var(--accent-primary)}
+.eq-range:disabled{opacity:.35;cursor:not-allowed}
+.eq-zero-line{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--text-muted);font:7px var(--mono)}
+.eq-zero-line i{height:1px;flex:1;background:var(--border-subtle)}
+.eq-note{margin-top:12px;padding:10px 12px;border:1px solid var(--border-subtle);border-left:2px solid var(--accent-cyan);background:#10191D;color:var(--text-secondary);font-size:9px;line-height:1.8}
+.eq-note strong{color:var(--accent-cyan);font:700 8px var(--mono);letter-spacing:.08em}
+.eq-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--text-muted);font-size:8px;line-height:1.6}
+.eq-footer .btn{flex:0 0 auto;min-height:33px;font-size:8px}
+.eq-launch{display:inline-flex;align-items:center;gap:5px;border-color:rgba(255,230,0,.48);color:var(--accent-primary)}
+.eq-launch small{color:var(--accent-cyan);font:7px var(--mono)}
+@media(max-width:700px){
+ .eq-dialog{padding:12px}
+ .eq-bands{min-height:175px;gap:3px;padding-inline:0}
+ .eq-range{height:98px}
+ .eq-band>span{font-size:7px;letter-spacing:0}
+ .eq-band output{min-width:42px;font-size:9px}
+ .eq-band small{font-size:7px}
+ .eq-presets{display:grid;grid-template-columns:1fr 1fr}
+ .eq-preset{width:100%;padding:6px 4px;font-size:7px}
+ .eq-graph{padding:9px 7px}
+ .eq-graph-head{font-size:7px}
+ .eq-footer{align-items:flex-start}
+ .eq-footer span{max-width:65%}
+ .eq-launch small{display:none}
+ .play-text-tools .eq-launch{min-width:34px}
+}
+
 </style>
 </head>
 <body>
@@ -704,7 +758,7 @@ kbd,.keycap{display:inline-block;padding:2px 4px;border:1px solid var(--border-s
   <div class="wave"><canvas id="wave" aria-label="リアルタイム音声スペクトラム"></canvas><div class="wave-ruler" aria-hidden="true"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置" title="クリックまたはドラッグして再生位置を変更"></div>
   <div class="times"><strong id="now">00:00</strong><span class="time-divider">/</span><span id="duration">00:00</span></div>
   <div class="controls">
-    <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">A–B</button></div>
+    <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">A–B</button><button class="small eq-launch" id="eqOpen" type="button" title="イコライザーを開く">EQ <small id="eqButtonState">FLAT</small></button></div>
     <div class="transport"><button class="small transport-step" id="back" title="5秒戻る">−5</button><button class="play" id="play" aria-label="再生">▶</button><button class="small transport-step" id="forward" title="5秒進む">＋5</button></div>
     <div class="volume-control"><button class="small" id="mute" aria-label="ミュート切替" title="ミュート切替">音量</button><input id="volume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）" title="100%を超えると音量を増幅"><output id="volumeLabel" for="volume">80%</output></div>
   </div>
@@ -739,7 +793,7 @@ kbd,.keycap{display:inline-block;padding:2px 4px;border:1px solid var(--border-s
    <section class="play-mode-console">
     <div class="play-timeline"><div class="play-time-row"><strong id="playNow">00:00</strong><span id="playDuration">00:00</span></div><input id="playSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
     <div class="play-console-row">
-     <div class="play-text-tools"><span>LYRIC SIZE</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button></div>
+     <div class="play-text-tools"><span>LYRIC SIZE</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button><button class="small eq-launch" id="playEqOpen" type="button">EQ <small id="playEqState">FLAT</small></button></div>
      <div class="play-transport"><button class="small" id="playPrev10" type="button" aria-label="10秒戻る">−10</button><button class="play-mode-play" id="playModePlay" type="button" aria-label="再生">▶</button><button class="small" id="playNext10" type="button" aria-label="10秒進む">＋10</button></div>
      <div class="play-amplifier"><div class="amp-title"><span>OUTPUT LEVEL</span><strong id="playVolumeLabel">80%</strong></div><input id="playVolume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）"><small id="playVolumeHint">100%超は音量を増幅します</small></div>
     </div>
@@ -754,7 +808,7 @@ kbd,.keycap{display:inline-block;padding:2px 4px;border:1px solid var(--border-s
 <dialog id="scoreDialog" class="dialog"><div class="dialogtop"><h3 id="scoreName">資料</h3><div class="dialog-tools"><button class="btn" id="openCrop">トリミング</button><button class="btn" id="closeScore">閉じる</button></div></div><img class="viewer" id="scoreImage" alt="楽譜・資料"><div class="ocrhead"><div><b>画像内の文字を読み取る</b><small>読み取り結果は確認してから歌詞へ追加できます。</small></div><button class="btn primary" id="runOcr">OCRを実行</button></div><textarea class="ocrtext" id="ocrtext" placeholder="OCR結果がここに表示されます。"></textarea><div class="savebar"><button class="btn" id="copyOcr">コピー</button><button class="btn primary" id="addOcr">歌詞に追加</button></div></dialog>
 <dialog id="cropDialog" class="dialog crop-dialog"><div class="dialogtop"><div><h3>画像をトリミング</h3><small class="crop-subtitle">画像上をドラッグして、残したい範囲を選択</small></div><button class="btn" id="closeCrop">閉じる</button></div><div class="crop-instructions">ドラッグで範囲を選択できます。保存しても元画像は残るので、あとから何度でも切り直せます。</div><div class="crop-stage-wrap"><div class="crop-stage" id="cropStage"><img id="cropSource" alt="トリミング元画像" draggable="false"><div class="crop-selection" id="cropSelection"></div></div></div><div class="crop-footer"><span id="cropDimensions">全体を表示</span><div class="dialog-tools"><button class="btn" id="resetCrop">範囲をリセット</button><button class="btn primary" id="saveCrop">この範囲で保存</button></div></div></dialog>
 <dialog id="backupDialog" class="dialog"><div class="dialogtop"><h3>バックアップ・復元</h3><button class="btn" id="closeBackup">閉じる</button></div><p style="font-size:11px;line-height:1.9;color:#aabbd0">音源・歌詞・目印・練習区間・楽譜写真をJSONファイルにまとめます。別の端末へ移すこともできます。ファイルサイズが大きくなる場合があります。</p><div class="savebar"><button class="btn primary" id="export">バックアップを書き出す</button><label class="btn" for="import">バックアップを復元<input id="import" type="file" accept=".json,application/json" hidden></label></div><p class="sub">復元すると現在の保存データはバックアップの内容に置き換わります。</p></dialog>
-<dialog id="helpDialog" class="dialog"><div class="dialogtop"><h3>使い方</h3><button class="btn" id="closeHelp">閉じる</button></div><p style="font-size:11px;line-height:2;color:#b7c5d7">① 音源を追加して再生します。② 歌詞を貼り付け、タイムタグを付けたい行にカーソルを置いて「現在位置をこの行に設定」を押します。③ 「プレイモード」で曲名と同期歌詞を大きく表示できます。「シンプル表示」にすると歌詞だけの画面になります。全画面にも対応し、Spaceで再生・停止、左右キーで移動、Sでシンプル表示を切り替え、Escで終了できます。④ 「動画を書き出す」では、歌詞と音源を合わせた動画をWebMまたはMP4（ブラウザ対応時）で保存できます。曲全体または練習区間、横長・縦長、720p・1080pを選べます。書き出し中は実時間で再生します。⑤ 音量はOUTPUT LEVELで調整でき、最大200%まで増幅します。⑥ 楽譜写真は「楽譜・写真」から追加でき、再生位置に合わせて自動切替します。OCRは印刷文字に対応します。データはブラウザ内に保存されるため、定期的にバックアップしてください。</p></dialog>
+<dialog id="helpDialog" class="dialog"><div class="dialogtop"><h3>使い方</h3><button class="btn" id="closeHelp">閉じる</button></div><p style="font-size:11px;line-height:2;color:#b7c5d7">① 音源を追加して再生します。② 歌詞を貼り付け、タイムタグを付けたい行にカーソルを置いて「現在位置をこの行に設定」を押します。③ 「プレイモード」で曲名と同期歌詞を大きく表示できます。「シンプル表示」にすると歌詞だけの画面になります。全画面にも対応し、Spaceで再生・停止、左右キーで移動、Sでシンプル表示を切り替え、Escで終了できます。④ 「動画を書き出す」では、歌詞と音源を合わせた動画をWebMまたはMP4（ブラウザ対応時）で保存できます。曲全体または練習区間、横長・縦長、720p・1080pを選べます。書き出し中は実時間で再生します。⑤ EQボタンから5帯域イコライザーを開き、TENOR FOCUSなどのプリセットや各帯域のゲインを調整できます。設定は曲ごとに保存され、動画書き出しにも反映されます。⑥ 音量はOUTPUT LEVELで調整でき、最大200%まで増幅します。⑦ 楽譜写真は「楽譜・写真」から追加でき、再生位置に合わせて自動切替します。OCRは印刷文字に対応します。データはブラウザ内に保存されるため、定期的にバックアップしてください。</p></dialog>
 <dialog id="videoExportDialog" class="dialog video-export-dialog">
  <div class="dialogtop"><div><p class="kicker">MEDIA EXPORT / 02</p><h3>歌詞動画を書き出す</h3></div><button class="btn" id="closeVideoExport" type="button">閉じる</button></div>
  <p class="video-export-intro">タイムタグに合わせて歌詞を切り替え、選んだ曲の音声と一緒に動画へ書き出します。処理はこのブラウザ内で行います。</p>
@@ -772,10 +826,25 @@ kbd,.keycap{display:inline-block;padding:2px 4px;border:1px solid var(--border-s
 </dialog>
 <div class="toast" id="toast"></div>
 <script type="module">
-import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, videoCanvasDimensions, buildVideoCueTimeline } from "./core.mjs";
+import { isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline } from "./core.mjs";
 const $=id=>document.getElementById(id), audio=$('audio');
 let db, songs=[], current=null, audioUrl=null, scoreUrls=[], scoreUrlById=new Map(), scoreItems=[], currentScore=null, scoreUrl=null, loopId=null, loopOn=false, saveTimer=null, pendingLyricsSnapshot=null, lyricsSavePromise=Promise.resolve(), loadedLyricsValue="", lastSaved=0, activeLine=null, ocrWorker=null;
 let cropScore=null, cropPreviewUrl=null, cropRect={x:0,y:0,width:1,height:1}, cropStartPoint=null, cropBeforeDrag=null, cropDragging=false, stageScoreId=null;
+const EQ_BANDS=[
+ {type:'lowshelf',frequency:100,q:.7},
+ {type:'peaking',frequency:320,q:.85},
+ {type:'peaking',frequency:1000,q:.8},
+ {type:'peaking',frequency:2600,q:.9},
+ {type:'highshelf',frequency:6300,q:.7}
+];
+const EQ_PRESETS={
+ flat:{label:'FLAT',gains:[0,0,0,0,0]},
+ tenor:{label:'TENOR FOCUS',gains:[-1.5,-1,1,3,1.5]},
+ vocal:{label:'VOCAL CLARITY',gains:[-2,-1,1.5,2.5,1]},
+ bass:{label:'BASS REDUCE',gains:[-4,-3,0,1,0]}
+};
+let equalizerSettings=normalizeEqualizerSettings();
+let equalizerFilters=[];
 let outputLevel=80,audioContext=null,audioSource=null,audioGain=null,audioPeakGuard=null,audioAnalyser=null,spectrumData=null,spectrumFrame=0,audioGraphUnavailable=false;
 let playActiveLine=null,playLyricsSource=null,playLyricScale=1;
 let sfxEnabled=(()=>{try{return localStorage.getItem('chorus-sfx-enabled')==='true'}catch{return false}})();
@@ -799,7 +868,7 @@ function toggleSfx(){sfxEnabled=!sfxEnabled;try{localStorage.setItem('chorus-sfx
 function playTacticalClick(type='press'){if(!sfxEnabled)return;const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;try{audioContext=audioContext||new AudioContextClass();const run=()=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime,duration=type==='hover'?.018:.052;osc.type=type==='hover'?'sine':'triangle';osc.frequency.setValueAtTime(type==='hover'?2200:420,now);osc.frequency.exponentialRampToValueAtTime(type==='hover'?900:110,now+duration);gain.gain.setValueAtTime(type==='hover'?.009:.035,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+duration)};if(audioContext.state==='suspended')audioContext.resume().then(run).catch(()=>{});else run()}catch(error){console.warn('UI sound unavailable',error)}}
 function renderLibrary(){const box=$('songlist');box.replaceChildren();if(!songs.length){const e=document.createElement('div');e.className='emptylist hatching-pattern';e.textContent='音源を追加すると、ここに表示されます。';box.append(e);return}const query=($('songSearch')?.value||'').trim().toLocaleLowerCase();const filtered=songs.filter(s=>!query||String(s.title+' '+s.fileName).toLocaleLowerCase().includes(query));if(!filtered.length){const e=document.createElement('div');e.className='emptylist hatching-pattern';e.textContent='一致する曲がありません。';box.append(e);return}filtered.forEach(s=>{const selected=!!(current&&current.id===s.id);const b=document.createElement('button');b.className='song'+(selected?' active':'');b.setAttribute('aria-current',selected?'true':'false');const icon=document.createElement('span');icon.className='songicon';icon.textContent='♫';const wrap=document.createElement('span');wrap.className='song-copy';const title=document.createElement('span');title.className='songtitle';title.textContent=s.title;const meta=document.createElement('span');meta.className='songmeta';meta.textContent=(s.duration?time(s.duration):'時間取得中')+(s.position>2?' · RESUME '+time(s.position):'');wrap.append(title,meta);b.append(icon,wrap);if(selected){const badge=document.createElement('span');badge.className='song-active-badge';badge.textContent='ACTIVE >>';b.append(badge)}b.onclick=()=>selectSong(s.id);box.append(b)})}
 async function saveCurrent(patch){if(!current)return;const songId=current.id,updated={...current,...patch,updated:Date.now()};await put('songs',updated);const i=songs.findIndex(x=>x.id===songId);if(i>=0)songs[i]=updated;if(current?.id===songId)current=updated;renderLibrary()}
-async function selectSong(idv){await flushLyricsSave();const s=await get('songs',idv);if(!s)return;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);current=s;document.body.classList.add('has-song');audioUrl=URL.createObjectURL(s.audio);audio.src=audioUrl;audio.playbackRate=s.rate||1;outputLevel=Number.isFinite(s.outputLevel)?normalizeOutputLevel(s.outputLevel):normalizeOutputLevel((Number.isFinite(s.volume)?s.volume:0.8)*100);audio.volume=audioGain?1:Math.min(1,outputLevel/100);applyOutputLevel(outputLevel);$('mute').textContent=audio.muted?'ミュート':'音量';lastSaved=s.position||0;loopOn=false;loopId=null;$('empty').classList.add('hidden');$('workspace').classList.remove('hidden');$('songtitle').textContent=s.title;$('filename').textContent=s.fileName;$('lyrics').value=s.lyrics||'';loadedLyricsValue=s.lyrics||'';$('speed').textContent=(s.rate||1)+'×';$('start').value=0;$('end').value=Math.min(10,s.duration||10);setTab('lyrics');renderLibrary();renderLyrics();await Promise.all([renderMarkers(),renderSections(),renderScores()]);updatePlayer()}
+async function selectSong(idv){await flushLyricsSave();const s=await get('songs',idv);if(!s)return;audio.pause();audio.removeAttribute('src');audio.load();if(audioUrl)URL.revokeObjectURL(audioUrl);current=s;applyEqualizerSettings(s.equalizer);document.body.classList.add('has-song');audioUrl=URL.createObjectURL(s.audio);audio.src=audioUrl;audio.playbackRate=s.rate||1;outputLevel=Number.isFinite(s.outputLevel)?normalizeOutputLevel(s.outputLevel):normalizeOutputLevel((Number.isFinite(s.volume)?s.volume:0.8)*100);audio.volume=audioGain?1:Math.min(1,outputLevel/100);applyOutputLevel(outputLevel);$('mute').textContent=audio.muted?'ミュート':'音量';lastSaved=s.position||0;loopOn=false;loopId=null;$('empty').classList.add('hidden');$('workspace').classList.remove('hidden');$('songtitle').textContent=s.title;$('filename').textContent=s.fileName;$('lyrics').value=s.lyrics||'';loadedLyricsValue=s.lyrics||'';$('speed').textContent=(s.rate||1)+'×';$('start').value=0;$('end').value=Math.min(10,s.duration||10);setTab('lyrics');renderLibrary();renderLyrics();await Promise.all([renderMarkers(),renderSections(),renderScores()]);updatePlayer()}
 function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['lyrics','scores','markers','sections'].forEach(n=>$(n+'Pane').classList.toggle('hidden',n!==tab))}
 function updatePlayer(){const dur=Number.isFinite(audio.duration)?audio.duration:(current?.duration||0),pos=audio.currentTime||0;$('now').textContent=time(pos);$('duration').textContent=time(dur);$('seek').value=dur?Math.round(pos/dur*1000):0;$('play').textContent=audio.paused?'▶':'Ⅱ';$('status').textContent=audio.paused?'READY':'PLAYING';$('status').classList.toggle('on',!audio.paused);drawWave();highlightLyrics();updatePlayModeProgress()}
 function drawWave(){const canvas=$('wave'),rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),width=Math.max(1,Math.floor(rect.width*dpr)),height=Math.max(1,Math.floor(rect.height*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}const ctx=canvas.getContext('2d');if(!ctx)return;ctx.clearRect(0,0,width,height);const duration=audio.duration||current?.duration||0,progress=duration?Math.max(0,Math.min(1,currentTime()/duration)):0;const bars=56,step=width/bars,gap=Math.max(1,Math.floor(dpr));let values=null;if(audioAnalyser&&spectrumData&& !audio.paused){audioAnalyser.getByteFrequencyData(spectrumData);values=spectrumData}ctx.fillStyle='rgba(255,255,255,.16)';for(let i=0;i<=10;i++){const x=width*i/10;ctx.fillRect(x,0,Math.max(1,dpr),height)}for(let i=0;i<bars;i++){const bin=values?Math.min(values.length-1,Math.floor(Math.pow(i/bars,1.55)*(values.length-1))):0;const magnitude=values?values[bin]/255:0.035+((i*17)%9)*.004;const barHeight=Math.max(2*dpr,magnitude*height*.76),x=i*step+gap,y=(height-barHeight)/2;ctx.fillStyle=i/bars<=progress?'rgba(255,230,0,.92)':'rgba(0,240,255,'+(values?(.22+magnitude*.72):.16)+')';ctx.fillRect(x,y,Math.max(1,step-gap*2),barHeight)}ctx.fillStyle='rgba(255,230,0,.16)';ctx.fillRect(0,height*.88,width*progress,height*.12);ctx.fillStyle='#FFE600';ctx.fillRect(Math.max(0,Math.min(width-6*dpr,width*progress-3*dpr)),height*.5-9*dpr,6*dpr,18*dpr)}
@@ -872,7 +941,59 @@ $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList
 async function togglePlayback(){if(!current)return;if(audio.paused){try{ensureAudioBoost();if(audioContext?.state==='suspended')await audioContext.resume();await audio.play();startSpectrumLoop()}catch(error){console.warn(error);toast('再生できませんでした')}}else audio.pause();updatePlayer()}
 $('play').onclick=togglePlayback;
 $('playModePlay').onclick=togglePlayback;
-function ensureAudioBoost(){if(audioGain)return true;if(audioGraphUnavailable)return false;const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass){audioGraphUnavailable=true;return false}try{audioContext=audioContext||new AudioContextClass();audioSource=audioContext.createMediaElementSource(audio);audioGain=audioContext.createGain();audioAnalyser=audioContext.createAnalyser();audioAnalyser.fftSize=256;audioAnalyser.smoothingTimeConstant=.82;spectrumData=new Uint8Array(audioAnalyser.frequencyBinCount);audioPeakGuard=audioContext.createDynamicsCompressor();audioPeakGuard.threshold.value=-5;audioPeakGuard.knee.value=0;audioPeakGuard.ratio.value=20;audioPeakGuard.attack.value=0.003;audioPeakGuard.release.value=0.14;audioSource.connect(audioGain);audioGain.connect(audioAnalyser);audioAnalyser.connect(audioPeakGuard);audioPeakGuard.connect(audioContext.destination);audioGain.gain.value=outputGainForLevel(outputLevel);audio.volume=1;return true}catch(error){console.warn('Audio boost / analyser unavailable',error);audioGraphUnavailable=true;return false}}
+
+function syncEqualizerControls(){
+ const label=equalizerSettings.enabled?(EQ_PRESETS[equalizerSettings.preset]?.label||'CUSTOM'):'BYPASS';
+ ['eqButtonState','playEqState'].forEach(id=>{if($(id))$(id).textContent=label});
+ $('eqEnabled').checked=equalizerSettings.enabled;
+ $('eqPowerLabel').textContent=equalizerSettings.enabled?'ON':'BYPASS';
+ $('eqPresetState').textContent='PRESET / '+(EQ_PRESETS[equalizerSettings.preset]?.label||'CUSTOM');
+ $('eqAvailability').textContent=audioGraphUnavailable?'このブラウザではWeb Audio EQを利用できません。通常再生は利用できます。':'設定は曲ごとに端末内へ保存されます。動画書き出しにも反映されます。';
+ EQ_BANDS.forEach((band,index)=>{
+  const slider=$('eqBand'+index),output=$('eqValue'+index);
+  slider.value=String(equalizerSettings.gains[index]);
+  slider.disabled=!equalizerSettings.enabled||audioGraphUnavailable;
+  output.textContent=(equalizerSettings.gains[index]>0?'+':'')+equalizerSettings.gains[index]+' dB';
+ });
+ document.querySelectorAll('[data-eq-preset]').forEach(button=>button.classList.toggle('active',button.dataset.eqPreset===equalizerSettings.preset));
+ $('eqEnabled').disabled=audioGraphUnavailable;
+}
+function applyEqualizerSettings(settings){
+ equalizerSettings=normalizeEqualizerSettings(settings);
+ const now=audioContext?.currentTime||0;
+ equalizerFilters.forEach((filter,index)=>{
+  const gain=equalizerSettings.enabled?equalizerSettings.gains[index]:0;
+  filter.gain.setTargetAtTime(gain,now,.035);
+ });
+ syncEqualizerControls();
+}
+function persistEqualizerSettings(){
+ if(!current)return;
+ saveCurrent({equalizer:{...equalizerSettings,gains:[...equalizerSettings.gains]}}).catch(error=>{console.warn('EQ settings save failed',error);toast('EQ設定を保存できませんでした')});
+}
+function setEqualizerPreset(name){
+ const preset=EQ_PRESETS[name];
+ if(!preset)return;
+ applyEqualizerSettings({...equalizerSettings,preset:name,gains:preset.gains});
+ persistEqualizerSettings();
+}
+function updateEqualizerBand(index,value){
+ const gains=[...equalizerSettings.gains];
+ gains[index]=Number(value);
+ applyEqualizerSettings({...equalizerSettings,preset:'custom',gains});
+}
+function openEqualizerDialog(){
+ if(!current)return;
+ ensureAudioBoost();
+ syncEqualizerControls();
+ if(!$('eqDialog').open)$('eqDialog').showModal();
+}
+function resetEqualizer(){
+ applyEqualizerSettings({enabled:true,preset:'flat',gains:[0,0,0,0,0]});
+ persistEqualizerSettings();
+}
+
+function ensureAudioBoost(){if(audioGain)return true;if(audioGraphUnavailable)return false;const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass){audioGraphUnavailable=true;syncEqualizerControls();return false}try{audioContext=audioContext||new AudioContextClass();audioSource=audioContext.createMediaElementSource(audio);equalizerFilters=EQ_BANDS.map(band=>{const filter=audioContext.createBiquadFilter();filter.type=band.type;filter.frequency.value=band.frequency;filter.Q.value=band.q;return filter});let previous=audioSource;equalizerFilters.forEach(filter=>{previous.connect(filter);previous=filter});audioGain=audioContext.createGain();previous.connect(audioGain);audioAnalyser=audioContext.createAnalyser();audioAnalyser.fftSize=256;audioAnalyser.smoothingTimeConstant=.82;spectrumData=new Uint8Array(audioAnalyser.frequencyBinCount);audioPeakGuard=audioContext.createDynamicsCompressor();audioPeakGuard.threshold.value=-5;audioPeakGuard.knee.value=0;audioPeakGuard.ratio.value=20;audioPeakGuard.attack.value=0.003;audioPeakGuard.release.value=0.14;audioGain.connect(audioAnalyser);audioAnalyser.connect(audioPeakGuard);audioPeakGuard.connect(audioContext.destination);audioGain.gain.value=outputGainForLevel(outputLevel);audio.volume=1;applyEqualizerSettings(equalizerSettings);return true}catch(error){console.warn('Audio EQ / boost / analyser unavailable',error);audioGraphUnavailable=true;syncEqualizerControls();return false}}
 function syncOutputControls(){const value=outputLevel+'%',boosted=outputLevel>100;['volume','playVolume'].forEach(id=>{const control=$(id);if(control)control.value=String(outputLevel)});['volumeLabel','playVolumeLabel'].forEach(id=>{if($(id))$(id).textContent=value});$('volumeHint').textContent=boosted?'OUTPUT / BOOST +'+(outputLevel-100)+'%':'OUTPUT / NORMAL';$('playVolumeHint').textContent=boosted?'BOOST ACTIVE · PEAK GUARD':'100%超は音量を増幅します';document.body.classList.toggle('output-boosted',boosted)}
 function applyOutputLevel(value){let next=normalizeOutputLevel(value);if(next>100&&!ensureAudioBoost()){next=100;toast('このブラウザでは音量増幅に対応していません。100%まで利用できます')}outputLevel=next;if(audioGain){audio.volume=1;audioGain.gain.setTargetAtTime(outputGainForLevel(outputLevel),audioContext.currentTime,0.025);if(!audio.paused&&audioContext.state==='suspended')audioContext.resume().catch(error=>console.warn('AudioContext resume failed',error))}else audio.volume=outputLevel/100;syncOutputControls()}
 function persistOutputLevel(){if(current)saveCurrent({outputLevel,volume:Math.min(outputLevel,100)/100}).catch(console.error)}
@@ -886,6 +1007,18 @@ $('sfxToggle').onclick=toggleSfx;
 syncSfxToggle();
 document.addEventListener('click',event=>{if(!sfxEnabled)return;const target=event.target.closest('button');if(target&&!target.disabled&&target.id!=='sfxToggle')playTacticalClick('press')},true);
 document.addEventListener('pointerover',event=>{if(!sfxEnabled||event.pointerType==='touch')return;const target=event.target.closest('button,.drop');if(target&&!target.contains(event.relatedTarget)&&!target.disabled)playTacticalClick('hover')},true);
+
+$('eqOpen').onclick=openEqualizerDialog;
+$('playEqOpen').onclick=openEqualizerDialog;
+$('eqClose').onclick=()=>$('eqDialog').close();
+$('eqReset').onclick=resetEqualizer;
+$('eqEnabled').onchange=event=>{applyEqualizerSettings({...equalizerSettings,enabled:event.target.checked});persistEqualizerSettings()};
+document.querySelectorAll('[data-eq-preset]').forEach(button=>button.addEventListener('click',()=>setEqualizerPreset(button.dataset.eqPreset)));
+EQ_BANDS.forEach((band,index)=>{
+ $('eqBand'+index).oninput=event=>updateEqualizerBand(index,event.target.value);
+ $('eqBand'+index).onchange=persistEqualizerSettings;
+});
+
 $('enterPlayMode').onclick=enterPlayMode;
 $('simpleModeToggle').onclick=toggleSimpleMode;
 let simpleTouchTime=0;
@@ -925,5 +1058,40 @@ window.addEventListener('beforeunload',()=>{if(current&&!audio.paused)put('songs
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW registration failed',e)));
 try{await openDB();await loadSongs()}catch(e){console.error(e);toast('ローカルデータベースを開けませんでした')}
 </script>
+
+<dialog id="eqDialog" class="dialog eq-dialog">
+ <div class="dialogtop">
+  <div><p class="kicker">AUDIO.PROCESSING // PARAMETRIC_EQ</p><h3>イコライザー</h3></div>
+  <button class="btn" id="eqClose" type="button">閉じる</button>
+ </div>
+ <p class="eq-intro">周波数帯ごとの音量を調整します。合唱音源のミックスによって効果は変わります。</p>
+ <div class="eq-status-row">
+  <label class="eq-enable"><input id="eqEnabled" type="checkbox" checked><span>EQ PROCESSOR</span><strong id="eqPowerLabel">ON</strong></label>
+  <span class="eq-preset-state" id="eqPresetState">PRESET / FLAT</span>
+ </div>
+ <div class="eq-preset-block">
+  <span class="eq-section-label">QUICK PROFILES // プリセット</span>
+  <div class="eq-presets">
+   <button class="btn eq-preset active" type="button" data-eq-preset="flat">FLAT</button>
+   <button class="btn eq-preset" type="button" data-eq-preset="tenor">TENOR FOCUS</button>
+   <button class="btn eq-preset" type="button" data-eq-preset="vocal">VOCAL CLARITY</button>
+   <button class="btn eq-preset" type="button" data-eq-preset="bass">BASS REDUCE</button>
+  </div>
+ </div>
+ <div class="eq-graph">
+  <div class="eq-graph-head"><span>FREQUENCY RESPONSE / 5-BAND</span><span>GAIN <b>−9 ～ +9 dB</b></span></div>
+  <div class="eq-bands">
+   <label class="eq-band"><span>LOW</span><output id="eqValue0">0 dB</output><input class="eq-range" id="eqBand0" type="range" min="-9" max="9" step="0.5" value="0" aria-label="低音 100 Hz"><small>100 Hz</small></label>
+   <label class="eq-band"><span>LOW MID</span><output id="eqValue1">0 dB</output><input class="eq-range" id="eqBand1" type="range" min="-9" max="9" step="0.5" value="0" aria-label="低中音 320 Hz"><small>320 Hz</small></label>
+   <label class="eq-band"><span>MID</span><output id="eqValue2">0 dB</output><input class="eq-range" id="eqBand2" type="range" min="-9" max="9" step="0.5" value="0" aria-label="中音 1 kHz"><small>1 kHz</small></label>
+   <label class="eq-band eq-presence"><span>PRESENCE</span><output id="eqValue3">0 dB</output><input class="eq-range" id="eqBand3" type="range" min="-9" max="9" step="0.5" value="0" aria-label="声の輪郭 2.6 kHz"><small>2.6 kHz</small></label>
+   <label class="eq-band"><span>AIR</span><output id="eqValue4">0 dB</output><input class="eq-range" id="eqBand4" type="range" min="-9" max="9" step="0.5" value="0" aria-label="高音 6.3 kHz"><small>6.3 kHz</small></label>
+  </div>
+  <div class="eq-zero-line" aria-hidden="true"><span>+9 dB</span><i></i><span>0 dB</span><i></i><span>−9 dB</span></div>
+ </div>
+ <div class="eq-note"><strong>TENOR FOCUS //</strong> 声の輪郭が出やすい帯域を少し持ち上げ、低中音を控えめにする設定です。パートを音源から分離する機能ではありません。全体の音色を調整します。</div>
+ <div class="eq-footer"><span id="eqAvailability">設定は曲ごとに端末内へ保存されます。動画書き出しにも反映されます。</span><button class="btn" id="eqReset" type="button">設定を初期化</button></div>
+</dialog>
+
 </body>
 </html>
