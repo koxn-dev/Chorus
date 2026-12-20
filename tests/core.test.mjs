@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -149,4 +149,49 @@ test("normalizeEqualizerSettings bounds five EQ bands to half-decibel steps", ()
     normalizeEqualizerSettings({ gains: ["bad", 2.25] }).gains,
     [0, 2.5, 0, 0, 0]
   );
+});
+
+
+test("parseLrc creates one lyric line and cue for each timestamp", () => {
+  const parsed = parseLrc("[00:12.50]最初の歌詞\n[01:03.25]次のフレーズ");
+  assert.equal(parsed.lyrics, "最初の歌詞\n次のフレーズ");
+  assert.deepEqual(parsed.cues, [
+    { line: 0, time: 12.5 },
+    { line: 1, time: 63.25 }
+  ]);
+});
+
+test("parseLrc supports multiple timestamps on one line as repeated lyric lines", () => {
+  const parsed = parseLrc("[00:10.00][00:40.00]くり返す歌詞");
+  assert.equal(parsed.lyrics, "くり返す歌詞\nくり返す歌詞");
+  assert.deepEqual(parsed.cues, [
+    { line: 0, time: 10 },
+    { line: 1, time: 40 }
+  ]);
+});
+
+test("parseLrc ignores metadata and applies millisecond offset", () => {
+  const parsed = parseLrc(
+    "[ti:曲名]\n[ar:歌手]\n[offset:+1500]\n[00:10.25]歌詞"
+  );
+  assert.equal(parsed.lyrics, "歌詞");
+  assert.deepEqual(parsed.cues, [{ line: 0, time: 11.75 }]);
+});
+
+test("parseLrc sorts timestamps and clamps negative offsets to zero", () => {
+  const parsed = parseLrc(
+    "[offset:-20000]\n[00:30.00]後の行\n[00:10.00]先の行"
+  );
+  assert.equal(parsed.lyrics, "先の行\n後の行");
+  assert.deepEqual(parsed.cues, [
+    { line: 0, time: 0 },
+    { line: 1, time: 10 }
+  ]);
+});
+
+test("parseLrc skips malformed and untimed lines safely", () => {
+  const parsed = parseLrc("[ti:曲名]\nこれは時刻なし\n[00:75.00]不正な秒数\n[00:05]有効");
+  assert.equal(parsed.lyrics, "有効");
+  assert.deepEqual(parsed.cues, [{ line: 0, time: 5 }]);
+  assert.deepEqual(parseLrc("タグのない歌詞"), { lyrics: "", cues: [] });
 });
