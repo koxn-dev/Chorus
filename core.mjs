@@ -52,3 +52,35 @@ export function remapLyricCues(previousText, nextText, cues = []) {
     return nextLine === undefined ? [] : [{ ...cue, line: nextLine }];
   });
 }
+
+/** Clamp a normalized crop rectangle (0..1) to the image boundaries. */
+export function normalizeCropRect(rect) {
+  if (!rect || typeof rect !== "object") return null;
+  const values = [rect.x, rect.y, rect.width, rect.height].map(Number);
+  if (!values.every(Number.isFinite)) return null;
+  const [rawX, rawY, rawWidth, rawHeight] = values;
+  if (rawWidth <= 0 || rawHeight <= 0) return null;
+  const x = Math.min(1, Math.max(0, rawX));
+  const y = Math.min(1, Math.max(0, rawY));
+  const right = Math.min(1, Math.max(x, rawX + rawWidth));
+  const bottom = Math.min(1, Math.max(y, rawY + rawHeight));
+  const width = right - x;
+  const height = bottom - y;
+  if (width < 0.01 || height < 0.01) return null;
+  return { x, y, width, height };
+}
+
+/** Return the last scheduled score image whose start time has been reached. */
+export function activeScoreAt(scores, currentTime) {
+  const now = Number(currentTime);
+  if (!Array.isArray(scores) || !Number.isFinite(now) || now < 0) return null;
+  const eligible = scores
+    .filter((score) => Number.isFinite(score?.displayAt) && score.displayAt >= 0 && score.displayAt <= now)
+    .slice()
+    .sort((a, b) =>
+      a.displayAt - b.displayAt ||
+      (Number(a.created) || 0) - (Number(b.created) || 0) ||
+      String(a.id || "").localeCompare(String(b.id || ""))
+    );
+  return eligible.length ? eligible[eligible.length - 1] : null;
+}
