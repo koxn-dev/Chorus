@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -66,6 +66,14 @@ test("activeScoreAt changes to the newest scheduled image at its timestamp", () 
   assert.equal(activeScoreAt(scores, 10).id, "middle");
   assert.equal(activeScoreAt(scores, 25).id, "later");
   assert.equal(activeScoreAt(scores, -1), null);
+});
+
+test("lyric-linked images take priority only while their lyric is active", () => {
+ const scores=[{id:"timed",displayAt:8,created:1},{id:"lyric",displayMode:"lyric",displayLine:2,displayAt:12,created:2}];
+ assert.equal(activeScoreForCue(scores,15,2).id,"lyric");
+ assert.equal(activeScoreForCue(scores,15,1).id,"timed");
+ assert.equal(activeScoreForCue(scores,5,2).id,"lyric");
+ assert.equal(activeScoreForCue(scores,5,null),null);
 });
 
 test("activeScoreAt uses deterministic order for images scheduled together", () => {
