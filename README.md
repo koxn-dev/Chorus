@@ -83,6 +83,14 @@ OCRの初回実行時は、Tesseract.jsと日本語・英語の認識データ�
 
 `.github/workflows/checks.yml` が更新時に起動し、HTML内のJavaScript構文、`core.mjs`、ユニットテスト、Web App Manifestを検証します。
 
+## Safariでの利用
+
+Safariでは、音声の再生開始にユーザー操作が必要になる場合があるため、再生・カウントイン・動画書き出しは操作直後に音源とWeb Audioを準備するようにしています。iOS Safariでタブ切替や画面ロックなどにより音声コンテキストが中断された場合も、次の再生操作時に再開を試みます。
+
+OGG音源はブラウザの再生対応を確認してから追加します。SafariのOGGコンテナ対応は18.4以降で追加されたため、それより前のSafariでは再生できないOGGファイルを取り込まないようにしています。動画書き出しはMediaRecorder・Canvas録画・Web Audioの対応形式を実行時に判定します。
+
+音源・写真・歌詞はブラウザ内に保存されます。Safariのサイトデータ削除や端末間の移行に備え、バックアップを別の場所にも保管してください。
+
 ## 技術構成
 
 - HTML / CSS / JavaScript ES Modules（ビルド不要）
