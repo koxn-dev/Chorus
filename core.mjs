@@ -85,6 +85,12 @@ export function activeScoreAt(scores, currentTime) {
   return eligible.length ? eligible[eligible.length - 1] : null;
 }
 
+/** Prefer a lyric-linked image for the active lyric; otherwise use the time schedule. */
+export function activeScoreForCue(scores, currentTime, currentLine) {
+ const linked=(Array.isArray(scores)?scores:[]).filter(s=>s?.displayMode==="lyric"&&Number.isInteger(currentLine)&&Number(s.displayLine)===currentLine).slice().sort((a,b)=>(Number(a.created)||0)-(Number(b.created)||0)||String(a.id||"").localeCompare(String(b.id||"")));
+ return linked.length?linked[linked.length-1]:activeScoreAt((Array.isArray(scores)?scores:[]).filter(s=>s?.displayMode!=="lyric"),currentTime);
+}
+
 /** Format seconds as MM:SS or MM:SS.t for image schedule inputs. */
 export function formatScheduleTime(value) {
   const totalTenths = Math.max(0, Math.round((Number(value) || 0) * 10));
