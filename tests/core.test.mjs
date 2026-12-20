@@ -68,11 +68,12 @@ test("activeScoreAt changes to the newest scheduled image at its timestamp", () 
   assert.equal(activeScoreAt(scores, -1), null);
 });
 
-test("lyric-linked images take priority only while their lyric is active", () => {
- const scores=[{id:"timed",displayAt:8,created:1},{id:"lyric",displayMode:"lyric",displayLine:2,displayAt:12,created:2}];
+test("lyric-linked images follow the active lyric and respect later time triggers", () => {
+ const scores=[{id:"timed",displayAt:8,created:1},{id:"lyric",displayMode:"lyric",displayLine:2,displayAt:12,created:2},{id:"later",displayAt:20,created:3}];
  assert.equal(activeScoreForCue(scores,15,2).id,"lyric");
  assert.equal(activeScoreForCue(scores,15,1).id,"timed");
- assert.equal(activeScoreForCue(scores,5,2).id,"lyric");
+ assert.equal(activeScoreForCue(scores,25,2).id,"later");
+ assert.equal(activeScoreForCue(scores,5,2),null);
  assert.equal(activeScoreForCue(scores,5,null),null);
 });
 
