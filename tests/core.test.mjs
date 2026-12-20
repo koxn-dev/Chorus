@@ -47,9 +47,11 @@ test("empty lyric lines remain positionally deterministic", () => {
 });
 
 test("normalizeCropRect clamps the crop rectangle to image boundaries", () => {
-  assert.deepEqual(normalizeCropRect({ x: 0.8, y: 0.1, width: 0.5, height: 0.4 }), {
-    x: 0.8, y: 0.1, width: 0.19999999999999996, height: 0.4
-  });
+  const clipped = normalizeCropRect({ x: 0.8, y: 0.1, width: 0.5, height: 0.4 });
+  assert.equal(clipped.x, 0.8);
+  assert.equal(clipped.y, 0.1);
+  assert.ok(Math.abs(clipped.width - 0.2) < 1e-9);
+  assert.equal(clipped.height, 0.4);
   assert.equal(normalizeCropRect({ x: 0, y: 0, width: 0, height: 1 }), null);
   assert.equal(normalizeCropRect({ x: NaN, y: 0, width: 1, height: 1 }), null);
 });
