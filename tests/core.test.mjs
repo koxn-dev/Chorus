@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -75,4 +75,19 @@ test("activeScoreAt uses deterministic order for images scheduled together", () 
   ];
   assert.equal(activeScoreAt(scores, 5).id, "b");
   assert.equal(activeScoreAt([{ id: "unscheduled" }], 10), null);
+});
+
+test("schedule timestamps accept MM:SS, MM:SS.t, and seconds", () => {
+  assert.equal(parseScheduleTime("01:25"), 85);
+  assert.equal(parseScheduleTime("01:25.5"), 85.5);
+  assert.equal(parseScheduleTime("90"), 90);
+  assert.equal(parseScheduleTime(""), null);
+  assert.ok(Number.isNaN(parseScheduleTime("01:60")));
+});
+
+test("schedule timestamp formatting round-trips tenths of seconds", () => {
+  assert.equal(formatScheduleTime(85), "01:25");
+  assert.equal(formatScheduleTime(85.5), "01:25.5");
+  assert.equal(formatScheduleTime(59.99), "01:00");
+  assert.equal(parseScheduleTime(formatScheduleTime(125.7)), 125.7);
 });
