@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime } from "../core.mjs";
+import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel } from "../core.mjs";
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
@@ -90,4 +90,19 @@ test("schedule timestamp formatting round-trips tenths of seconds", () => {
   assert.equal(formatScheduleTime(85.5), "01:25.5");
   assert.equal(formatScheduleTime(59.99), "01:00");
   assert.equal(parseScheduleTime(formatScheduleTime(125.7)), 125.7);
+});
+
+test("output level is clamped to 0–200 percent in 5 percent steps", () => {
+  assert.equal(normalizeOutputLevel(87), 85);
+  assert.equal(normalizeOutputLevel(260), 200);
+  assert.equal(normalizeOutputLevel(-20), 0);
+  assert.equal(normalizeOutputLevel(""), 0);
+  assert.equal(normalizeOutputLevel("not-a-number"), 80);
+});
+
+test("output level maps to a linear Web Audio gain factor", () => {
+  assert.equal(outputGainForLevel(80), 0.8);
+  assert.equal(outputGainForLevel(100), 1);
+  assert.equal(outputGainForLevel(150), 1.5);
+  assert.equal(outputGainForLevel(250), 2);
 });
