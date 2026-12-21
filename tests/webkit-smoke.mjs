@@ -1,0 +1,137 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { webkit } from "playwright";
+
+const root = process.cwd();
+const mimeTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".webmanifest": "application/manifest+json",
+  ".svg": "image/svg+xml",
+  ".css": "text/css; charset=utf-8"
+};
+
+const server = createServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, "http://127.0.0.1").pathname);
+    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+    const filename = path.resolve(root, relative);
+    if (!filename.startsWith(root + path.sep)) {
+      response.writeHead(403).end("Forbidden");
+      return;
+    }
+    const info = await stat(filename);
+    if (!info.isFile()) throw new Error("Not a file");
+    response.writeHead(200, {
+      "content-type": mimeTypes[path.extname(filename)] ?? "application/octet-stream",
+      "cache-control": "no-store"
+    });
+    response.end(await readFile(filename));
+  } catch {
+    response.writeHead(404).end("Not found");
+  }
+});
+
+function makeWav(seconds = 7, sampleRate = 8000) {
+  const samples = Math.floor(seconds * sampleRate);
+  const dataBytes = samples * 2;
+  const buffer = Buffer.alloc(44 + dataBytes);
+  buffer.write("RIFF", 0);
+  buffer.writeUInt32LE(36 + dataBytes, 4);
+  buffer.write("WAVE", 8);
+  buffer.write("fmt ", 12);
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(1, 22);
+  buffer.writeUInt32LE(sampleRate, 24);
+  buffer.writeUInt32LE(sampleRate * 2, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write("data", 36);
+  buffer.writeUInt32LE(dataBytes, 40);
+  for (let index = 0; index < samples; index++) {
+    const sample = Math.round(Math.sin(2 * Math.PI * 440 * index / sampleRate) * 5000);
+    buffer.writeInt16LE(sample, 44 + index * 2);
+  }
+  return buffer;
+}
+
+let browser;
+try {
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(4173, "127.0.0.1", resolve);
+  });
+
+  browser = await webkit.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 375, height: 667 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: "block"
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.classList.contains("lyrics-only-app"));
+
+  assert.equal(await page.locator("body > #playMode").count(), 1, "Lyrics stage should be mounted at the page root");
+  assert.equal(await page.locator("body > .top").evaluate(element => getComputedStyle(element).display), "none");
+  assert.equal(await page.locator("#drawerToggle").isVisible(), true, "Menu button should be visible");
+  assert.equal(await page.locator("#appDrawer").getAttribute("aria-hidden"), "true");
+  assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true, "Drawer must start inert");
+
+  await page.locator("#drawerToggle").click();
+  assert.equal(await page.locator("#appDrawer").evaluate(element => element.classList.contains("open")), true);
+  assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), false);
+
+  await page.locator("#audioFiles").setInputFiles({
+    name: "webkit-smoke.wav",
+    mimeType: "audio/wav",
+    buffer: makeWav()
+  });
+
+  await page.waitForFunction(() =>
+    document.querySelector("#drawerCurrentSong")?.textContent === "webkit-smoke",
+  null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
+
+  await page.locator("#drawerToggle").click();
+  await page.locator("#lyrics").fill("最初のフレーズ,[0]\n次のフレーズ,[0.5]");
+  await page.waitForFunction(() =>
+    document.querySelector("#playLyrics .play-lyric-line.is-current")?.textContent === "最初のフレーズ" &&
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.textContent === "次のフレーズ",
+  null, { timeout: 6000 });
+
+  const audioState = await page.locator("#audio").evaluate(audio => ({
+    readyState: audio.readyState,
+    duration: audio.duration,
+    source: audio.currentSrc.startsWith("blob:")
+  }));
+  assert.equal(audioState.source, true, "Selected audio should be played from its local IndexedDB Blob URL");
+  assert.ok(audioState.readyState >= 1, "Audio metadata should load");
+  assert.ok(audioState.duration > 1, "Audio duration should be readable");
+
+  await page.locator("#playModePlay").click();
+  await page.waitForFunction(() => {
+    const audio = document.querySelector("#audio");
+    return audio && audio.currentTime > 0.08;
+  }, null, { timeout: 10000 });
+  await page.locator("#playModePlay").click();
+
+  await page.locator("#drawerClose").click();
+  assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true);
+  assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join("; ")}`);
+
+  console.log("WebKit mobile smoke: PASS (lyrics-only layout, closed drawer, WAV upload, IndexedDB Blob playback, lyric cues, play/pause)");
+  await context.close();
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+}
