@@ -122,6 +122,8 @@ try {
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初のフレーズ" &&
     document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次のフレーズ",
   null, { timeout: 6000 });
+  await page.locator("#drawerClose").click();
+  await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
 
   assert.equal(await page.locator("#lyricsControlDock #playSeek").count(), 1, "Seek bar should be beside the lyrics");
   assert.equal(await page.locator("#lyricsControlDock #playModePlay").count(), 1, "Play/pause should be beside the lyrics");
@@ -159,7 +161,6 @@ try {
   }, null, { timeout: 10000 });
   await page.locator("#playModePlay").click();
 
-  await page.locator("#drawerClose").click();
   assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true);
   assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join("; ")}`);
 
