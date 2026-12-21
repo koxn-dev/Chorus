@@ -186,6 +186,45 @@ export function parseInlineLyricTimes(value) {
   });
   return { lyrics: lyrics.join('\n'), cues };
 }
+const AUDIO_MIME_BY_EXTENSION = {
+  mp3: ["audio/mpeg", "audio/mp3"],
+  wav: ["audio/wav", "audio/x-wav"],
+  m4a: ['audio/mp4; codecs="mp4a.40.2"', "audio/x-m4a", "audio/mp4"],
+  aac: ["audio/aac", 'audio/mp4; codecs="mp4a.40.2"', "audio/mp4"],
+  ogg: ['audio/ogg; codecs="vorbis"', 'audio/ogg; codecs="opus"', "audio/ogg"],
+  opus: ['audio/ogg; codecs="opus"', "audio/opus"],
+  flac: ["audio/flac"],
+  aiff: ["audio/aiff", "audio/x-aiff"],
+  aif: ["audio/aiff", "audio/x-aiff"],
+  aifc: ["audio/aiff", "audio/x-aiff"],
+  caf: ["audio/x-caf", "audio/caf"],
+  webm: ['audio/webm; codecs="opus"', "audio/webm"]
+};
+
+/** Return likely MIME candidates for a user-selected audio file. */
+export function audioMimeCandidates(file) {
+  const name = String(file?.name ?? "");
+  const extension = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+  const declaredType = String(file?.type ?? "").trim().toLowerCase();
+  const candidates = [];
+  if (declaredType.startsWith("audio/")) candidates.push(declaredType);
+  candidates.push(...(AUDIO_MIME_BY_EXTENSION[extension] ?? []));
+  return [...new Set(candidates)];
+}
+
+/** Use the browser's own decoder capability report instead of trusting the filename. */
+export function canPlayAudioFile(file, canPlayType) {
+  if (typeof canPlayType !== "function") return false;
+  return audioMimeCandidates(file).some((mime) => {
+    try {
+      const support = String(canPlayType(mime) ?? "").toLowerCase();
+      return support === "maybe" || support === "probably";
+    } catch {
+      return false;
+    }
+  });
+}
+
 /** Clamp an output level to the supported 0–200% range in 5% steps. */
 export function normalizeOutputLevel(value) {
   const number = Number(value);
