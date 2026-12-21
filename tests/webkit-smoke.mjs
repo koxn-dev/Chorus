@@ -136,10 +136,10 @@ try {
   await page.locator("#lyricsTab").press("ArrowRight");
   assert.equal(await page.locator("#scoresTab").getAttribute("aria-selected"), "true", "Arrow keys should move between editing tabs");
   await page.locator("#lyricsTab").click();
-  await page.locator("#lyrics").fill("最初のフレーズ,[0]\n次のフレーズ,[0.5]");
+  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ");
   await page.waitForFunction(() =>
-    document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初のフレーズ" &&
-    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次のフレーズ",
+    document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\\nフレーズ" &&
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\\nフレーズ",
   null, { timeout: 6000 });
   await page.locator("#drawerClose").click();
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
@@ -174,7 +174,7 @@ try {
     clientWidth: element.clientWidth
   }));
   assert.ok(promotedLine.fitSize.endsWith("px"), "A lyric should receive auto-fit only after becoming current");
-  assert.equal(promotedLine.whiteSpace, "nowrap");
+  assert.equal(promotedLine.whiteSpace, "pre-line");
   assert.ok(promotedLine.scrollWidth <= promotedLine.clientWidth + 2, `Promoted lyric should fit: ${JSON.stringify(promotedLine)}`);
   const computedPromotedSize = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
   assert.ok(Math.abs(computedPromotedSize - parseFloat(promotedLine.fitSize)) < 0.1, "Promoted lyric should use its newly calculated size");
@@ -186,7 +186,7 @@ try {
     clientWidth: element.clientWidth,
     fontSize: getComputedStyle(element).fontSize
   }));
-  assert.equal(fittedLine.whiteSpace, "nowrap", "Auto-fit lyric should stay on one line");
+  assert.equal(fittedLine.whiteSpace, "pre-line", "Auto-fit lyric should preserve deliberate line breaks");
   assert.ok(fittedLine.scrollWidth <= fittedLine.clientWidth + 2, `Auto-fit lyric should fit: ${JSON.stringify(fittedLine)}`);
 
   const audioState = await page.locator("#audio").evaluate(audio => ({
@@ -208,7 +208,7 @@ try {
   assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true);
   assert.equal(pageErrors.length, 0, `Unexpected page errors: ${pageErrors.join("; ")}`);
 
-  console.log("WebKit mobile smoke: PASS (lyrics-only layout, closed drawer, WAV upload, IndexedDB Blob playback, lyric cues, play/pause)");
+  console.log("WebKit mobile smoke: PASS (lyrics-only layout, closed drawer, WAV upload, IndexedDB Blob playback, multiline phrase cues, auto-fit, play/pause)");
   await context.close();
 } finally {
   await browser?.close();
