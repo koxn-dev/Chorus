@@ -136,7 +136,7 @@ try {
   await page.locator("#lyricsTab").press("ArrowRight");
   assert.equal(await page.locator("#scoresTab").getAttribute("aria-selected"), "true", "Arrow keys should move between editing tabs");
   await page.locator("#lyricsTab").click();
-  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行");
+  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行\nさらに\n続く");
   await page.waitForFunction(() =>
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
     document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行",
@@ -184,7 +184,8 @@ try {
   assert.ok(promotedLine.fitSize.endsWith("px"), "A lyric should receive auto-fit only after becoming current");
   assert.equal(promotedLine.whiteSpace, "pre-line");
   assert.ok(promotedLine.scrollWidth <= promotedLine.clientWidth + 2, `Promoted lyric should fit: ${JSON.stringify(promotedLine)}`);
-  assert.equal(promotedLine.lineCount, 4, "Promoted multiline phrase should retain all four deliberate lines");
+  assert.equal(promotedLine.lineCount, 6, "Promoted multiline phrase should retain all six deliberate lines");
+  assert.ok(parseFloat(promotedLine.fitSize) < 70, "Six-line phrase should shrink to fit the available height");
   assert.ok(promotedLine.scrollHeight <= promotedLine.maxHeight + 2,
     `Multiline current phrase and NEXT should fit vertically without clipping: ${JSON.stringify(promotedLine)}`);
   const computedPromotedSize = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
