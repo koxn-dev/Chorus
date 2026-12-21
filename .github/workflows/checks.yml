@@ -40,3 +40,9 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Validate web app manifest
         run: python3 -m json.tool manifest.webmanifest >/dev/null
+      - name: Install Playwright WebKit
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps webkit
+      - name: Run mobile WebKit smoke test
+        run: node tests/webkit-smoke.mjs
