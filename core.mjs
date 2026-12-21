@@ -1,3 +1,13 @@
+const LYRIC_GROUP_SEPARATOR = "\u001e";
+
+/** Split the stored lyric representation into synchronized phrase blocks. */
+export function splitLyricGroups(value) {
+  const source = String(value ?? "");
+  return source.includes(LYRIC_GROUP_SEPARATOR)
+    ? source.split(LYRIC_GROUP_SEPARATOR)
+    : source.split(/\r?\n/);
+}
+
 export function formatTime(value) {
   const seconds = Math.max(0, Math.floor(Number(value) || 0));
   const minutes = Math.floor(seconds / 60);
@@ -18,8 +28,8 @@ export function isValidSection(start, end, duration = 0) {
  * are inserted or removed above them.
  */
 export function remapLyricCues(previousText, nextText, cues = []) {
-  const previous = String(previousText ?? "").split(/\r?\n/);
-  const next = String(nextText ?? "").split(/\r?\n/);
+  const previous = splitLyricGroups(previousText);
+  const next = splitLyricGroups(nextText);
   const rows = previous.length + 1;
   const cols = next.length + 1;
   const dp = Array.from({ length: rows }, () => new Uint32Array(cols));
@@ -164,27 +174,92 @@ export function parseLrc(value) {
   return { lyrics: lyrics.join("\n"), cues };
 }
 
-/** Parse inline timestamps: lyric,[12.5] or ,[12.5]lyric. */
+/**
+ * Parse inline timestamps into synchronized phrase blocks.
+ * A timestamp starts a block; following physical lines stay in that block
+ * until the next timestamp. Untagged lines before the first timestamp remain
+ * independent lines for backwards compatibility.
+ */
 export function parseInlineLyricTimes(value) {
-  const lines = String(value ?? '').split(/\r?\n/);
-  const lyrics = [];
+  const source = String(value ?? "");
+  if (source.includes(LYRIC_GROUP_SEPARATOR)) {
+    const groups = splitLyricGroups(source);
+    return {
+      lyrics: groups.join("\n"),
+      groupedLyrics: source,
+      groups,
+      cues: [],
+      sourceLineToBlock: groups.map((_, index) => index),
+      blockStartLines: groups.map((_, index) => index)
+    };
+  }
+
+  const sourceLines = source.split(/\r?\n/);
+  const cleanLines = [];
+  const groups = [];
   const cues = [];
-  lines.forEach((source, line) => {
-    let lyric = source;
-    let match = source.match(/^\s*,\[(\d+(?:\.\d{1,3})?)\]\s*(.*)$/);
+  const sourceLineToBlock = [];
+  const blockStartLines = [];
+  let activeBlock = -1;
+
+  sourceLines.forEach((line, sourceIndex) => {
+    let lyric = line;
+    let match = line.match(/^\s*,\[(\d+(?:\.\d{1,3})?)\]\s*(.*)$/);
     if (match) {
       const time = Number(match[1]);
-      if (Number.isFinite(time) && time >= 0) { lyric = match[2]; cues.push({ line, time }); }
+      lyric = match[2];
+      if (Number.isFinite(time) && time >= 0) {
+        activeBlock = groups.length;
+        groups.push(lyric);
+        blockStartLines.push(sourceIndex);
+        sourceLineToBlock[sourceIndex] = activeBlock;
+        cues.push({ line: activeBlock, time });
+      } else {
+        activeBlock = -1;
+        groups.push(line);
+        blockStartLines.push(sourceIndex);
+        sourceLineToBlock[sourceIndex] = groups.length - 1;
+      }
     } else {
-      match = source.match(/^(.*?)\s*,\[(\d+(?:\.\d{1,3})?)\]\s*$/);
+      match = line.match(/^(.*?)\s*,\[(\d+(?:\.\d{1,3})?)\]\s*$/);
       if (match) {
         const time = Number(match[2]);
-        if (Number.isFinite(time) && time >= 0) { lyric = match[1].trimEnd(); cues.push({ line, time }); }
+        lyric = match[1].trimEnd();
+        if (Number.isFinite(time) && time >= 0) {
+          activeBlock = groups.length;
+          groups.push(lyric);
+          blockStartLines.push(sourceIndex);
+          sourceLineToBlock[sourceIndex] = activeBlock;
+          cues.push({ line: activeBlock, time });
+        } else {
+          activeBlock = -1;
+          groups.push(line);
+          blockStartLines.push(sourceIndex);
+          sourceLineToBlock[sourceIndex] = groups.length - 1;
+        }
+      } else if (activeBlock >= 0) {
+        groups[activeBlock] = groups[activeBlock]
+          ? groups[activeBlock] + "\n" + line
+          : line;
+        sourceLineToBlock[sourceIndex] = activeBlock;
+      } else {
+        activeBlock = -1;
+        groups.push(line);
+        blockStartLines.push(sourceIndex);
+        sourceLineToBlock[sourceIndex] = groups.length - 1;
       }
     }
-    lyrics.push(lyric);
+    cleanLines.push(lyric);
   });
-  return { lyrics: lyrics.join('\n'), cues };
+
+  return {
+    lyrics: cleanLines.join("\n"),
+    groupedLyrics: groups.join(LYRIC_GROUP_SEPARATOR),
+    groups,
+    cues,
+    sourceLineToBlock,
+    blockStartLines
+  };
 }
 const AUDIO_MIME_BY_EXTENSION = {
   mp3: ["audio/mpeg", "audio/mp3"],
@@ -340,7 +415,7 @@ export function buildVideoCueTimeline(lyrics, cues = [], startTime = 0, endTime 
   const start = Number(startTime);
   const end = Number(endTime);
   if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) return [];
-  const lines = String(lyrics ?? "").split(/\r?\n/);
+  const lines = splitLyricGroups(lyrics);
   const nonEmpty = lines.flatMap((line, index) => line.trim() ? [index] : []);
   if (!nonEmpty.length) return [];
 
