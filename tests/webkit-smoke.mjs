@@ -163,6 +163,22 @@ try {
   assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "false", "Manual size should disable auto-fit");
   await page.locator("#playLyricAuto").click();
   assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "true", "Auto-fit button should re-enable auto sizing");
+  const nextPreviewSize = await page.locator("#playLyrics .play-lyric-line.is-next").evaluate(element => getComputedStyle(element).fontSize);
+  assert.equal(await page.locator("#playLyrics .play-lyric-line.is-next").evaluate(element => element.style.getPropertyValue("--lyric-fit-size")), "", "NEXT preview must not receive auto-fit sizing");
+  await page.locator("#audio").evaluate(audio => { audio.currentTime = 0.6; window.updatePlayModeLyrics(); });
+  await page.waitForFunction(() => document.querySelector("#playLyrics .play-lyric-line.is-current")?.textContent?.includes("次のフレーズ"));
+  const promotedLine = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => ({
+    fitSize: element.style.getPropertyValue("--lyric-fit-size"),
+    whiteSpace: getComputedStyle(element).whiteSpace,
+    scrollWidth: element.scrollWidth,
+    clientWidth: element.clientWidth
+  }));
+  assert.ok(promotedLine.fitSize.endsWith("px"), "A lyric should receive auto-fit only after becoming current");
+  assert.equal(promotedLine.whiteSpace, "nowrap");
+  assert.ok(promotedLine.scrollWidth <= promotedLine.clientWidth + 2, `Promoted lyric should fit: ${JSON.stringify(promotedLine)}`);
+  assert.equal(await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => getComputedStyle(element).fontSize), promotedLine.fitSize, "Promoted lyric should use its newly calculated size");
+  assert.equal(nextPreviewSize, "13px", "NEXT preview size should remain a stable fixed size before promotion");
+
   const fittedLine = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => ({
     whiteSpace: getComputedStyle(element).whiteSpace,
     scrollWidth: element.scrollWidth,
