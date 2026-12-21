@@ -990,21 +990,25 @@ function trackDuration(){const native=Number(audio.duration),stored=Number(curre
 async function decodeDurationFallback(song){
   if(!song||!window.AudioContext&&!window.webkitAudioContext)return null;
   const bytes=song.audio;
-  if(!bytes||bytes.byteLength>64*1024*1024)return null;
+  if(!bytes||bytes.byteLength>16*1024*1024)return null;
   const Ctx=window.AudioContext||window.webkitAudioContext;
   let ctx;
   try{
     ctx=new Ctx();
-    const copy=bytes instanceof ArrayBuffer?bytes.slice(0):ArrayBuffer.from(bytes);
+    const copy=bytes instanceof ArrayBuffer?bytes.slice(0):ArrayBuffer.isView(bytes)?bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength):null;if(!copy)return null;
     const decoded=await ctx.decodeAudioData(copy);
     return Number.isFinite(decoded.duration)&&decoded.duration>0?decoded.duration:null;
   }catch{return null}
   finally{if(ctx&&ctx.state!=="closed")await ctx.close().catch(()=>{})}
 }
 async function resolveDurationFallback(song){
-  if(!song||!current||current.id!==song.id||trackDuration()>0)return;
+  if(!song||!current||current.id!==song.id)return;
+  const isMp3=/\\.mp3$/i.test(song.fileName||'')||String(song.audioType||'').toLowerCase().includes('mpeg');
+  if(isMp3)return;
   const duration=await decodeDurationFallback(song);
   if(!duration||!current||current.id!==song.id)return;
+  const native=Number(audio.duration);
+  if(Number.isFinite(native)&&native>0&&Math.abs(duration-native)<=Math.max(1,duration*.02))return;
   durationCacheSongId=song.id;
   durationCacheValue=duration;
   await saveCurrent({duration});
@@ -1301,7 +1305,7 @@ $('back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-5);$('forwa
 $('seek').oninput=e=>{if(trackDuration())audio.currentTime=trackDuration()*Number(e.target.value)/1000};
 async function persistPosition(songId,position){const stored=await get('songs',songId);if(!stored)return;const updated={...stored,position,updated:Date.now()};await put('songs',updated);const i=songs.findIndex(x=>x.id===songId);if(i>=0)songs[i]={...songs[i],position};if(current?.id===songId)current={...current,position}}
 audio.ontimeupdate=()=>{updatePlayer();if(current&&Math.abs(audio.currentTime-lastSaved)>5){lastSaved=audio.currentTime;persistPosition(current.id,lastSaved).catch(()=>{})}const s=current?.sections?.find(x=>x.id===loopId);if(loopOn&&s&&audio.currentTime>=s.b)audio.currentTime=s.a};
-audio.onplay=()=>{if(metronomeSettings.enabled&&!metroTimer&&!countInActive)startMetronomeScheduler();updatePlayer()};audio.onpause=()=>{if(!countInActive)stopMetronomeScheduler();updatePlayer()};audio.onended=()=>stopMetronomeScheduler();audio.onloadedmetadata=async()=>{if(current){const song=current;const duration=trackDuration();if(duration>0){await saveCurrent({duration});updatePlayer()}else{updatePlayer();await resolveDurationFallback(song)}}};audio.onerror=()=>{if(!current)return;const code=audio.error?.code;if(code===4)toast('この音源形式はこのブラウザで再生できません。MP3またはWAV形式を試してください');else if(code)toast('音源を読み込めませんでした。ファイルが破損していないか確認してください')};
+audio.onplay=()=>{if(metronomeSettings.enabled&&!metroTimer&&!countInActive)startMetronomeScheduler();updatePlayer()};audio.onpause=()=>{if(!countInActive)stopMetronomeScheduler();updatePlayer()};audio.onended=()=>stopMetronomeScheduler();audio.onloadedmetadata=async()=>{if(current){const song=current;const duration=trackDuration();if(duration>0){await saveCurrent({duration});updatePlayer()}else updatePlayer();await resolveDurationFallback(song)}};audio.onerror=()=>{if(!current)return;const code=audio.error?.code;if(code===4)toast('この音源形式はこのブラウザで再生できません。MP3またはWAV形式を試してください');else if(code)toast('音源を読み込めませんでした。ファイルが破損していないか確認してください')};
 $('speed').onclick=async()=>{const speeds=[.65,.75,.85,.9,1,1.1,1.2,1.25],i=speeds.findIndex(x=>Math.abs(x-audio.playbackRate)<.01),n=speeds[(i+1)%speeds.length];audio.playbackRate=n;$('speed').textContent=n+'×';await saveCurrent({rate:n})};
 $('repeat').onclick=()=>{if(!loopId){const s=current.sections?.[0];if(!s){setTab('sections');toast('先に練習区間を保存してください');return}loopId=s.id}loopOn=!loopOn;updateLoop()};
 $('gotoLoop').onclick=()=>setTab('sections');$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'ミュート':'音量';$('mute').setAttribute('aria-pressed',String(audio.muted))};
