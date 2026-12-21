@@ -1003,7 +1003,7 @@ async function decodeDurationFallback(song){
 }
 async function resolveDurationFallback(song){
   if(!song||!current||current.id!==song.id)return;
-  const isMp3=/\\.mp3$/i.test(song.fileName||'')||String(song.audioType||'').toLowerCase().includes('mpeg');
+  const isMp3=/\.mp3$/i.test(song.fileName||'')||String(song.audioType||'').toLowerCase().includes('mpeg');
   if(isMp3)return;
   const duration=await decodeDurationFallback(song);
   if(!duration||!current||current.id!==song.id)return;
