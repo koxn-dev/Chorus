@@ -139,7 +139,7 @@ try {
   await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行\nさらに\n続く");
   await page.waitForFunction(() =>
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
-    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行",
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行\nさらに\n続く",
   null, { timeout: 6000 });
   assert.ok(
     (await page.locator("#lyricpreview .lyricline").first().evaluate(element => getComputedStyle(element, "::before").content))
