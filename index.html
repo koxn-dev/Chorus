@@ -687,14 +687,14 @@ body.lyrics-only-app .play-lyric-line.is-current.lyric-arrival::after{animation:
 body.lyrics-only-app .play-lyrics-drag-layer{max-height:calc(100dvh - 220px)}
 body.lyrics-only-app .play-lyrics-scroll{max-height:calc(100dvh - 220px)}
 body.lyrics-only-app .play-lyric-line{
- font-size:calc(var(--lyric-font-size,34px)*var(--lyric-scale,1))!important;
+ font-size:var(--lyric-fit-size,calc(var(--lyric-font-size,34px)*var(--lyric-scale,1)))!important;
  line-height:1.25;white-space:nowrap;overflow-wrap:normal;overflow:hidden;text-overflow:clip
 }
 body.lyrics-only-app .play-lyric-line.is-current{
- font-size:calc(var(--lyric-font-size,34px)*1.18*var(--lyric-scale,1))!important;line-height:1.2
+ font-size:var(--lyric-fit-size,calc(var(--lyric-font-size,34px)*1.18*var(--lyric-scale,1)))!important;line-height:1.2
 }
 body.lyrics-only-app .play-lyric-line.is-next{
- font-size:calc(var(--lyric-font-size,34px)*.52*var(--lyric-scale,1))!important
+ font-size:var(--lyric-fit-size,calc(var(--lyric-font-size,34px)*.52*var(--lyric-scale,1)))!important
 }
 .lyrics-control-dock{
  position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:20;
