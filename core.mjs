@@ -225,6 +225,74 @@ export function canPlayAudioFile(file, canPlayType) {
   });
 }
 
+
+/**
+ * Estimate an MP3's duration by summing MPEG audio frame lengths.
+ * Unlike container duration hints, this handles variable-bitrate MP3s whose
+ * duration metadata is missing or incorrect (common in browser playback).
+ */
+export function estimateMp3Duration(data) {
+  const bytes = data instanceof Uint8Array
+    ? data
+    : data instanceof ArrayBuffer
+      ? new Uint8Array(data)
+      : ArrayBuffer.isView(data)
+        ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+        : null;
+  if (!bytes || bytes.length < 16) return null;
+
+  let offset = 0;
+  if (bytes.length >= 10 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+    const size = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) |
+      ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+    offset = 10 + size + ((bytes[5] & 0x10) ? 10 : 0);
+  }
+
+  const sampleRates = [44100, 48000, 32000];
+  let duration = 0;
+  let frames = 0;
+  let cursor = offset;
+  while (cursor + 4 <= bytes.length) {
+    const header = (bytes[cursor] << 24) | (bytes[cursor + 1] << 16) |
+      (bytes[cursor + 2] << 8) | bytes[cursor + 3];
+    if ((header >>> 21) !== 0x7ff) { cursor++; continue; }
+    const versionBits = (header >>> 19) & 3;
+    const layerBits = (header >>> 17) & 3;
+    const bitrateIndex = (header >>> 12) & 15;
+    const sampleRateIndex = (header >>> 10) & 3;
+    if (versionBits === 1 || layerBits === 0 || bitrateIndex === 0 ||
+        bitrateIndex === 15 || sampleRateIndex === 3) { cursor++; continue; }
+
+    const version = versionBits === 3 ? 1 : versionBits === 2 ? 2 : 2.5;
+    const layer = 4 - layerBits;
+    const baseRate = sampleRates[sampleRateIndex];
+    const sampleRate = version === 1 ? baseRate : version === 2 ? baseRate / 2 : baseRate / 4;
+    const mpeg1Rates = {
+      1: [0,32,64,96,128,160,192,224,256,288,320,352,384,416,448],
+      2: [0,32,48,56,64,80,96,112,128,160,192,224,256,320,384],
+      3: [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]
+    };
+    const mpeg2Rates = {
+      1: [0,32,48,56,64,80,96,112,128,144,160,176,192,224,256],
+      2: [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],
+      3: [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]
+    };
+    const kbps = (version === 1 ? mpeg1Rates : mpeg2Rates)[layer][bitrateIndex];
+    const padding = (header >>> 9) & 1;
+    const samples = layer === 1 ? 384 : layer === 2 || version === 1 ? 1152 : 576;
+    const frameLength = layer === 1
+      ? Math.floor(12 * kbps * 1000 / sampleRate + padding) * 4
+      : Math.floor((layer === 3 && version !== 1 ? 72 : 144) * kbps * 1000 / sampleRate) + padding;
+    if (frameLength < 4 || cursor + frameLength > bytes.length) { cursor++; continue; }
+
+    duration += samples / sampleRate;
+    frames++;
+    cursor += frameLength;
+  }
+
+  return frames >= 4 && Number.isFinite(duration) && duration > 0 ? duration : null;
+}
+
 /** Clamp an output level to the supported 0–200% range in 5% steps. */
 export function normalizeOutputLevel(value) {
   const number = Number(value);
