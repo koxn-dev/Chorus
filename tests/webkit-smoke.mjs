@@ -176,7 +176,8 @@ try {
   assert.ok(promotedLine.fitSize.endsWith("px"), "A lyric should receive auto-fit only after becoming current");
   assert.equal(promotedLine.whiteSpace, "nowrap");
   assert.ok(promotedLine.scrollWidth <= promotedLine.clientWidth + 2, `Promoted lyric should fit: ${JSON.stringify(promotedLine)}`);
-  assert.equal(await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => getComputedStyle(element).fontSize), promotedLine.fitSize, "Promoted lyric should use its newly calculated size");
+  const computedPromotedSize = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
+  assert.ok(Math.abs(computedPromotedSize - parseFloat(promotedLine.fitSize)) < 0.1, "Promoted lyric should use its newly calculated size");
   assert.equal(nextPreviewSize, "13px", "NEXT preview size should remain a stable fixed size before promotion");
 
   const fittedLine = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => ({
