@@ -80,6 +80,7 @@ try {
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.classList.contains("lyrics-only-app"));
+  await page.waitForFunction(() => document.body.dataset.storageState === "ready", null, { timeout: 10000 });
 
   assert.equal(await page.locator("body > #playMode").count(), 1, "Lyrics stage should be mounted at the page root");
   assert.equal(await page.locator("body > .top").evaluate(element => getComputedStyle(element).display), "none");
@@ -99,7 +100,15 @@ try {
 
   await page.waitForFunction(() =>
     document.querySelector("#drawerCurrentSong")?.textContent === "webkit-smoke",
-  null, { timeout: 10000 });
+  null, { timeout: 10000 }).catch(async error => {
+    const state = await page.evaluate(() => ({
+      song: document.querySelector("#drawerCurrentSong")?.textContent,
+      uploadStatus: document.querySelector("#uploadStatus")?.textContent,
+      songCount: document.querySelector("#count")?.textContent,
+      pageState: document.body.dataset.storageState
+    }));
+    throw new Error(`WAV import did not select the song: ${JSON.stringify(state)}; ${error.message}`);
+  });
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
 
   await page.locator("#drawerToggle").click();
