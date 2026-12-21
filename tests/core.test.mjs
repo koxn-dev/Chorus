@@ -1,6 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
+import { audioMimeCandidates, canPlayAudioFile, formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
+
+test("audio format detection follows the browser decoder support (Safari-safe)", () => {
+  const safariLegacy = (mime) => {
+    if (mime === "audio/mpeg" || mime === "audio/wav" || mime.includes("mp4a") || mime === "audio/x-m4a") return "probably";
+    return "";
+  };
+  const safariModern = (mime) => {
+    if (mime === "audio/ogg" || mime.includes("audio/ogg; codecs=")) return "maybe";
+    return safariLegacy(mime);
+  };
+
+  assert.equal(canPlayAudioFile({ name: "choir.mp3", type: "audio/mpeg" }, safariLegacy), true);
+  assert.equal(canPlayAudioFile({ name: "score.wav", type: "" }, safariLegacy), true);
+  assert.equal(canPlayAudioFile({ name: "part.m4a", type: "audio/mp4" }, safariLegacy), true);
+  assert.equal(canPlayAudioFile({ name: "track.ogg", type: "audio/ogg" }, safariLegacy), false);
+  assert.equal(canPlayAudioFile({ name: "track.ogg", type: "audio/ogg" }, safariModern), true);
+  assert.equal(canPlayAudioFile({ name: "lossless.flac", type: "audio/flac" }, safariLegacy), false);
+  assert.equal(canPlayAudioFile({ name: "unknown.exe", type: "application/octet-stream" }, safariModern), false);
+  assert.equal(canPlayAudioFile({ name: "track.mp3", type: "audio/mpeg" }, null), false);
+  assert.deepEqual(audioMimeCandidates({ name: "song.m4a", type: "" }), [
+    'audio/mp4; codecs="mp4a.40.2"', "audio/x-m4a", "audio/mp4"
+  ]);
+});
 
 test("formatTime clamps invalid and negative input", () => {
   assert.equal(formatTime(65.9), "01:05");
