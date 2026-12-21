@@ -105,8 +105,8 @@ try {
   await page.locator("#drawerToggle").click();
   await page.locator("#lyrics").fill("最初のフレーズ,[0]\n次のフレーズ,[0.5]");
   await page.waitForFunction(() =>
-    document.querySelector("#playLyrics .play-lyric-line.is-current")?.textContent === "最初のフレーズ" &&
-    document.querySelector("#playLyrics .play-lyric-line.is-next")?.textContent === "次のフレーズ",
+    document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初のフレーズ" &&
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次のフレーズ",
   null, { timeout: 6000 });
 
   const audioState = await page.locator("#audio").evaluate(audio => ({
