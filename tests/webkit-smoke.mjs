@@ -89,14 +89,25 @@ try {
   assert.equal(await page.locator("body > #playMode").count(), 1, "Lyrics stage should be mounted at the page root");
   assert.equal(await page.locator("body > .top").evaluate(element => getComputedStyle(element).display), "none");
   assert.equal(await page.locator("#drawerToggle").isVisible(), true, "Menu button should be visible");
+  assert.equal(await page.locator("#drawerToggle").getAttribute("aria-label"), "音源・歌詞・設定を開く");
+  assert.equal(await page.locator("#drawerToggle").getAttribute("aria-controls"), "appDrawer");
   assert.equal(await page.locator("#appDrawer").getAttribute("aria-hidden"), "true");
   assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true, "Drawer must start inert");
+  assert.equal(await page.locator("#playLyrics .play-empty-state").count(), 1, "First-use guidance should be visible");
+  assert.equal(await page.locator("#emptyAddAudio").isVisible(), true, "First-use audio action should be visible");
+  assert.equal(await page.locator("#lyricsControlDock").isHidden(), true, "Playback controls should be hidden without a track");
 
   await page.locator("#drawerToggle").click();
   assert.equal(await page.locator("#appDrawer").evaluate(element => element.classList.contains("open")), true);
   assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), false);
+  assert.equal(await page.locator("#playMode").evaluate(element => element.inert), true, "Background stage should be inert while the menu is open");
+  await page.locator("#drawerClose").click();
+  assert.equal(await page.locator("#appDrawer").evaluate(element => element.inert), true);
 
-  await page.locator("#audioFiles").setInputFiles({
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.locator("#emptyAddAudio").click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles({
     name: "webkit-smoke.wav",
     mimeType: "audio/wav",
     buffer: makeWav()
@@ -115,8 +126,16 @@ try {
     throw new Error(`WAV import did not select the song: ${JSON.stringify(state)}; browser messages: ${browserMessages.join(" | ")}; ${error.message}`);
   });
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
-
-  await page.locator("#drawerToggle").click();
+  assert.equal(await page.locator("#playLyrics .play-empty-state").count(), 1, "A selected track without lyrics should show the next step");
+  await page.locator("#emptyEditLyrics").click();
+  await page.waitForFunction(() =>
+    document.querySelector("#appDrawer")?.classList.contains("open") &&
+    document.querySelector("#lyricsTab")?.getAttribute("aria-selected") === "true" &&
+    document.querySelector("#lyricsPane")?.getAttribute("aria-hidden") === "false"
+  );
+  await page.locator("#lyricsTab").press("ArrowRight");
+  assert.equal(await page.locator("#scoresTab").getAttribute("aria-selected"), "true", "Arrow keys should move between editing tabs");
+  await page.locator("#lyricsTab").click();
   await page.locator("#lyrics").fill("最初のフレーズ,[0]\n次のフレーズ,[0.5]");
   await page.waitForFunction(() =>
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初のフレーズ" &&
@@ -128,6 +147,9 @@ try {
   assert.equal(await page.locator("#lyricsControlDock #playSeek").count(), 1, "Seek bar should be beside the lyrics");
   assert.equal(await page.locator("#lyricsControlDock #playModePlay").count(), 1, "Play/pause should be beside the lyrics");
   assert.equal(await page.locator("#playLyricSize").count(), 1, "Manual lyric size control should be visible");
+  assert.equal(await page.locator("#lyricFontSize").count(), 0, "Duplicate lyric-size control should be removed");
+  assert.equal(await page.locator("#lyricPositionReset").count(), 0, "Obsolete lyric-position control should be removed");
+  assert.equal(await page.locator("#lyricsControlDock").isVisible(), true, "Playback dock should appear after a track is selected");
   assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "true", "Auto-fit should be enabled by default");
   await page.locator("#playLyricSize").evaluate(element => {
     element.value = "42";
