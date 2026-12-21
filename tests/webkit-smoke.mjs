@@ -138,8 +138,8 @@ try {
   await page.locator("#lyricsTab").click();
   await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ");
   await page.waitForFunction(() =>
-    document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\\nフレーズ" &&
-    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\\nフレーズ",
+    document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ",
   null, { timeout: 6000 });
   await page.locator("#drawerClose").click();
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
