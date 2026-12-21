@@ -1,4 +1,4 @@
-const CACHE = "chorus-shell-v26";
+const CACHE = "chorus-shell-v27";
 const FILES = ["./", "./index.html", "./core.mjs", "./manifest.webmanifest", "./assets/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
