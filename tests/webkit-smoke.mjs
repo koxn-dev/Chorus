@@ -123,6 +123,26 @@ try {
     document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次のフレーズ",
   null, { timeout: 6000 });
 
+  assert.equal(await page.locator("#lyricsControlDock #playSeek").count(), 1, "Seek bar should be beside the lyrics");
+  assert.equal(await page.locator("#lyricsControlDock #playModePlay").count(), 1, "Play/pause should be beside the lyrics");
+  assert.equal(await page.locator("#playLyricSize").count(), 1, "Manual lyric size control should be visible");
+  assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "true", "Auto-fit should be enabled by default");
+  await page.locator("#playLyricSize").evaluate(element => {
+    element.value = "42";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "false", "Manual size should disable auto-fit");
+  await page.locator("#playLyricAuto").click();
+  assert.equal(await page.locator("#playLyricAuto").getAttribute("aria-pressed"), "true", "Auto-fit button should re-enable auto sizing");
+  const fittedLine = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => ({
+    whiteSpace: getComputedStyle(element).whiteSpace,
+    scrollWidth: element.scrollWidth,
+    clientWidth: element.clientWidth,
+    fontSize: getComputedStyle(element).fontSize
+  }));
+  assert.equal(fittedLine.whiteSpace, "nowrap", "Auto-fit lyric should stay on one line");
+  assert.ok(fittedLine.scrollWidth <= fittedLine.clientWidth + 2, `Auto-fit lyric should fit: ${JSON.stringify(fittedLine)}`);
+
   const audioState = await page.locator("#audio").evaluate(audio => ({
     readyState: audio.readyState,
     duration: audio.duration,
