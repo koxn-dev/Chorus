@@ -35,7 +35,7 @@ const server = createServer(async (request, response) => {
   }
 });
 
-function makeWav(seconds = 7, sampleRate = 8000) {
+function makeWav(seconds = 2, sampleRate = 8000) {
   const samples = Math.floor(seconds * sampleRate);
   const dataBytes = samples * 2;
   const buffer = Buffer.alloc(44 + dataBytes);
@@ -105,11 +105,12 @@ try {
   await page.waitForFunction(() =>
     document.querySelector("#drawerCurrentSong")?.textContent === "webkit-smoke",
   null, { timeout: 10000 }).catch(async error => {
-    const state = await page.evaluate(() => ({
+    const state = await page.evaluate(async () => ({
       song: document.querySelector("#drawerCurrentSong")?.textContent,
       uploadStatus: document.querySelector("#uploadStatus")?.textContent,
       songCount: document.querySelector("#count")?.textContent,
-      pageState: document.body.dataset.storageState
+      pageState: document.body.dataset.storageState,
+      storage: await navigator.storage?.estimate?.().catch(() => null)
     }));
     throw new Error(`WAV import did not select the song: ${JSON.stringify(state)}; browser messages: ${browserMessages.join(" | ")}; ${error.message}`);
   });
