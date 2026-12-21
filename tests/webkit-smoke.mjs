@@ -76,7 +76,11 @@ try {
   });
   const page = await context.newPage();
   const pageErrors = [];
+  const browserMessages = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error" || message.type() === "warning") browserMessages.push(message.text());
+  });
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.classList.contains("lyrics-only-app"));
@@ -107,7 +111,7 @@ try {
       songCount: document.querySelector("#count")?.textContent,
       pageState: document.body.dataset.storageState
     }));
-    throw new Error(`WAV import did not select the song: ${JSON.stringify(state)}; ${error.message}`);
+    throw new Error(`WAV import did not select the song: ${JSON.stringify(state)}; browser messages: ${browserMessages.join(" | ")}; ${error.message}`);
   });
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
 
