@@ -1022,7 +1022,7 @@ function renderPlayLyrics(force=false){
  playLyricsSource=source;
  const box=$('playLyrics');
  box.replaceChildren();
- const lines=source.split(/\\r?\\n/);
+ const lines=source.split(/\r?\n/);
  if(!source.trim()){
   const empty=document.createElement('div');
   empty.className='play-no-lyrics play-empty-state';
