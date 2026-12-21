@@ -120,7 +120,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .small[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 #speed{min-width:42px}
 .play{display:grid;flex:0 0 36px;place-items:center;width:36px;height:36px;border:1px solid var(--accent);background:var(--accent);color:#17191b;font-size:14px;font-weight:800}
-.transport-step{min-width:34px}
+.transport-step{display:grid;place-items:center;min-width:34px;min-height:34px;padding:4px}
 .volume-control input{width:clamp(46px,7vw,86px);min-width:28px;accent-color:var(--accent);cursor:pointer}
 .volume-control output{min-width:31px;color:var(--muted);font:8px var(--mono);text-align:right}
 .loopstatus{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:5px;border-top:1px solid #30353a;color:var(--muted);font:8px var(--mono)}
@@ -261,7 +261,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .play-text-tools>span{color:var(--muted);font:8px var(--mono)}
 .play-text-tools .small{min-height:27px;padding:4px 7px}
 .play-transport{display:flex;align-items:center;gap:5px}
-.play-mode-play{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);background:var(--accent);color:#151719;font-size:14px;font-weight:800}
+.play-mode-play{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);background:var(--accent);color:#151719}.play-mode-play .ui-icon{width:19px;height:19px}.play .ui-icon{width:18px;height:18px}.transport-step .ui-icon{width:17px;height:17px}
 .play-amplifier{min-width:0}
 .amp-title{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font:8px var(--mono)}
 .amp-title strong{color:var(--accent)}
@@ -709,7 +709,7 @@ body.lyrics-only-app .play-lyric-line.is-next{
 .lyrics-dock-row{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);min-width:0}
 .lyrics-control-dock .play-transport{flex:0 0 auto;gap:5px}
 .lyrics-control-dock .play-mode-play{width:36px;height:34px;border-radius:3px}
-.lyrics-control-dock .play-transport .small{min-width:34px;min-height:32px;padding:4px 6px}
+.lyrics-control-dock .play-transport .small{min-width:34px;min-height:32px;padding:4px 6px}.lyrics-control-dock .play-transport .transport-step .ui-icon{width:16px;height:16px}
 .lyrics-size-control{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#aab5c0;font-size:9px}
 .lyrics-size-control input[type=range]{width:clamp(58px,13vw,132px);min-width:0;margin:0;accent-color:#c3ad78}
 .lyrics-size-control output{min-width:34px;color:#e3e9ef;font:9px var(--mono);text-align:right}
@@ -825,7 +825,11 @@ body.drawer-open .lyrics-menu-btn{opacity:0;pointer-events:none}
  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
- <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11 5 3 12l8 7V5Zm10 0-8 7 8 7V5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-forward" viewBox="0 0 24 24"><path d="m13 5 8 7-8 7V5ZM3 5l8 7-8 7V5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-rewind-10" viewBox="0 0 24 24"><path d="M4.2 9A8.5 8.5 0 1 1 3.5 13M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="6.2" font-weight="800" fill="currentColor" stroke="none">10</text></symbol>
+ <symbol id="i-forward-10" viewBox="0 0 24 24"><path d="M19.8 9A8.5 8.5 0 1 0 20.5 13M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="6.2" font-weight="800" fill="currentColor" stroke="none">10</text></symbol>
  <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
@@ -851,7 +855,7 @@ body.drawer-open .lyrics-menu-btn{opacity:0;pointer-events:none}
   <div class="times"><strong id="now">00:00</strong><span class="time-divider">/</span><span id="duration">00:00</span></div>
   <div class="controls">
     <div class="sidecontrols"><button class="small" id="speed" title="再生速度を切り替え">1×</button><button class="small" id="metroOpen" type="button" title="メトロノームとカウントイン">拍子</button><button class="small" id="repeat" aria-pressed="false" title="練習区間を繰り返す">区間</button><button class="small eq-launch" id="eqOpen" type="button" title="イコライザーを開く">音質 <small id="eqButtonState">標準</small></button></div>
-    <div class="transport"><button class="small transport-step" id="back" title="5秒戻る">−5</button><button class="play" id="play" aria-label="再生"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></button><button class="small transport-step" id="forward" title="5秒進む">＋5</button></div>
+    <div class="transport"><button class="small transport-step" id="back" type="button" aria-label="5秒戻る" title="5秒戻る"><svg class="ui-icon" aria-hidden="true"><use href="#i-rewind"/></svg></button><button class="play" id="play" type="button" aria-label="再生" title="再生"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></button><button class="small transport-step" id="forward" type="button" aria-label="5秒進む" title="5秒進む"><svg class="ui-icon" aria-hidden="true"><use href="#i-forward"/></svg></button></div>
     <div class="volume-control"><button class="small" id="mute" aria-label="ミュート切替" title="ミュート切替">音量</button><input id="volume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）" title="100%を超えると音量を増幅"><output id="volumeLabel" for="volume">80%</output></div>
   </div>
   <div class="loopstatus"><span id="looptext">区間リピート OFF</span><span class="volume-note" id="volumeHint">OUTPUT / NORMAL</span><button class="small" id="gotoLoop">区間を編集 <svg class="ui-icon" aria-hidden="true"><use href="#i-external"/></svg></button></div><audio id="audio" preload="metadata"></audio>
@@ -907,7 +911,7 @@ body.drawer-open .lyrics-menu-btn{opacity:0;pointer-events:none}
     <div class="play-timeline"><div class="play-time-row"><strong id="playNow">00:00</strong><span id="playDuration">00:00</span></div><input id="playSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
     <div class="play-console-row">
      <div class="play-text-tools"><span>文字サイズ</span><button class="small" id="playTextSmaller" type="button" aria-label="歌詞を小さく">A−</button><button class="small" id="playTextLarger" type="button" aria-label="歌詞を大きく">A＋</button><button class="small eq-launch" id="playEqOpen" type="button">音質 <small id="playEqState">標準</small></button></div>
-     <div class="play-transport"><button class="small" id="playPrev10" type="button" aria-label="10秒戻る">−10</button><button class="play-mode-play" id="playModePlay" type="button" aria-label="再生"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></button><button class="small" id="playNext10" type="button" aria-label="10秒進む">＋10</button></div>
+     <div class="play-transport"><button class="small transport-step" id="playPrev10" type="button" aria-label="10秒戻る" title="10秒戻る"><svg class="ui-icon" aria-hidden="true"><use href="#i-rewind-10"/></svg></button><button class="play-mode-play" id="playModePlay" type="button" aria-label="再生" title="再生"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></button><button class="small transport-step" id="playNext10" type="button" aria-label="10秒進む" title="10秒進む"><svg class="ui-icon" aria-hidden="true"><use href="#i-forward-10"/></svg></button></div>
      <div class="play-amplifier"><div class="amp-title"><span>音量</span><strong id="playVolumeLabel">80%</strong></div><input id="playVolume" type="range" min="0" max="200" value="80" step="5" aria-label="音量増幅（最大200%）"><small id="playVolumeHint">100%超は音量を増幅します</small></div>
     </div>
    </section>
