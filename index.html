@@ -640,29 +640,25 @@ body.lyrics-only-app .play-mode-foot{display:none!important}
 body.lyrics-only-app .play-stage-area{display:block;width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
 body.lyrics-only-app .play-image-stage{position:relative;width:100%;height:100%;border:0;background:#080b10}
 body.lyrics-only-app .play-image-stage{
- background:radial-gradient(ellipse at 50% 48%,rgba(35,57,79,.28),transparent 68%),#080b10;
+ background:radial-gradient(ellipse at 50% 48%,rgba(35,57,79,.13),transparent 70%),#080b10;
  isolation:isolate
 }
 body.lyrics-only-app .play-image-stage::before,
 body.lyrics-only-app .play-image-stage::after{content:"";position:absolute;pointer-events:none}
 body.lyrics-only-app .play-image-stage::before{
- inset:0;z-index:0;opacity:.42;
- background-image:linear-gradient(rgba(119,153,184,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(119,153,184,.045) 1px,transparent 1px);
- background-size:48px 48px;
+ inset:0;z-index:0;opacity:.24;
+ background-image:linear-gradient(rgba(145,165,184,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(145,165,184,.028) 1px,transparent 1px);
+ background-size:64px 64px;
  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)
 }
 body.lyrics-only-app .play-image-stage::after{
- inset:clamp(14px,2.5vw,26px);z-index:3;opacity:.58;
+ inset:clamp(18px,3vw,30px);z-index:3;opacity:.3;
  background:
-  linear-gradient(rgba(255,230,0,.48),rgba(255,230,0,.48)) left top/28px 1px no-repeat,
-  linear-gradient(rgba(255,230,0,.48),rgba(255,230,0,.48)) left top/1px 28px no-repeat,
-  linear-gradient(rgba(0,220,233,.34),rgba(0,220,233,.34)) right top/28px 1px no-repeat,
-  linear-gradient(rgba(0,220,233,.34),rgba(0,220,233,.34)) right top/1px 28px no-repeat,
-  linear-gradient(rgba(0,220,233,.34),rgba(0,220,233,.34)) left bottom/28px 1px no-repeat,
-  linear-gradient(rgba(0,220,233,.34),rgba(0,220,233,.34)) left bottom/1px 28px no-repeat,
-  linear-gradient(rgba(255,230,0,.48),rgba(255,230,0,.48)) right bottom/28px 1px no-repeat,
-  linear-gradient(rgba(255,230,0,.48),rgba(255,230,0,.48)) right bottom/1px 28px no-repeat
+  linear-gradient(rgba(196,174,111,.5),rgba(196,174,111,.5)) left top/16px 1px no-repeat,
+  linear-gradient(rgba(196,174,111,.5),rgba(196,174,111,.5)) left top/1px 16px no-repeat,
+  linear-gradient(rgba(133,164,179,.42),rgba(133,164,179,.42)) right bottom/16px 1px no-repeat,
+  linear-gradient(rgba(133,164,179,.42),rgba(133,164,179,.42)) right bottom/1px 16px no-repeat
 }
 body.lyrics-only-app .play-image-stage img,
 body.lyrics-only-app .play-image-stage picture,
@@ -676,21 +672,19 @@ body.lyrics-only-app .play-lyrics{padding:clamp(12px,3vw,42px);border-radius:0;b
 body.lyrics-only-app .play-lyric-line{font-size:clamp(24px,3.5vw,52px);line-height:1.55}
 body.lyrics-only-app .play-lyric-line.is-current{font-size:clamp(30px,5vw,66px)!important}
 body.lyrics-only-app .play-lyric-line.is-next{font-size:clamp(13px,1.5vw,19px)!important}
-body.lyrics-only-app .play-lyric-line.is-current{position:relative;text-shadow:0 0 24px rgba(255,230,0,.12),0 2px 5px #000b}
+body.lyrics-only-app .play-lyric-line.is-current{position:relative;text-shadow:0 2px 5px #000b}
 body.lyrics-only-app .play-lyric-line.is-current::after{
- content:"";display:block;width:clamp(34px,5vw,62px);height:2px;margin:clamp(8px,1.5vh,14px) auto 0;
- background:linear-gradient(90deg,rgba(255,230,0,.18),#ffe600,rgba(0,220,233,.55));
- box-shadow:0 0 12px rgba(255,230,0,.18);border-radius:2px;transform:scaleX(.82)
+ content:"";display:block;width:28px;height:2px;margin:clamp(8px,1.5vh,14px) auto 0;
+ background:#b8a56b;border-radius:1px;opacity:.72;transform:scaleX(.88);transform-origin:center
 }
-body.lyrics-only-app .play-lyric-line.is-current.lyric-arrival{animation:lyric-arrival .42s cubic-bezier(.2,.75,.25,1) both}
-body.lyrics-only-app .play-lyric-line.is-current.lyric-arrival::after{animation:lyric-signal .52s ease-out both}
-@keyframes lyric-arrival{0%{opacity:.42;transform:translateY(9px) scale(.985);text-shadow:0 0 0 rgba(255,230,0,0)}65%{opacity:1;text-shadow:0 0 24px rgba(255,230,0,.22)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes lyric-signal{0%{transform:scaleX(.12);opacity:.25}65%{transform:scaleX(1.12);opacity:1}100%{transform:scaleX(.82);opacity:.85}}
+body.lyrics-only-app .play-lyric-line.is-current.lyric-arrival{animation:lyric-arrival .2s ease-out both}
+body.lyrics-only-app .play-lyric-line.is-current.lyric-arrival::after{animation:lyric-signal .24s ease-out both}
+@keyframes lyric-arrival{0%{opacity:.72;transform:translateY(3px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes lyric-signal{0%{transform:scaleX(.55);opacity:.45}100%{transform:scaleX(.88);opacity:.72}}
 body.lyrics-only-app .play-no-lyrics{color:#aab3bd;font-size:clamp(16px,2vw,22px)}
 .lyrics-menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:170;display:grid;width:42px;height:42px;place-items:center;border:1px solid #ffffff24;border-radius:50%;background:#10151dcc;color:#eaf0f6;font:18px var(--mono);backdrop-filter:blur(10px);box-shadow:0 4px 18px #0005}
-.lyrics-menu-btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .18s,color .18s,box-shadow .18s}
-.lyrics-menu-btn:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg);box-shadow:0 0 0 4px rgba(255,230,0,.07),0 4px 20px #0007}
-.lyrics-menu-btn:active{transform:rotate(90deg) scale(.92)}
+.lyrics-menu-btn{transition:border-color .16s,color .16s,background-color .16s}
+.lyrics-menu-btn:hover{border-color:#a99b70;color:#e5d6a7;background:#151a20}
 .drawer-scrim{position:fixed;inset:0;z-index:210;border:0;background:#0009;backdrop-filter:blur(2px)}
 .drawer-scrim[hidden]{display:none!important}
 .app-drawer{position:fixed;inset:0 auto 0 0;z-index:220;display:flex;width:min(94vw,540px);height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px);flex-direction:column;overflow:hidden;border-right:1px solid #3b434d;background:#11161d;box-shadow:18px 0 60px #0008;transform:translateX(-102%);transition:transform .22s ease}
