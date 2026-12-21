@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { audioMimeCandidates, canPlayAudioFile, formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
+import { audioMimeCandidates, canPlayAudioFile, estimateMp3Duration, formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
 
 test("audio format detection follows the browser decoder support (Safari-safe)", () => {
   const safariLegacy = (mime) => {
@@ -23,6 +23,23 @@ test("audio format detection follows the browser decoder support (Safari-safe)",
   assert.deepEqual(audioMimeCandidates({ name: "song.m4a", type: "" }), [
     'audio/mp4; codecs="mp4a.40.2"', "audio/x-m4a", "audio/mp4"
   ]);
+});
+
+
+test("MP3 duration is measured from frames, including VBR, not unreliable duration hints", () => {
+  const frameLength = 417; // MPEG-1 Layer III, 128 kbps, 44.1 kHz
+  const frames = new Uint8Array(frameLength * 100);
+  for (let i = 0; i < 100; i++) {
+    const offset = i * frameLength;
+    frames.set([0xff, 0xfb, 0x90, 0x64], offset);
+  }
+  assert.ok(Math.abs(estimateMp3Duration(frames) - (100 * 1152 / 44100)) < 0.001);
+
+  const tagged = new Uint8Array(10 + frames.length);
+  tagged.set([0x49,0x44,0x33,4,0,0,0,0,0,0], 0);
+  tagged.set(frames, 10);
+  assert.ok(Math.abs(estimateMp3Duration(tagged) - (100 * 1152 / 44100)) < 0.001);
+  assert.equal(estimateMp3Duration(new Uint8Array([1,2,3,4,5])), null);
 });
 
 test("formatTime clamps invalid and negative input", () => {
