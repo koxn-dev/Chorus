@@ -166,7 +166,7 @@ try {
   const nextPreviewSize = await page.locator("#playLyrics .play-lyric-line.is-next").evaluate(element => getComputedStyle(element).fontSize);
   assert.equal(await page.locator("#playLyrics .play-lyric-line.is-next").evaluate(element => element.style.getPropertyValue("--lyric-fit-size")), "", "NEXT preview must not receive auto-fit sizing");
   await page.locator("#audio").evaluate(audio => { audio.currentTime = 0.6; audio.dispatchEvent(new Event("timeupdate")); });
-  await page.waitForFunction(() => document.querySelector("#playLyrics .play-lyric-line.is-current")?.textContent?.includes("次のフレーズ"));
+  await page.waitForFunction(() => document.querySelector("#playLyrics .play-lyric-line.is-current")?.textContent?.includes("次の\nフレーズ"));
   const promotedLine = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => ({
     fitSize: element.style.getPropertyValue("--lyric-fit-size"),
     whiteSpace: getComputedStyle(element).whiteSpace,
