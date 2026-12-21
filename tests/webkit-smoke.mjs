@@ -136,7 +136,7 @@ try {
   await page.locator("#lyricsTab").press("ArrowRight");
   assert.equal(await page.locator("#scoresTab").getAttribute("aria-selected"), "true", "Arrow keys should move between editing tabs");
   await page.locator("#lyricsTab").click();
-  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行");\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ");
+  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行");
   await page.waitForFunction(() =>
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
     document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行",
