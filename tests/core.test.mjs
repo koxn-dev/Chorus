@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { audioMimeCandidates, canPlayAudioFile, estimateMp3Duration, formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes } from "../core.mjs";
+import { audioMimeCandidates, canPlayAudioFile, estimateMp3Duration, formatTime, isValidSection, remapLyricCues, normalizeCropRect, activeScoreAt, activeScoreForCue, formatScheduleTime, parseScheduleTime, normalizeOutputLevel, outputGainForLevel, normalizeEqualizerSettings, videoCanvasDimensions, buildVideoCueTimeline, parseLrc, parseInlineLyricTimes, splitLyricGroups } from "../core.mjs";
 
 test("audio format detection follows the browser decoder support (Safari-safe)", () => {
   const safariLegacy = (mime) => {
@@ -245,10 +245,30 @@ test("parseLrc skips malformed and untimed lines safely", () => {
   assert.deepEqual(parseLrc("タグのない歌詞"), { lyrics: "", cues: [] });
 });
 
-test("inline lyric timestamps work before or after lyric text", () => {
-  const parsed = parseInlineLyricTimes("春の風が吹く,[12.5]\n,[18]空を見上げて\nみんなで歌おう");
-  assert.equal(parsed.lyrics, "春の風が吹く\n空を見上げて\nみんなで歌おう");
+test("inline lyric timestamps start multiline phrase blocks", () => {
+  const parsed = parseInlineLyricTimes(",[12.5]\n春の風が\n吹き抜けて\n,[18]\n空を見上げて\nみんなで歌おう");
+  assert.deepEqual(parsed.groups, [
+    "春の風が\n吹き抜けて",
+    "空を見上げて\nみんなで歌おう"
+  ]);
+  assert.equal(parsed.lyrics, "\n春の風が\n吹き抜けて\n\n空を見上げて\nみんなで歌おう");
   assert.deepEqual(parsed.cues, [{ line: 0, time: 12.5 }, { line: 1, time: 18 }]);
+  assert.deepEqual(parsed.sourceLineToBlock, [0, 0, 0, 1, 1, 1]);
+});
+
+test("untagged lyric lines keep their original one-line-per-phrase behavior", () => {
+  const parsed = parseInlineLyricTimes("A\nB\nC");
+  assert.deepEqual(parsed.groups, ["A", "B", "C"]);
+  assert.deepEqual(parsed.cues, []);
+});
+
+test("stored lyric blocks preserve embedded line breaks and remap as one cue", () => {
+  const stored = "A\nB\u001eC\nD";
+  assert.deepEqual(splitLyricGroups(stored), ["A\nB", "C\nD"]);
+  assert.deepEqual(
+    remapLyricCues("A\nB\u001eC\nD", "Intro\u001eA\nB\u001eC\nD", [{ line: 1, time: 20 }]),
+    [{ line: 2, time: 20 }]
+  );
 });
 
 test("inline lyric timestamps accept integer and millisecond seconds", () => {
@@ -258,5 +278,8 @@ test("inline lyric timestamps accept integer and millisecond seconds", () => {
 
 test("invalid inline timestamp syntax remains ordinary lyric text", () => {
   const source = "歌詞,[-2]\n歌詞,[12.1234]\n,[12:30]歌詞";
-  assert.deepEqual(parseInlineLyricTimes(source), { lyrics: source, cues: [] });
+  const parsed = parseInlineLyricTimes(source);
+  assert.equal(parsed.lyrics, source);
+  assert.deepEqual(parsed.groups, source.split("\n"));
+  assert.deepEqual(parsed.cues, []);
 });
