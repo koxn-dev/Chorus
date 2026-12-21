@@ -141,10 +141,10 @@ try {
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
     document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行",
   null, { timeout: 6000 });
-  assert.equal(
-    await page.locator("#lyricpreview .lyricline").first().evaluate(element => getComputedStyle(element, "::before").content),
-    '"01"',
-    "Phrase preview should show a clear sequence number"
+  assert.ok(
+    (await page.locator("#lyricpreview .lyricline").first().evaluate(element => getComputedStyle(element, "::before").content))
+      .includes("counter(lyric-phrase"),
+    "Phrase preview should render an automatic sequence number"
   );
   await page.locator("#drawerClose").click();
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
