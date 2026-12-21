@@ -136,11 +136,16 @@ try {
   await page.locator("#lyricsTab").press("ArrowRight");
   assert.equal(await page.locator("#scoresTab").getAttribute("aria-selected"), "true", "Arrow keys should move between editing tabs");
   await page.locator("#lyricsTab").click();
-  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ");
+  await page.locator("#lyrics").fill(",[0]\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ\n続く\nもう一行");\n最初の\nフレーズ\n,[0.5]\n次の\nフレーズ");
   await page.waitForFunction(() =>
     document.querySelector("#playLyrics .play-lyric-line.is-current")?.lastChild?.textContent === "最初の\nフレーズ" &&
-    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ",
+    document.querySelector("#playLyrics .play-lyric-line.is-next")?.lastChild?.textContent === "次の\nフレーズ\n続く\nもう一行",
   null, { timeout: 6000 });
+  assert.equal(
+    await page.locator("#lyricpreview .lyricline").first().evaluate(element => getComputedStyle(element, "::before").content),
+    '"01"',
+    "Phrase preview should show a clear sequence number"
+  );
   await page.locator("#drawerClose").click();
   await page.waitForFunction(() => !document.querySelector("#appDrawer")?.classList.contains("open"));
 
@@ -171,11 +176,17 @@ try {
     fitSize: element.style.getPropertyValue("--lyric-fit-size"),
     whiteSpace: getComputedStyle(element).whiteSpace,
     scrollWidth: element.scrollWidth,
-    clientWidth: element.clientWidth
+    clientWidth: element.clientWidth,
+    lineCount: element.lastChild.textContent.split(/\r?\n/).length,
+    scrollHeight: document.querySelector("#playLyricsScroll").scrollHeight,
+    maxHeight: parseFloat(getComputedStyle(document.querySelector("#playLyricsScroll")).maxHeight)
   }));
   assert.ok(promotedLine.fitSize.endsWith("px"), "A lyric should receive auto-fit only after becoming current");
   assert.equal(promotedLine.whiteSpace, "pre-line");
   assert.ok(promotedLine.scrollWidth <= promotedLine.clientWidth + 2, `Promoted lyric should fit: ${JSON.stringify(promotedLine)}`);
+  assert.equal(promotedLine.lineCount, 4, "Promoted multiline phrase should retain all four deliberate lines");
+  assert.ok(promotedLine.scrollHeight <= promotedLine.maxHeight + 2,
+    `Multiline current phrase and NEXT should fit vertically without clipping: ${JSON.stringify(promotedLine)}`);
   const computedPromotedSize = await page.locator("#playLyrics .play-lyric-line.is-current").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
   assert.ok(Math.abs(computedPromotedSize - parseFloat(promotedLine.fitSize)) < 0.1, "Promoted lyric should use its newly calculated size");
   assert.equal(nextPreviewSize, "13px", "NEXT preview size should remain a stable fixed size before promotion");

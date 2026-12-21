@@ -836,7 +836,41 @@ body.drawer-open .lyrics-menu-btn{opacity:0;pointer-events:none}
  .drawer-content .preview{padding:8px}
  .drawer-content .lyricline{margin:4px 0;padding:7px 9px;font-size:11px;line-height:1.7}
 }
-</style>
+
+/* Readable phrase preview and multiline lyric sizing */
+.preview{counter-reset:lyric-phrase}
+.lyricline{
+ position:relative;counter-increment:lyric-phrase;
+ margin:5px 0;padding:9px 10px 9px 42px;
+ border:1px solid #ffffff0a;border-left:3px solid #39434d;border-radius:3px;
+ background:#ffffff04;color:#aeb7c0;
+ font-size:12px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere
+}
+.lyricline::before{
+ content:counter(lyric-phrase,decimal-leading-zero);
+ position:absolute;left:10px;top:10px;
+ color:#7e8994;font:9px var(--mono);font-variant-numeric:tabular-nums
+}
+.lyricline.active{
+ border-color:#625b35;border-left-color:var(--accent);
+ background:linear-gradient(90deg,rgba(255,230,0,.105),rgba(255,230,0,.018));
+ color:var(--text)
+}
+.lyricline.active::before{color:var(--accent)}
+.lyrictime{
+ display:inline-block;margin:0 7px 4px 0;padding:2px 5px;
+ border:1px solid #17505a;border-radius:3px;
+ background:#0d2025;color:var(--cyan);font:700 9px var(--mono);
+ font-variant-numeric:tabular-nums
+}
+body.lyrics-only-app .play-lyric-line.is-current{line-height:1.32;letter-spacing:.01em}
+body.lyrics-only-app .play-lyric-line.is-next{line-height:1.55}
+@media(max-width:700px){
+ .lyricline{margin:4px 0;padding:8px 8px 8px 36px;font-size:11px;line-height:1.75}
+ .lyricline::before{left:8px;top:9px;font-size:8px}
+ .lyrictime{margin-right:5px;font-size:8px}
+}
+\n</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true" focusable="false">
@@ -1165,7 +1199,91 @@ function updatePlayModeProgress(){const duration=trackDuration(),position=curren
 function seekBy(offset){audio.currentTime=Math.max(0,Math.min(trackDuration(),currentTime()+offset));updatePlayer();updatePlayModeLyrics(true)}
 function setPlayLyricScale(value){const next=Math.max(.8,Math.min(1.6,Math.round(value*10)/10)),ratio=next/playLyricScale;playLyricScale=1;lyricStageStyle.size=Math.max(18,Math.min(96,Math.round(lyricStageStyle.size*ratio)));lyricStageStyle.autoFit=false;$('playLyrics').style.setProperty('--lyric-scale','1');saveLyricStageStyle()}
 function syncLyricSizeControls(){const size=Math.round(Number(lyricStageStyle.size)||34),auto=lyricStageStyle.autoFit!==false;['lyricFontSize','playLyricSize'].forEach(id=>{const input=$(id);if(input)input.value=String(size)});const legacyOutput=$('lyricFontSizeValue');if(legacyOutput)legacyOutput.textContent=size+'px';$('playLyricSizeValue').textContent=auto?'AUTO':size+'px';const button=$('playLyricAuto');if(button){button.setAttribute('aria-pressed',String(auto));button.title=auto?'横幅に合わせて最大サイズへ自動調整中':'手動サイズに固定中。押すと自動調整します'}}
-function fitLyricsToAvailableWidth(){const box=$('playLyrics');if(!box)return;const lines=[...box.querySelectorAll('.play-lyric-line')];if(lyricStageStyle.autoFit===false){if(lyricFitSignature!=='manual'){lines.forEach(line=>line.style.removeProperty('--lyric-fit-size'));lyricFitSignature='manual'}return}const active=lines.find(line=>line.classList.contains('is-current'));lines.forEach(line=>{if(line!==active)line.style.removeProperty('--lyric-fit-size')});if(!active)return;const signature=[box.clientWidth,active.clientWidth,lyricStageStyle.size,innerWidth,active.dataset.line,active.textContent].join('|');if(signature===lyricFitSignature)return;lyricFitSignature=signature;const style=getComputedStyle(active),text=[...active.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join('').trim()||'　',textLines=text.split(/\r?\n/),width=Math.max(16,active.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0)-2),maxSize=Math.min(innerWidth<=700?70:112,Math.max(16,width*.22)),letterSpacing=parseFloat(style.letterSpacing)||0,context=document.createElement('canvas').getContext('2d');const measure=size=>{if(!context)return Math.max(...textLines.map(line=>line.length*size*.95));context.font=[style.fontStyle,style.fontWeight,size+'px',style.fontFamily].filter(Boolean).join(' ');return Math.max(...textLines.map(line=>context.measureText(line).width+Math.max(0,line.length-1)*letterSpacing))};let low=10,high=maxSize;for(let pass=0;pass<16;pass++){const mid=(low+high)/2;if(measure(mid)<=width)low=mid;else high=mid}active.style.setProperty('--lyric-fit-size',Math.max(10,Math.floor(low*10)/10)+'px')}
+function fitLyricsToAvailableWidth(){
+ const box=$('playLyrics');
+ if(!box)return;
+ const lines=[...box.querySelectorAll('.play-lyric-line')];
+ if(lyricStageStyle.autoFit===false){
+  if(lyricFitSignature!=='manual'){
+   lines.forEach(line=>line.style.removeProperty('--lyric-fit-size'));
+   lyricFitSignature='manual';
+  }
+  return;
+ }
+ const active=lines.find(line=>line.classList.contains('is-current'));
+ lines.forEach(line=>{if(line!==active)line.style.removeProperty('--lyric-fit-size')});
+ if(!active)return;
+
+ const layer=$('playLyricsDragLayer');
+ const layerStyle=layer?getComputedStyle(layer):null;
+ const maxHeightValue=Number.parseFloat(layerStyle?.maxHeight||'');
+ const maxHeight=Number.isFinite(maxHeightValue)
+  ?maxHeightValue
+  :Math.max(160,($('playImageStage')?.clientHeight||innerHeight)-220);
+ const boxStyle=getComputedStyle(box);
+ const activeStyle=getComputedStyle(active);
+ const activeFontSize=Number.parseFloat(activeStyle.fontSize)||34;
+ const lineHeightPx=Number.parseFloat(activeStyle.lineHeight);
+ const lineHeightRatio=Number.isFinite(lineHeightPx)&&activeFontSize>0
+  ?lineHeightPx/activeFontSize:1.32;
+ const text=[...active.childNodes]
+  .filter(node=>node.nodeType===Node.TEXT_NODE)
+  .map(node=>node.textContent).join('').trim()||'　';
+ const textLines=text.split(/\r?\n/);
+ const verticalPadding=
+  (Number.parseFloat(boxStyle.paddingTop)||0)+
+  (Number.parseFloat(boxStyle.paddingBottom)||0)+
+  (Number.parseFloat(activeStyle.paddingTop)||0)+
+  (Number.parseFloat(activeStyle.paddingBottom)||0);
+ const afterStyle=getComputedStyle(active,'::after');
+ const underlineReserve=(Number.parseFloat(afterStyle.marginTop)||0)+
+  (Number.parseFloat(afterStyle.height)||0);
+ const focused=box.classList.contains('is-focused');
+ const next=focused?lines.find(line=>line.classList.contains('is-next')):null;
+ const nextStyle=next?getComputedStyle(next):null;
+ const nextReserve=next
+  ?next.getBoundingClientRect().height+(Number.parseFloat(nextStyle.marginTop)||0)
+  :0;
+ const heightReserve=focused
+  ?Math.max(10,maxHeight-verticalPadding-underlineReserve-nextReserve-12)
+  :Infinity;
+ const width=Math.max(16,active.clientWidth-
+  (Number.parseFloat(activeStyle.paddingLeft)||0)-
+  (Number.parseFloat(activeStyle.paddingRight)||0)-2);
+ const heightLimitedSize=Number.isFinite(heightReserve)
+  ?heightReserve/Math.max(1,textLines.length*lineHeightRatio)
+  :Infinity;
+ const maxSize=Math.max(10,Math.min(
+  innerWidth<=700?70:112,
+  width*.22,
+  heightLimitedSize
+ ));
+ const signature=[
+  box.clientWidth,active.clientWidth,maxHeight,lyricStageStyle.size,
+  active.dataset.line,active.textContent,next?.textContent||'',
+  next?.getBoundingClientRect().height||0
+ ].join('|');
+ if(signature===lyricFitSignature)return;
+ lyricFitSignature=signature;
+
+ const letterSpacing=Number.parseFloat(activeStyle.letterSpacing)||0;
+ const context=document.createElement('canvas').getContext('2d');
+ const measure=size=>{
+  if(!context)return Math.max(...textLines.map(line=>line.length*size*.95));
+  context.font=[activeStyle.fontStyle,activeStyle.fontWeight,size+'px',activeStyle.fontFamily]
+   .filter(Boolean).join(' ');
+  return Math.max(...textLines.map(line=>
+   context.measureText(line).width+Math.max(0,line.length-1)*letterSpacing
+  ));
+ };
+ let low=10,high=maxSize;
+ for(let pass=0;pass<16;pass++){
+  const mid=(low+high)/2;
+  if(measure(mid)<=width)low=mid;
+  else high=mid;
+ }
+ active.style.setProperty('--lyric-fit-size',Math.max(10,Math.floor(low*10)/10)+'px');
+}
 function applyLyricStageStyle(){const layer=$('playLyricsDragLayer'),lyrics=$('playLyrics');if(!layer||!lyrics)return;layer.style.left=lyricStageStyle.x+'%';layer.style.top=lyricStageStyle.y+'%';lyrics.style.color=lyricStageStyle.color;lyrics.style.setProperty('--lyric-color',lyricStageStyle.color);lyrics.style.backgroundColor=document.body.classList.contains('lyrics-only-app')?'transparent':hexToRgba(lyricStageStyle.bg,lyricStageStyle.opacity/100);lyrics.style.setProperty('--lyric-font-size',lyricStageStyle.size+'px');lyrics.querySelectorAll('.play-lyric-line').forEach(line=>line.style.removeProperty('font-size'));$('lyricTextColor').value=lyricStageStyle.color;$('lyricBgColor').value=lyricStageStyle.bg;$('lyricBgOpacity').value=lyricStageStyle.opacity;$('lyricBgOpacityValue').textContent=lyricStageStyle.opacity+'%';$('lyricDisplayMode').value=lyricStageStyle.displayMode||'auto';syncLyricSizeControls();updatePlayModeLyrics()}
 function hexToRgba(hex,alpha){const value=String(hex||'#101827').replace('#','');const full=value.length===3?value.split('').map(x=>x+x).join(''):value;const number=parseInt(full,16);if(!Number.isFinite(number))return 'rgba(16,24,39,'+alpha+')';return 'rgba('+(number>>16&255)+','+(number>>8&255)+','+(number&255)+','+Math.max(0,Math.min(1,alpha))+')'}
 function saveLyricStageStyle(){try{localStorage.setItem('chorus-stage-style',JSON.stringify(lyricStageStyle))}catch{}applyLyricStageStyle()}
