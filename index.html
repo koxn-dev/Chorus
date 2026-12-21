@@ -1037,6 +1037,7 @@ function renderPlayLyrics(force=false){
   actions.className='play-empty-actions';
   const primary=document.createElement('button');
   primary.type='button';
+  primary.id=current?'emptyEditLyrics':'emptyAddAudio';
   primary.className='btn primary';
   primary.textContent=current?'歌詞を登録する':'音源ファイルを追加';
   primary.addEventListener('click',()=>{if(current){setAppDrawer(true);setTab('lyrics')}else $('audioFiles').click()});
