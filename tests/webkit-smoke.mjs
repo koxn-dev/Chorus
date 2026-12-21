@@ -146,6 +146,11 @@ try {
 
   assert.equal(await page.locator("#lyricsControlDock #playSeek").count(), 1, "Seek bar should be beside the lyrics");
   assert.equal(await page.locator("#lyricsControlDock #playModePlay").count(), 1, "Play/pause should be beside the lyrics");
+  assert.equal(await page.locator("#playModePlay use").getAttribute("href"), "#i-play", "Play should use a dedicated pictogram");
+  assert.equal(await page.locator("#playPrev10 use").getAttribute("href"), "#i-rewind-10", "Rewind should use a dedicated pictogram");
+  assert.equal(await page.locator("#playNext10 use").getAttribute("href"), "#i-forward-10", "Forward should use a dedicated pictogram");
+  assert.equal(await page.locator("#back use").getAttribute("href"), "#i-rewind", "Main rewind should use a pictogram");
+  assert.equal(await page.locator("#forward use").getAttribute("href"), "#i-forward", "Main forward should use a pictogram");
   assert.equal(await page.locator("#playLyricSize").count(), 1, "Manual lyric size control should be visible");
   assert.equal(await page.locator("#lyricFontSize").count(), 0, "Duplicate lyric-size control should be removed");
   assert.equal(await page.locator("#lyricPositionReset").count(), 0, "Obsolete lyric-position control should be removed");
